@@ -9,8 +9,9 @@ interface StoriesPageProps {
   onNavigate: (path: string) => void;
 }
 
-/** Thứ tự trên trang: hai chuyện lớn ở hàng đầu, bốn chuyện còn lại ở hàng dưới. */
+/** Thứ tự trên trang: hai chuyện lớn ở hàng đầu, các chuyện còn lại ba thẻ một hàng. */
 const ORDER = [
+  'mot-buoi-sang-o-gara',
   'quang-sang-tren-kinh-luc-chin-gio-toi',
   'mui-la-tren-xe-moi-sang',
   'con-mua-luc-nam-gio-chieu',
@@ -36,14 +37,21 @@ export function StoriesPage({ breadcrumbs, onNavigate }: StoriesPageProps) {
 
       <section className="mang mang-suong pb-12 md:pb-16" aria-label="Danh sách câu chuyện">
         <div className="khung">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          <h2 className="mb-6 md:mb-8">Khám phá các câu chuyện của chúng tôi</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-start md:gap-8">
             {stories.slice(0, 2).map((story) => (
-              <StoryCard key={story.slug} story={story} onNavigate={onNavigate} size="lon" />
+              <StoryCard
+                key={story.slug}
+                story={story}
+                onNavigate={onNavigate}
+                size="vua"
+                headingLevel="h3"
+              />
             ))}
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-8 md:gap-8 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:items-start md:mt-8 md:gap-8 lg:grid-cols-3">
             {stories.slice(2).map((story) => (
-              <StoryCard key={story.slug} story={story} onNavigate={onNavigate} />
+              <StoryCard key={story.slug} story={story} onNavigate={onNavigate} headingLevel="h3" />
             ))}
           </div>
         </div>

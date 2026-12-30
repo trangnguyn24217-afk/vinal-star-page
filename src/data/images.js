@@ -91,6 +91,14 @@ const viralDenDoiDien = anh(
   'Đèn xe loang trên mặt kính đọng nước mưa buổi tối',
   { widths: [960], sizes: '(max-width: 768px) 100vw, 55vw' }
 );
+const viralNhomSanPham = anh(
+  'viral-nhom-san-pham',
+  'viral/nhom-san-pham',
+  1600,
+  900,
+  'Gạt mưa, lọc gió điều hòa, kem tẩy ố kính và viên sủi rửa kính VINALSTAR trên bàn trong gara',
+  { widths: [960], sizes: '(max-width: 768px) 100vw, 568px' }
+);
 const viralWiperAeroGlide = anhViral(
   'viral-wiper-aeroglide',
   'wiper-aeroglide.jpg',
@@ -155,6 +163,7 @@ export const IMAGES = {
   viral: {
     heroRainDrive: viralHeroRainDrive,
     denDoiDien: viralDenDoiDien,
+    nhomSanPham: viralNhomSanPham,
     wiperAeroGlide: viralWiperAeroGlide,
     cabinFilterF6: viralCabinFilterF6,
     glassPolishVnTok: viralGlassPolishVnTok,

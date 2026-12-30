@@ -1,4 +1,3 @@
-import type { Mang } from '../components/ToiGian';
 import { CAU_CHUYEN } from './cau-chuyen';
 import { IMAGES, type ImageEntry } from './images';
 
@@ -17,13 +16,14 @@ import { IMAGES, type ImageEntry } from './images';
  */
 export interface TrangCauChuyen {
   slug: string;
-  san_pham: string;
+  /** Bỏ trống khi câu chuyện nói về cả bộ sản phẩm */
+  san_pham?: string;
   nhom: string;
-  /** Màu nền của phần đầu trang và của thẻ trong danh sách */
-  mang: Mang;
   tieu_de: string;
   tom_tat: string;
   anh: ImageEntry;
+  /** Lớp Tailwind chọn phần ảnh cần giữ khi khung đầu trang cắt bớt */
+  vi_tri_anh?: string;
   /** Ảnh cho thẻ, khi ảnh đầu trang không hợp khung nhỏ */
   anh_the?: ImageEntry;
   mo_dau: string[];
@@ -41,10 +41,69 @@ export interface TrangCauChuyen {
 
 export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
   {
+    slug: 'mot-buoi-sang-o-gara',
+    nhom: 'Phụ tùng và thiết bị ô tô',
+    tieu_de: 'Một buổi sáng ở gara',
+    tom_tat: 'Bạn mang xe tới vì một tiếng rít nhỏ. Người thợ tìm ra bốn món đã bị quên từ lâu.',
+    anh: IMAGES.viral.nhomSanPham,
+    vi_tri_anh: 'object-bottom',
+    mo_dau: [
+      'Sáng thứ Bảy, bạn đưa xe tới gara vì một tiếng rít trên kính lái. Người thợ chưa mở nắp ca-pô vội. Anh đi một vòng quanh xe, nhìn và chạm vào vài chỗ.',
+      'Anh vuốt ngón tay dọc lưỡi gạt, cao su đã cứng. Mở hộp đồ ghế phụ, rút ra một tấm lọc đen bụi. Soi đèn vào mặt kính, thấy một lớp màng loang. Bấm phun nước, vòi im. Bốn món, món nào cũng nhỏ, và món nào bạn cũng đã chịu đựng khá lâu.',
+    ],
+    nguyen_do: {
+      tieu_de: 'Món nhỏ thường bị quên nhất',
+      chu: [
+        'Dầu máy và lốp xe thì có lịch nhắc. Lưỡi gạt, tấm lọc gió, mặt kính và bình nước rửa kính thì ít ai để ý. Chúng xuống dần từng chút một, nên bạn quen với sự khó chịu trước khi kịp nhận ra.',
+        'Mà đó lại là những thứ quyết định bạn nhìn thấy gì và hít thở gì mỗi khi cầm lái.',
+      ],
+      anh: IMAGES.viral.heroRainDrive,
+    },
+    giai_phap: {
+      tieu_de: 'Bốn món, bốn việc',
+      phan: [
+        {
+          tieu_de: 'Gạt mưa: gạt sạch, bớt rít',
+          chu: 'AeroGlide và THREE-GLIDE đều dùng lưỡi cao su thiên nhiên phủ Graphite Nano, có 7 cỡ từ 14 đến 26 inch để lắp đúng từng bên.',
+          anh: IMAGES.categories['gat-mua'],
+        },
+        {
+          tieu_de: 'Lọc gió điều hòa: giữ bụi, giảm mùi',
+          chu: 'Giấy lọc F6 giữ bụi mịn và phấn hoa, than hoạt tính hấp phụ mùi ẩm mốc và khói xe. Có hơn 30 cỡ theo dòng xe.',
+          anh: IMAGES.viral.cabinFilterF6,
+        },
+        {
+          tieu_de: 'Kem tẩy ố VN-TOK: xử lý màng dầu',
+          chu: 'Dùng khi kính đã rửa sạch mà đèn xe đối diện vẫn loang. Kem làm sạch màng dầu, vết ố và cặn canxi ở mặt kính ngoài.',
+          anh: IMAGES.buoc.tok[2],
+        },
+        {
+          tieu_de: 'Viên sủi: luôn có nước rửa kính',
+          chu: 'Một viên pha với 4 lít nước sạch. Lọ 15 viên nằm gọn trong hộc xe, pha được 60 lít.',
+          anh: IMAGES.buoc.sui[0],
+        },
+      ],
+    },
+    tu_lam: {
+      tieu_de: 'Lịch nhắc cho bốn món nhỏ',
+      buoc: [
+        'Mỗi tháng: lau lưỡi gạt bằng khăn ẩm, xem mực nước rửa kính và nhìn mặt kính dưới đèn buổi tối.',
+        'Sau 6 tháng hoặc 8.000 – 10.000 km: mở xem tấm lọc gió. Ngả đen hoặc có mùi thì thay.',
+        'Sau 6 đến 12 tháng: kiểm tra lại lưỡi gạt, nhất là trước mùa mưa.',
+      ],
+      lien_ket: {
+        ten: 'Lịch kiểm tra đầy đủ theo số km',
+        href: '/kien-thuc/lich-kiem-tra-vat-tu-tam-nhin-va-khoang-lai-theo-km',
+      },
+    },
+    ket: 'Lúc lái xe ra khỏi gara, bạn mới nhận ra mình đã chịu đựng những món nhỏ ấy lâu đến thế nào.',
+    luu_y:
+      'Mỗi dòng xe dùng một cỡ khác nhau. Chưa chắc cỡ nào thì đọc tên xe và đời xe cho hotline trước khi mua.',
+  },
+  {
     slug: 'con-mua-luc-nam-gio-chieu',
     san_pham: 'gat-mua-aeroglide',
     nhom: 'Gạt mưa',
-    mang: 'chi',
     tieu_de: 'Cơn mưa lúc năm giờ chiều',
     tom_tat:
       'Một lưỡi gạt chai vì nắng có thể nằm yên nhiều tháng mà không ai để ý. Cho tới khi trời đổ mưa.',
@@ -101,7 +160,6 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     slug: 'mua-nguoc-gio-tren-cao-toc',
     san_pham: 'gat-mua-three-glide',
     nhom: 'Gạt mưa',
-    mang: 'than',
     tieu_de: 'Mưa ngược gió trên cao tốc',
     tom_tat: 'Xe chạy càng nhanh, gió càng muốn nhấc thanh gạt khỏi mặt kính.',
     anh: IMAGES.categories['gat-mua'],
@@ -153,7 +211,6 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     slug: 'mui-la-tren-xe-moi-sang',
     san_pham: 'loc-gio-dieu-hoa',
     nhom: 'Lọc gió điều hòa',
-    mang: 'dam',
     tieu_de: 'Mùi lạ trên xe mỗi sáng',
     tom_tat:
       'Có một tấm lọc nằm sau hộp đồ ghế phụ. Nhiều người đi xe mấy năm liền mà chưa từng thấy nó.',
@@ -211,7 +268,6 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     slug: 'chuyen-xe-ve-sau-bua-nuong',
     san_pham: 'loc-gio-dieu-hoa-cao-cap',
     nhom: 'Lọc gió cao cấp',
-    mang: 'do',
     tieu_de: 'Chuyến xe về sau bữa nướng',
     tom_tat: 'Bữa ăn đã xong. Mùi khói thì theo mọi người lên xe.',
     anh: IMAGES.viral.cabinFilterF6,
@@ -260,7 +316,6 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     slug: 'quang-sang-tren-kinh-luc-chin-gio-toi',
     san_pham: 'tay-o-kinh',
     nhom: 'Tẩy ố kính',
-    mang: 'than',
     tieu_de: 'Quầng sáng trên kính lúc chín giờ tối',
     tom_tat:
       'Kính rửa rất kỹ mà đêm về vẫn chói. Vấn đề nằm ở một lớp màng ban ngày khó nhìn thấy.',
@@ -310,7 +365,6 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     slug: 'bam-phun-nuoc-ma-khong-ra-giot-nao',
     san_pham: 'vien-sui-rua-kinh',
     nhom: 'Viên sủi rửa kính',
-    mang: 'do',
     tieu_de: 'Bấm phun nước mà không ra giọt nào',
     tom_tat: 'Nước rửa kính hay cạn đúng vào lúc kính bẩn nhất.',
     anh: IMAGES.viral.effervescentTablet,

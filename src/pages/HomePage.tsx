@@ -1,6 +1,8 @@
+import { ChevronRight } from 'lucide-react';
 import { useBrandHub } from '../context/BrandHubContext';
 import { config } from '../config';
 import type { Article } from '../data/articles';
+import { IMAGES } from '../data/images';
 import { TRANG_CAU_CHUYEN } from '../data/trang-cau-chuyen';
 import { Anh } from '../components/Anh';
 import { ColorTile } from '../components/ColorTile';
@@ -22,11 +24,11 @@ const HOME_SOLUTIONS = ['gat-mua-aeroglide', 'loc-gio-dieu-hoa', 'tay-o-kinh', '
 
 /** Năm câu chuyện: hai chuyện đầu dùng thẻ lớn. */
 const HOME_STORIES = [
+  'mot-buoi-sang-o-gara',
   'quang-sang-tren-kinh-luc-chin-gio-toi',
   'mui-la-tren-xe-moi-sang',
   'con-mua-luc-nam-gio-chieu',
   'bam-phun-nuoc-ma-khong-ra-giot-nao',
-  'mua-nguoc-gio-tren-cao-toc',
 ];
 
 interface NewsItem {
@@ -54,6 +56,59 @@ function formatDate(iso: string): string {
   return iso.split('-').reverse().join('/');
 }
 
+/** Hàng đầu tiên: câu chuyện chung về phụ tùng và thiết bị ô tô, trước khi nói tới từng sản phẩm. */
+function PartsStoryRow({ onNavigate }: HomePageProps) {
+  const path = '/cau-chuyen/mot-buoi-sang-o-gara';
+  return (
+    <article className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+      <a
+        href={path}
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate(path);
+        }}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="group block aspect-[16/9] self-start overflow-hidden md:order-2"
+      >
+        <Anh
+          image={IMAGES.viral.nhomSanPham}
+          decorative
+          sizes="(max-width: 768px) 100vw, 568px"
+          className="media-zoom-hover h-full w-full object-cover"
+        />
+      </a>
+      <div>
+        <h3 className="text-[26px] leading-[1.35] md:text-[32px]">
+          Phụ tùng và Thiết bị Ô&nbsp;tô
+        </h3>
+        <p className="mt-4 text-[17px] leading-[1.65] md:mt-6">
+          Sáng thứ Bảy, bạn đưa xe tới gara vì một tiếng rít trên kính lái. Người thợ vuốt lưỡi gạt
+          đã cứng, rút ra tấm lọc gió đen bụi, soi đèn vào lớp màng dầu trên kính, rồi bấm phun nước
+          mà vòi im. Bốn món đều nhỏ, và đều bị quên từ lâu. VINALSTAR bắt đầu từ chính những món
+          nhỏ ấy, để chủ xe tự thay được tại nhà và gara có đúng cỡ cho từng dòng xe.
+        </p>
+        <div className="mt-3">
+          <LienKet href={path} onNavigate={onNavigate} className="gach-chan">
+            Đọc trọn câu chuyện
+          </LienKet>
+        </div>
+        <a
+          href="/san-pham"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/san-pham');
+          }}
+          className="btn-primary mt-4 px-6 text-[16px]"
+        >
+          Xem tất cả sản phẩm
+          <ChevronRight className="btn-arrow h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        </a>
+      </div>
+    </article>
+  );
+}
+
 export function HomePage({ onNavigate }: HomePageProps) {
   const { products, knowledgeArticles, newsArticles } = useBrandHub();
   const solutions = HOME_SOLUTIONS.map((slug) => products.find((p) => p.slug === slug)).filter(
@@ -72,6 +127,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="khung">
           <h2 id="giai-phap-trang-chu">Khám phá các giải pháp của chúng tôi</h2>
           <div className="mt-6 space-y-14 md:mt-8 md:space-y-[100px]">
+            <PartsStoryRow onNavigate={onNavigate} />
             {solutions.map((product, i) => (
               <SolutionRow
                 key={product.slug}
@@ -88,13 +144,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* CÂU CHUYỆN: hai thẻ lớn, ba thẻ nhỏ */}
       <section aria-labelledby="cau-chuyen-trang-chu" className="nhip">
         <div className="khung">
-          <div className="flex flex-col justify-between gap-2 md:flex-row md:items-end md:gap-8">
-            <h2 id="cau-chuyen-trang-chu">Khám phá các câu chuyện của chúng tôi</h2>
-            <LienKet href="/cau-chuyen" onNavigate={onNavigate} className="shrink-0">
-              Tất cả câu chuyện
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:items-end md:gap-8">
+            <h2 id="cau-chuyen-trang-chu" className="md:col-span-2">
+              Khám phá tất cả các câu chuyện của chúng tôi
+            </h2>
+            <LienKet href="/cau-chuyen" onNavigate={onNavigate}>
+              Tìm hiểu tất cả các câu chuyện
             </LienKet>
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-6 md:gap-8">
+          <div className="mt-6 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-6 md:items-start md:gap-x-8 md:gap-y-12">
             {stories.map((story, i) => (
               <div key={story.slug} className={i < 2 ? 'md:col-span-3' : 'md:col-span-2'}>
                 <StoryCard

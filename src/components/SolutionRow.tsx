@@ -61,11 +61,11 @@ export function SolutionRow({
           {solution?.chu ?? product.mo_ta_ngan}
         </p>
         <div className="mt-3 flex flex-wrap gap-x-8">
-          <LienKet href={path} onNavigate={onNavigate}>
+          <LienKet href={path} onNavigate={onNavigate} className="gach-chan">
             Tìm hiểu về giải pháp
           </LienKet>
           {storyPath && (
-            <LienKet href={storyPath} onNavigate={onNavigate}>
+            <LienKet href={storyPath} onNavigate={onNavigate} className="gach-chan">
               Đọc câu chuyện
             </LienKet>
           )}

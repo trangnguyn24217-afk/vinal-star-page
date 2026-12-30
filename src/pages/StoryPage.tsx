@@ -48,7 +48,7 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
               image={story.anh}
               eager
               sizes="(max-width: 1024px) 100vw, 1300px"
-              className="aspect-[4/3] w-full object-cover sm:aspect-[21/10]"
+              className={`aspect-[4/3] w-full object-cover sm:aspect-[21/10] ${story.vi_tri_anh ?? ''}`}
             />
           </div>
         </header>
@@ -170,6 +170,29 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
                 </p>
               )}
             </div>
+            {!product && (
+              <div className="giay p-6 md:p-8 lg:col-span-5">
+                <h2 className="text-[22px]">Phụ tùng và thiết bị ô tô</h2>
+                <p className="mt-2 text-[17px] leading-[1.65] text-[var(--xam-chu)]">
+                  Gạt mưa, lọc gió điều hòa, kem tẩy ố kính và viên sủi rửa kính VINALSTAR.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                  <a
+                    href="/san-pham"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/san-pham');
+                    }}
+                    className="btn-primary px-6 text-[16px]"
+                  >
+                    Xem tất cả sản phẩm
+                  </a>
+                  <LienKet href="/dai-ly" onNavigate={onNavigate}>
+                    Dành cho gara
+                  </LienKet>
+                </div>
+              </div>
+            )}
             {product && (
               <div className="giay grid grid-cols-[104px_minmax(0,1fr)] gap-5 p-5 md:p-7 lg:col-span-5">
                 <span className="nen-studio block aspect-square self-start overflow-hidden">
