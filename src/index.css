@@ -1,0 +1,659 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * PHÔNG CHỮ ĐẶT NGAY TRÊN WEB (không phụ thuộc Google Fonts)
+ * Be Vietnam Pro cho cả tiêu đề và nội dung.
+ * ============================================================================ */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/be-vietnam-pro-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("/fonts/be-vietnam-pro-vietnamese-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* ============================================================================
+ * MÀU SẮC, KIỂU CHỮ & NHỊP CHUYỂN ĐỘNG DÙNG CHUNG TOÀN WEB
+ * ============================================================================ */
+:root {
+  --den: #202124;
+  --nen-toi: #202124;
+  --den-lop: #17181a;
+  --bac: #a8aaad;
+  --xam-dam: #33363b;
+  --xam: #686c73;
+  --xam-chu: #42464d;
+  --xam-nhat: #dcdfe3;
+  --xam-nen: #f4f4f2;
+  --nen-nga: #f4f4f2;
+  --anh-nen: #e8eaed;
+  --xam-input: #c9cdd2;
+  --trang: #ffffff;
+  --do: #c8202f;
+  --do-dam: #a31724;
+  --do-sang: #ef5362;
+  --thanh-cong: #202124;
+
+  --radius-vuong: 0px;
+
+  --ease-chuan: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-tuong-tac: 180ms;
+  --dur-anh: 900ms;
+}
+
+/* Góc quét của lưỡi gạt ở màn mở đầu */
+@property --goc-gat {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@theme {
+  --font-display: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-den: var(--den);
+  --color-nen-toi: var(--nen-toi);
+  --color-den-lop: var(--den-lop);
+  --color-xam-dam: var(--xam-dam);
+  --color-xam: var(--xam);
+  --color-xam-chu: var(--xam-chu);
+  --color-xam-nhat: var(--xam-nhat);
+  --color-xam-nen: var(--xam-nen);
+  --color-nen-nga: var(--nen-nga);
+  --color-trang: var(--trang);
+  --color-do: var(--do);
+  --color-do-dam: var(--do-dam);
+  --color-do-sang: var(--do-sang);
+  --color-thanh-cong: var(--thanh-cong);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--den);
+    background-color: var(--trang);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--den);
+    background-color: var(--trang);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(32px, 4.4vw, 60px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+
+  h2 {
+    font-size: clamp(27px, 2.9vw, 40px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.008em;
+  }
+
+  h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Focus bàn phím: 2px đen trên nền sáng */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [role="slider"]:focus-visible {
+    outline: 2px solid var(--den);
+    outline-offset: 2px;
+  }
+
+  /* Focus bàn phím: 2px trắng trên nền tối và nền đỏ */
+  .surface-dark a:focus-visible,
+  .surface-dark button:focus-visible,
+  .surface-dark input:focus-visible,
+  .surface-dark select:focus-visible,
+  .surface-dark textarea:focus-visible,
+  .surface-dark [role="slider"]:focus-visible,
+  .surface-red a:focus-visible,
+  .surface-red button:focus-visible {
+    outline: 2px solid var(--trang);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================================
+ * KIỂU CHỮ ĐẶC TRƯNG, NÚT TƯƠNG TÁC GPU & HIỆU ỨNG TINH TẾ
+ * ============================================================================ */
+@layer components {
+  /* Khung nội dung chung */
+  .khung {
+    width: 100%;
+    max-width: 1248px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .khung {
+      padding-inline: 40px;
+    }
+  }
+
+  /* Khoảng thở giữa các phần */
+  .nhip {
+    padding-block: clamp(40px, 4.6vw, 66px);
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 4.7vw, 64px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+
+  /* Lưới có ảnh tràn sát mép trái màn hình, cột chữ vẫn thẳng hàng với khung */
+  .luoi-tran {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 20px;
+    row-gap: 24px;
+  }
+
+  .luoi-tran > .o-tran {
+    grid-column: 1 / 3;
+  }
+
+  .luoi-tran > .o-duoi,
+  .luoi-tran > .o-ben {
+    grid-column: 2;
+  }
+
+  @media (min-width: 768px) {
+    .luoi-tran {
+      grid-template-columns: 40px minmax(0, 1fr) 40px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .luoi-tran {
+      grid-template-columns: minmax(40px, 1fr) minmax(0, 740px) minmax(0, 392px) minmax(40px, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 0;
+      row-gap: 12px;
+    }
+
+    .luoi-tran.mot-anh {
+      grid-template-columns: minmax(40px, 1fr) minmax(0, 1132px) minmax(40px, 1fr);
+    }
+
+    .luoi-tran.chia-doi {
+      grid-template-columns: minmax(40px, 1fr) minmax(0, 550px) minmax(0, 582px) minmax(40px, 1fr);
+    }
+
+    .luoi-tran > .o-tran {
+      grid-column: 1 / 3;
+    }
+
+    .luoi-tran > .o-duoi {
+      grid-column: 2;
+    }
+
+    .luoi-tran > .o-ben {
+      grid-column: 3;
+      grid-row: 1;
+      margin-left: 32px;
+      width: calc(100% - 32px);
+    }
+
+    /* Trang sản phẩm: cột chữ cao bằng cả ảnh lớn và hàng ảnh nhỏ */
+    .luoi-tran > .o-ben.ba-hang {
+      grid-row: 1 / span 3;
+    }
+  }
+
+  /* Liên kết chữ có mũi tên */
+  .lien-ket {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 4px;
+    color: var(--do);
+    font-size: 17px;
+    transition: color var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .lien-ket:hover {
+    color: var(--do-dam);
+  }
+
+  .lien-ket-lon {
+    display: flex;
+    flex: 1 1 0%;
+    min-height: 76px;
+    justify-content: space-between;
+    color: inherit;
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 600;
+  }
+
+  .lien-ket-lon:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .mui-ten {
+    flex-shrink: 0;
+    transition: translate var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .lien-ket:hover .mui-ten,
+  .the-anh:hover .mui-ten {
+    translate: 4px 0;
+  }
+
+  .the-anh h2,
+  .the-anh h3 {
+    transition: color var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .the-anh:hover h2,
+  .the-anh:hover h3 {
+    color: var(--do);
+  }
+
+  .eyebrow-light {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--do);
+  }
+
+  .eyebrow-dark {
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--do-sang);
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Liên kết menu: gạch chân đỏ 2px trượt từ trái sang phải (chỉ animate scaleX) */
+  .nav-link-underline {
+    position: relative;
+  }
+
+  .nav-link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--do);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .nav-link-underline:hover::after,
+  .nav-link-underline[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Nút chính góc vuông sắc nét */
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-vuong);
+    background-color: var(--do);
+    color: var(--trang);
+    font-weight: 400;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-tuong-tac) var(--ease-chuan),
+      transform var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--do-dam);
+  }
+
+  .btn-primary:active {
+    background-color: var(--do-dam);
+    transform: scale(0.98);
+  }
+
+  .btn-primary:disabled {
+    background-color: var(--xam);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Nút viền góc vuông */
+  .btn-outline {
+    position: relative;
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-vuong);
+    border: 1px solid var(--do);
+    background-color: var(--trang);
+    color: var(--do);
+    font-weight: 400;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-tuong-tac) var(--ease-chuan),
+      color var(--dur-tuong-tac) var(--ease-chuan),
+      border-color var(--dur-tuong-tac) var(--ease-chuan),
+      transform var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--do);
+    color: var(--trang);
+    border-color: var(--do);
+  }
+
+  .btn-outline:active {
+    transform: scale(0.98);
+  }
+
+  /* Nút thẻ sản phẩm "Xem chi tiết": tô đỏ quét từ trái sang phải (chỉ dùng scaleX), chữ đổi sang trắng */
+  .btn-wipe-red {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--den);
+    background-color: var(--trang);
+    color: var(--den);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      color var(--dur-tuong-tac) var(--ease-chuan),
+      border-color var(--dur-tuong-tac) var(--ease-chuan),
+      transform var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .btn-wipe-red::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--do);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms var(--ease-chuan);
+  }
+
+  .btn-wipe-red > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-wipe-red:hover {
+    color: var(--trang);
+    border-color: var(--do);
+  }
+
+  .btn-wipe-red:hover::before {
+    transform: scaleX(1);
+  }
+
+  .btn-wipe-red:active {
+    transform: scale(0.98);
+  }
+
+  /* Mũi tên trên mọi nút dịch sang phải 4px khi hover */
+  .btn-primary .btn-arrow,
+  .btn-outline .btn-arrow,
+  .btn-wipe-red .btn-arrow,
+  .btn-arrow-trigger .btn-arrow {
+    transition: transform var(--dur-tuong-tac) var(--ease-chuan);
+  }
+
+  .btn-primary:hover .btn-arrow,
+  .btn-outline:hover .btn-arrow,
+  .btn-wipe-red:hover .btn-arrow,
+  .btn-arrow-trigger:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Thẻ sản phẩm: ảnh phóng 1.04 trong khung ở tốc độ 700ms mượt */
+  .product-card {
+    position: relative;
+    background-color: var(--trang);
+  }
+
+  .product-card .product-card-media,
+  .media-zoom-hover {
+    transition: transform var(--dur-anh) var(--ease-chuan);
+    will-change: transform;
+  }
+
+  .product-card:hover .product-card-media,
+  .group:hover .media-zoom-hover {
+    transform: scale(1.035);
+  }
+
+  /* Chấm tròn điểm chạm (+): vòng sóng mờ lan nhẹ mỗi 2,4 giây (hiệu ứng lặp duy nhất toàn trang) */
+  .hotspot-ripple-ring {
+    animation: hotspotRipple 2.4s var(--ease-chuan) infinite;
+    will-change: transform, opacity;
+  }
+
+  /* Nền phòng chụp sáng cho ảnh đã tách nền */
+  .nen-studio {
+    background: radial-gradient(110% 95% at 68% 34%, #ffffff 0%, #eceff1 46%, #cdd5d9 100%);
+  }
+
+  .nen-studio-toi {
+    background: radial-gradient(90% 120% at 50% 34%, #464f56 0%, #2f353a 55%, #22272b 100%);
+  }
+
+  .bong-san-pham {
+    filter: drop-shadow(0 34px 34px rgba(17, 24, 30, 0.28));
+  }
+
+  /* ------------------------------------------------------------------
+   * MÀN MỞ ĐẦU: lưỡi AeroGlide quét một lượt, kính mưa trong lại
+   * ------------------------------------------------------------------ */
+  .kinh-mua {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    -webkit-mask-image: conic-gradient(
+      from -96deg at 50% 116%,
+      transparent var(--goc-gat),
+      #000 calc(var(--goc-gat) + 0.25deg)
+    );
+    mask-image: conic-gradient(
+      from -96deg at 50% 116%,
+      transparent var(--goc-gat),
+      #000 calc(var(--goc-gat) + 0.25deg)
+    );
+    animation: gatKinh 1.7s cubic-bezier(0.62, 0.02, 0.24, 1) 0.45s both;
+  }
+
+  .luoi-gat {
+    position: absolute;
+    left: 50%;
+    bottom: -16%;
+    z-index: 21;
+    height: 118%;
+    width: 0;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    animation: quayLuoi 1.7s cubic-bezier(0.62, 0.02, 0.24, 1) 0.45s both;
+  }
+
+  .luoi-gat img {
+    position: absolute;
+    bottom: 6%;
+    left: 0;
+    height: 92%;
+    width: auto;
+    max-width: none;
+    transform: translateX(-50%) rotate(-21deg);
+    filter: drop-shadow(0 18px 22px rgba(8, 14, 20, 0.45));
+  }
+
+  .thanh-cho {
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: chayThanh 7s linear forwards;
+  }
+
+  .thanh-cho[data-dung="true"] {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gatKinh {
+  from {
+    --goc-gat: 0deg;
+    visibility: visible;
+  }
+  to {
+    --goc-gat: 192deg;
+    visibility: hidden;
+  }
+}
+
+@keyframes quayLuoi {
+  from {
+    transform: rotate(-96deg);
+    visibility: visible;
+  }
+  to {
+    transform: rotate(96deg);
+    visibility: hidden;
+  }
+}
+
+@keyframes chayThanh {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hotspotRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+ * NGƯỜI DÙNG TẮT HIỆU ỨNG TRÊN MÁY: BỎ MỌI CHUYỂN ĐỘNG TRƯỢT / PHÓNG / QUÉT
+ * ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .kinh-mua,
+  .luoi-gat {
+    display: none;
+  }
+
+  .hotspot-ripple-ring,
+  .thanh-cho {
+    animation: none !important;
+  }
+
+  .hotspot-ripple-ring {
+    opacity: 0 !important;
+  }
+
+  .product-card:hover .product-card-media,
+  .group:hover .media-zoom-hover,
+  .btn-primary:hover .btn-arrow,
+  .btn-outline:hover .btn-arrow,
+  .btn-wipe-red:hover .btn-arrow,
+  .btn-arrow-trigger:hover .btn-arrow,
+  .lien-ket:hover .mui-ten,
+  .the-anh:hover .mui-ten,
+  .btn-primary:active,
+  .btn-outline:active,
+  .btn-wipe-red:active {
+    transform: none !important;
+    translate: none !important;
+  }
+}

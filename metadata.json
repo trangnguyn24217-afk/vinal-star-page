@@ -1,0 +1,8 @@
+{
+  "name": "Remix VINALSTAR – Phụ Kiện Ô Tô Chính Hãng | VINAL AUTO",
+  "description": "Catalogue sản phẩm chính hãng của thương hiệu phụ kiện ô tô VINALSTAR (Công ty VINAL AUTO): gạt mưa ô tô, lọc gió điều hòa ô tô, tẩy ố kính ô tô VN-TOK và viên sủi rửa kính.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
