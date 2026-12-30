@@ -24,8 +24,8 @@ export function ContactBand({ title, description, position, onNavigate }: Contac
         />
         <ColorTile
           mang="than"
-          title="Gửi câu hỏi cho chúng tôi."
-          label="Đến trang biểu mẫu"
+          title="Không tiện gọi? Viết cho bên mình."
+          label="Mở biểu mẫu"
           href="/lien-he"
           onNavigate={onNavigate}
         />

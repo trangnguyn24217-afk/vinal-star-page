@@ -13,6 +13,7 @@ interface FooterProps {
 const FOOTER_LINKS = [
   { label: 'Sản phẩm & Dịch vụ', href: '/san-pham' },
   { label: 'Câu chuyện', href: '/cau-chuyen' },
+  { label: 'Tự chăm xe', href: '/kien-thuc' },
   { label: 'Về VINALSTAR', href: '/gioi-thieu' },
   { label: 'Hỗ trợ và bảo hành', href: '/ho-tro' },
   { label: 'Điểm bán và đại lý', href: '/dai-ly' },

@@ -89,7 +89,6 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        kicker="Chúng tôi có thể giúp gì cho bạn?"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Hỗ trợ và bảo hành"

@@ -8,6 +8,8 @@ interface StoryCardProps {
   /** 'lon' có thêm câu tóm tắt; 'vua' cho hàng hai thẻ; 'nho' cho hàng ba, bốn thẻ */
   size?: 'lon' | 'vua' | 'nho';
   headingLevel?: 'h2' | 'h3';
+  /** Nền phần chữ; đặt trên mảng xám thì dùng 'suong' */
+  nen?: 'thep' | 'suong';
 }
 
 /** Thẻ câu chuyện: ảnh đời sống ở trên, tên chuyện nằm trên nền xám nhạt, rê chuột thì chữ chuyển đỏ. */
@@ -16,6 +18,7 @@ export function StoryCard({
   onNavigate,
   size = 'nho',
   headingLevel: Heading = 'h2',
+  nen = 'thep',
 }: StoryCardProps) {
   const large = size === 'lon';
   const wide = size !== 'nho';
@@ -38,7 +41,7 @@ export function StoryCard({
           className="media-zoom-hover h-full w-full object-cover"
         />
       </span>
-      <span className={`mang mang-thep block p-5 md:p-6`}>
+      <span className={`mang mang-${nen} block p-5 md:p-6`}>
         <span className="block text-[15px]">{story.nhom}</span>
         <Heading
           className={`mt-1 leading-[1.4] ${wide ? 'text-[21px] md:text-[23px]' : 'text-[19px] md:text-[20px]'}`}

@@ -70,14 +70,13 @@ export function ProductsOverviewPage({ breadcrumbs, onNavigate }: ProductsOvervi
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        kicker="VINALSTAR"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
-        title={activeCategory ? activeCategory.name : 'Sản phẩm & Dịch vụ'}
+        title={activeCategory ? activeCategory.name : 'Mỗi chuyện trên xe, một cách gỡ'}
         description={
           activeCategory
             ? activeCategory.shortDescription
-            : 'Gạt mưa, lọc gió điều hòa, tẩy ố kính và viên sủi rửa kính. Chọn từng sản phẩm để xem thông số, cấu tạo và cách dùng.'
+            : 'Gạt mưa, lọc gió điều hòa, kem tẩy ố kính và viên sủi rửa kính. Tìm cảnh giống xe bạn nhất, rồi xem sản phẩm phía sau.'
         }
       />
 

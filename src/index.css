@@ -396,7 +396,9 @@
   }
 
   .mang-thep {
+    --den: #1c1c1e;
     --do: #a81318;
+    --do-dam: #7e0c10;
     --xam-chu: #434347;
     --xam: #55555a;
     --xam-nhat: #c6c8cc;
@@ -527,52 +529,41 @@
     pointer-events: none;
   }
 
-  /* Trang chủ: ảnh mở đầu và lời dẫn đặt thẳng trên ảnh */
-  .anh-mo-dau {
-    aspect-ratio: 4 / 3;
+  /* Trang chủ: cảnh mở đầu tràn hết bề ngang, chữ nằm trên phần ảnh đã phủ tối */
+  .mo-dau {
+    /* Điện thoại: trừ thêm thanh thao tác dưới đáy để hai nút không bị che */
+    min-height: min(calc(100vh - 200px), 700px);
+    min-height: min(calc(100svh - 132px), 700px);
   }
 
-  .chu-tren-anh {
-    width: 100%;
-    padding: 0 20px 22px;
-    text-shadow: 0 2px 24px rgba(8, 10, 12, 0.45);
+  @media (min-width: 768px) {
+    .mo-dau {
+      min-height: min(calc(100vh - 98px), 760px);
+    }
   }
 
-  .chu-nho {
-    font-size: clamp(20px, 5.2vw, 30px);
-    line-height: 1.3;
+  .mo-dau-bong {
+    background:
+      linear-gradient(to top, rgba(8, 10, 12, 0.86) 0%, rgba(8, 10, 12, 0.42) 46%, rgba(8, 10, 12, 0) 82%),
+      linear-gradient(to right, rgba(8, 10, 12, 0.5) 0%, rgba(8, 10, 12, 0) 62%);
   }
 
-  .chu-lon {
-    font-size: clamp(46px, 13.6vw, 84px);
+  .mo-dau-chu {
+    font-size: clamp(46px, 8.4vw, 116px);
     line-height: 1.12;
     letter-spacing: -0.02em;
   }
 
-  @media (min-width: 640px) {
-    .anh-mo-dau {
-      aspect-ratio: 16 / 9;
-    }
+  /* Con số đứng riêng trong câu chuyện và trang giới thiệu */
+  .con-so {
+    font-size: clamp(64px, 11vw, 148px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
 
-  @media (min-width: 768px) {
-    .chu-tren-anh {
-      padding: 0 40px 32px;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .chu-tren-anh {
-      padding: 0 32px 40px max(40px, calc((100vw - 1104px) / 2));
-    }
-
-    .chu-nho {
-      font-size: clamp(28px, 2.9vw, 44px);
-    }
-
-    .chu-lon {
-      font-size: clamp(80px, 8.6vw, 132px);
-    }
+  /* Khoảng thở rộng hơn cho các phần chính trên trang chủ */
+  .nhip-lon {
+    padding-block: clamp(52px, 7vw, 104px);
   }
 
   /* Ô màu lớn */

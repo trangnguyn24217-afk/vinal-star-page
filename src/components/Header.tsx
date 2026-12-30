@@ -34,11 +34,10 @@ interface PrimaryDrawerItem {
 const PRIMARY_DRAWER_ITEMS: PrimaryDrawerItem[] = [
   { id: 'products', label: 'Sản phẩm & Dịch vụ', drawerKey: 'products' },
   { id: 'real-stories', label: 'Câu chuyện', href: '/cau-chuyen' },
-  { id: 'tech', label: 'Công nghệ vật liệu', href: '/cong-nghe' },
+  { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
+  { id: 'company', label: 'Về VINALSTAR', drawerKey: 'company' },
   { id: 'dealers', label: 'Điểm bán và đại lý', href: '/dai-ly' },
-  { id: 'stories', label: 'Kiến thức chăm xe', href: '/kien-thuc' },
   { id: 'support', label: 'Hỗ trợ và bảo hành', href: '/ho-tro' },
-  { id: 'company', label: 'Về công ty', drawerKey: 'company' },
   { id: 'contact', label: 'Liên hệ', href: '/lien-he' },
 ];
 
@@ -108,9 +107,26 @@ function buildProductsSubGroups(): SubGroupItem[] {
           description: 'Định lượng 1 viên pha 4 lít nước sạch (lọ 15 viên)',
           href: '/san-pham/vien-sui-rua-kinh',
         },
+      ],
+    },
+    {
+      id: 'cong-nghe',
+      label: 'Vật liệu bên trong',
+      href: '/cong-nghe',
+    },
+    {
+      id: 'moc-bao-duong',
+      label: 'Mốc kiểm tra xe',
+      children: [
         {
-          label: 'Kiểm tra kính và gạt mưa trước mùa mưa',
+          label: 'Trước mùa mưa',
+          description: 'Kiểm tra kính và gạt mưa theo 3 bước',
           href: '/chien-dich/an-toan-tam-nhin-mua-mua',
+        },
+        {
+          label: 'Mỗi 10.000 km',
+          description: 'Mở xem và thay lọc gió điều hòa',
+          href: '/chien-dich/khong-khi-khoang-lai-10000km',
         },
       ],
     },
@@ -141,7 +157,7 @@ function buildProductsSubGroups(): SubGroupItem[] {
 const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   {
     id: 'cau-chuyen',
-    label: 'Giới thiệu công ty',
+    label: 'Chuyện của VINALSTAR',
     href: '/gioi-thieu',
   },
   {
@@ -150,30 +166,9 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
     href: '/gioi-thieu#media-center',
   },
   {
-    id: 'cong-nghe',
-    label: 'Công nghệ vật liệu',
-    href: '/cong-nghe',
-  },
-  {
     id: 'tin-tuc',
     label: 'Tin tức',
     href: '/tin-tuc',
-  },
-  {
-    id: 'chien-dich',
-    label: 'Mốc bảo dưỡng xe',
-    children: [
-      {
-        label: 'An toàn Tầm nhìn Mùa mưa',
-        description: 'Quy trình 3 bước xử lý kính & gạt mưa trước mùa mưa',
-        href: '/chien-dich/an-toan-tam-nhin-mua-mua',
-      },
-      {
-        label: 'Mốc 10.000 km Không khí Khoang lái',
-        description: 'Kiểm tra và thay mới lọc gió điều hòa hai lớp F6 + Carbon',
-        href: '/chien-dich/khong-khi-khoang-lai-10000km',
-      },
-    ],
   },
   {
     id: 'chinh-sach',
@@ -189,29 +184,35 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
 ];
 
-type TopTabId = 'products' | 'stories' | 'company';
+type TopTabId = 'products' | 'stories' | 'guides' | 'company';
 
-/** 3 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
+/** 4 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
 const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
   { id: 'products', label: 'Sản phẩm & Dịch vụ', href: '/san-pham', drawerKey: 'products' },
   { id: 'stories', label: 'Câu chuyện', href: '/cau-chuyen' },
-  { id: 'company', label: 'Về công ty', href: '/gioi-thieu', drawerKey: 'company' },
+  { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
+  { id: 'company', label: 'Về VINALSTAR', href: '/gioi-thieu', drawerKey: 'company' },
 ];
 
 function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
   if (tab === 'products') {
-    return currentPath === '/san-pham' || currentPath.startsWith('/san-pham/');
+    return (
+      currentPath === '/san-pham' ||
+      currentPath.startsWith('/san-pham/') ||
+      currentPath === '/cong-nghe' ||
+      currentPath.startsWith('/chien-dich/')
+    );
   }
   if (tab === 'stories') {
     return currentPath.startsWith('/cau-chuyen');
   }
+  if (tab === 'guides') {
+    return currentPath.startsWith('/kien-thuc');
+  }
   return (
     currentPath === '/gioi-thieu' ||
-    currentPath === '/cong-nghe' ||
     currentPath === '/dai-ly' ||
-    currentPath.startsWith('/kien-thuc') ||
     currentPath.startsWith('/tin-tuc') ||
-    currentPath.startsWith('/chien-dich/') ||
     currentPath === '/ho-tro' ||
     currentPath.startsWith('/chinh-sach/') ||
     currentPath === '/lien-he'
@@ -333,7 +334,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             />
           </a>
 
-          {/* Cụm phải: 3 mục chính, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
+          {/* Cụm phải: 4 mục chính, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
           <div className="flex h-full items-center gap-2 sm:gap-4">
             <nav
               aria-label="Điều hướng chính VINALSTAR"
@@ -399,11 +400,11 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         </div>
       </div>
 
-      {/* Bảng Điều hướng Đa cột chuẩn Bosch (Desktop 3 cột & Mobile từng bước) */}
+      {/* Bảng điều hướng nhiều cột (Desktop 3 cột & Mobile từng bước) */}
       <AnimatePresence>
         {drawerOpen && (
           <motion.div
-            key="bosch-navigation-drawer"
+            key="bang-dieu-huong"
             initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
@@ -474,7 +475,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               {/* Cột 2: Tổng quan & Nhóm giải pháp của nhánh đang chọn */}
               <div className="col-span-4">
                 <p className="flex min-h-[72px] items-center border-b border-[var(--xam-nhat)] text-[15px] font-bold text-[var(--den)]">
-                  {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}
+                  {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về VINALSTAR'}
                 </p>
 
                 <ul>
@@ -647,7 +648,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     <span>Quay lại menu chính</span>
                   </button>
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
-                    {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}
+                    {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về VINALSTAR'}
                   </p>
                   <ul className="divide-y divide-[var(--xam-nhat)] border-b border-[var(--xam-nhat)]">
                     <li>
@@ -706,7 +707,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     className="flex min-h-[48px] items-center gap-1.5 text-[14.5px] font-semibold text-[var(--xam-chu)]"
                   >
                     <ChevronLeft className="h-4 w-4" />
-                    <span>{activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}</span>
+                    <span>{activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về VINALSTAR'}</span>
                   </button>
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
                     {activeSubGroup.label}

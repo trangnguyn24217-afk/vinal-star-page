@@ -70,7 +70,6 @@ export function ContactPage({ breadcrumbs, onNavigate }: ContactPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        kicker="Chúng tôi có thể giúp bạn bằng cách nào?"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Liên hệ"

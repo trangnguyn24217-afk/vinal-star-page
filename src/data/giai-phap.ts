@@ -1,37 +1,63 @@
 import { IMAGES, type ImageEntry } from './images';
 
 /**
- * Hàng giải pháp trên trang chủ và trang Sản phẩm & Dịch vụ: bắt đầu từ chuyện khách gặp,
- * rồi mới nói sản phẩm giải quyết thế nào. Tra theo slug sản phẩm.
+ * Hàng sản phẩm trên trang chủ và trang Sản phẩm, tra theo slug.
+ *
+ * Mỗi hàng đi theo một nhịp: cảnh khách gặp trên xe, một con số dễ nhớ, rồi sản phẩm gỡ thế nào.
+ * Con số lấy từ thông số trong products.js, không tự đặt ra.
  */
 export interface GiaiPhap {
+  /** Cảnh quen thuộc trên xe, chưa nhắc tới sản phẩm */
+  canh: string;
+  /** Con số lớn đứng riêng */
+  so: string;
+  so_nghia: string;
+  /** Sản phẩm giải quyết thế nào */
   chu: string;
   anh: ImageEntry;
 }
 
 export const GIAI_PHAP: Record<string, GiaiPhap> = {
   'gat-mua-aeroglide': {
-    chu: 'Mưa đổ xuống giữa đường về, gạt mưa rít lên và để lại một vệt nước ngay tầm mắt. AeroGlide có thanh thép đàn hồi 14 mm ôm theo độ cong của kính, lưỡi cao su phủ Graphite Nano để hạn chế tiếng rít. Có 7 cỡ từ 14 đến 26 inch.',
+    canh: 'Mưa đổ xuống giữa đường về. Gạt mưa rít lên, để lại một vệt nước ngay tầm mắt.',
+    so: '7 cỡ',
+    so_nghia: 'từ 14 đến 26 inch, chọn riêng cho từng bên',
+    chu: 'Thanh thép đàn hồi 14 mm ôm theo độ cong của kính. Lưỡi cao su phủ Graphite Nano để hạn chế tiếng rít.',
     anh: IMAGES.viral.wiperAeroGlide,
   },
   'gat-mua-three-glide': {
-    chu: 'Xe chạy càng nhanh, gió càng muốn nhấc thanh gạt khỏi mặt kính. THREE-GLIDE dùng khung thép nhớ SK5 chia lực ép ra 8 điểm, vỏ ba đoạn khí động học giữ thân gạt đầm chắc trước gió ngược.',
+    canh: 'Xe lên cao tốc, gió tạt ngược. Thanh gạt rung, nước lọt qua ngay giữa kính.',
+    so: '8 điểm',
+    so_nghia: 'ép lưỡi gạt nằm sát mặt kính',
+    chu: 'Khung thép nhớ SK5 chia đều lực ép dọc theo lưỡi. Vỏ ba đoạn khí động học giữ thân gạt đầm chắc trước gió ngược.',
     anh: IMAGES.categories['gat-mua'],
   },
   'loc-gio-dieu-hoa': {
-    chu: 'Bật điều hòa mà mùi ẩm mốc ra trước hơi mát thường là do tấm lọc nằm sau hộp đồ ghế phụ. Lọc gió VINALSTAR giữ bụi mịn bằng giấy lọc F6 và giảm mùi bằng than hoạt tính. Có hơn 30 cỡ, phần lớn xe tự thay được tại nhà.',
+    canh: 'Bảy giờ sáng, bạn bật điều hòa. Mùi ẩm mốc phả ra trước cả hơi mát.',
+    so: 'Hơn 30 cỡ',
+    so_nghia: 'theo dòng xe và đời xe',
+    chu: 'Giấy lọc F6 giữ bụi mịn, than hoạt tính giảm mùi. Phần lớn xe tự thay được tại nhà theo 4 bước.',
     anh: IMAGES.viral.cabinFilterF6,
   },
   'loc-gio-dieu-hoa-cao-cap': {
-    chu: 'Mùi đồ ăn và khói xe hay ở lại rất lâu trong khoang xe kín. Bản mặt trắng VN-LGDH-V ghép giấy lọc F6 và than hoạt tính Iodine 800 mg/g vào cùng một tấm, hiện có 3 cỡ.',
+    canh: 'Bữa nướng đã xong. Mùi khói theo mọi người lên xe và ở lại đến sáng hôm sau.',
+    so: '800 mg/g',
+    so_nghia: 'chỉ số Iodine của lớp than hoạt tính',
+    chu: 'Bản mặt trắng VN-LGDH-V ghép giấy lọc F6 và than hoạt tính vào cùng một tấm. Hiện có 3 cỡ.',
     anh: IMAGES.products.locGio.gallery[5],
   },
   'tay-o-kinh': {
-    chu: 'Kính rửa rất kỹ mà đêm về đèn xe đối diện vẫn loang khắp mặt kính, đó thường là màng dầu. Kem VN-TOK chứa Cerium Dioxide, làm sạch màng dầu, vết ố và cặn canxi ở mặt kính ngoài. Chai liền sẵn đế chà.',
+    canh: 'Kính rửa rất kỹ mà đêm về, đèn xe đối diện vẫn loang khắp mặt kính.',
+    so: '1 chai',
+    so_nghia: 'có sẵn kem, tay cầm và đế chà',
+    chu: 'Quầng sáng ấy thường là do màng dầu. Kem VN-TOK chứa Cerium Dioxide, làm sạch màng dầu, vết ố và cặn canxi ở mặt kính ngoài.',
     anh: IMAGES.buoc.tok[2],
   },
   'vien-sui-rua-kinh': {
-    chu: 'Đường dài nhiều bụi, bấm phun nước mà không ra giọt nào. Thả 1 viên sủi vào 4 lít nước sạch là có nước rửa kính, không phải chở theo can. Lọ 15 viên pha được 60 lít.',
+    canh: 'Đường dài nhiều bụi. Bạn bấm phun nước mà không ra giọt nào.',
+    so: '60 lít',
+    so_nghia: 'nước rửa kính, pha từ một lọ 15 viên',
+    chu: 'Thả 1 viên vào 4 lít nước sạch là dùng được, không phải chở theo can.',
     anh: IMAGES.buoc.sui[0],
   },
 };

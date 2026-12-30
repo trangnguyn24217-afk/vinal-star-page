@@ -256,7 +256,7 @@ interface AddToCartShopeeButtonProps {
 }
 
 /**
- * Nút đỏ chuẩn Bosch-style: "Mua trên Shopee [↗]"
+ * Nút đỏ "Mua trên Shopee"
  * Khi bấm mở hộp thoại hiển thị đường dẫn mua sản phẩm trên sàn Shopee.
  */
 export function AddToCartShopeeButton({

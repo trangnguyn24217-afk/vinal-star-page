@@ -1,167 +1,170 @@
-import { ChevronRight } from 'lucide-react';
 import { useBrandHub } from '../context/BrandHubContext';
 import { config } from '../config';
-import type { Article } from '../data/articles';
 import { IMAGES } from '../data/images';
 import { TRANG_CAU_CHUYEN } from '../data/trang-cau-chuyen';
 import { Anh } from '../components/Anh';
+import { ArticleCard } from '../components/ArticleCard';
 import { ColorTile } from '../components/ColorTile';
 import { CustomerReviews } from '../components/CustomerReviews';
 import { HomeHero } from '../components/HomeHero';
 import { LienKet } from '../components/LienKet';
+import { RevealBlock } from '../components/MotionPrimitives';
 import { SolutionRow } from '../components/SolutionRow';
 import { StoryCard } from '../components/StoryCard';
-import { keepCodesTogether } from '../components/ToiGian';
-import { buildUtmUrl, getReadyChannels } from '../utils/siteLogic';
+import { SymptomPicker } from '../components/SymptomPicker';
 import { trackEvent } from '../utils/tracking';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-/** Bốn giải pháp trên trang chủ, theo thứ tự hiện trên web. */
-const HOME_SOLUTIONS = ['gat-mua-aeroglide', 'loc-gio-dieu-hoa', 'tay-o-kinh', 'vien-sui-rua-kinh'];
+/** Bốn sản phẩm trên trang chủ, theo thứ tự hiện trên web. */
+const HOME_PRODUCTS = ['gat-mua-aeroglide', 'loc-gio-dieu-hoa', 'tay-o-kinh', 'vien-sui-rua-kinh'];
 
-/** Năm câu chuyện: hai chuyện đầu dùng thẻ lớn. */
-const HOME_STORIES = [
-  'mot-buoi-sang-o-gara',
+/** Câu chuyện mở đầu cho cả bộ sản phẩm. */
+const LEAD_STORY = 'mot-buoi-sang-o-gara';
+
+/** Ba chuyện chưa có ở mục "Xe bạn đang gặp chuyện gì?" hoặc đáng đọc thêm. */
+const MORE_STORIES = [
+  'mua-nguoc-gio-tren-cao-toc',
+  'chuyen-xe-ve-sau-bua-nuong',
   'quang-sang-tren-kinh-luc-chin-gio-toi',
-  'mui-la-tren-xe-moi-sang',
-  'con-mua-luc-nam-gio-chieu',
-  'bam-phun-nuoc-ma-khong-ra-giot-nao',
 ];
 
-interface NewsItem {
-  article: Article;
-  tag: string;
-  path: string;
-}
+/** Ba bài chủ xe tự làm được ngay. */
+const HOME_GUIDES = [
+  'cach-chon-kich-thuoc-gat-mua',
+  'cach-thay-loc-gio-dieu-hoa-tai-nha',
+  'cach-tay-o-kinh-o-to-tai-nha',
+];
 
-/** Ba mục mới nhất: ưu tiên tin tức, thiếu thì thêm bài hướng dẫn cho đủ hàng. */
-function pickLatest(news: Article[], guides: Article[]): NewsItem[] {
-  const newsItems = news.map((article) => ({
-    article,
-    tag: 'Tin tức',
-    path: `/tin-tuc/${article.slug}`,
-  }));
-  const newsSlugs = new Set(news.map((n) => n.slug));
-  const guideItems = guides
-    .filter((g) => !newsSlugs.has(g.slug))
-    .map((article) => ({ article, tag: 'Hướng dẫn', path: `/kien-thuc/${article.slug}` }));
-  return [...newsItems, ...guideItems].slice(0, 3);
-}
-
-/** '2026-12-29' -> '29/12/2026' */
-function formatDate(iso: string): string {
-  return iso.split('-').reverse().join('/');
-}
-
-/** Hàng đầu tiên: câu chuyện chung về phụ tùng và thiết bị ô tô, trước khi nói tới từng sản phẩm. */
-function PartsStoryRow({ onNavigate }: HomePageProps) {
-  const path = '/cau-chuyen/mot-buoi-sang-o-gara';
-  return (
-    <article className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-      <a
-        href={path}
-        onClick={(e) => {
-          e.preventDefault();
-          onNavigate(path);
-        }}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="group block aspect-[16/9] self-start overflow-hidden md:order-2"
-      >
-        <Anh
-          image={IMAGES.viral.nhomSanPham}
-          decorative
-          sizes="(max-width: 768px) 100vw, 568px"
-          className="media-zoom-hover h-full w-full object-cover"
-        />
-      </a>
-      <div>
-        <h3 className="text-[26px] leading-[1.35] md:text-[32px]">
-          Phụ tùng và Thiết bị Ô&nbsp;tô
-        </h3>
-        <p className="mt-4 text-[17px] leading-[1.65] md:mt-6">
-          Sáng thứ Bảy, bạn đưa xe tới gara vì một tiếng rít trên kính lái. Người thợ vuốt lưỡi gạt
-          đã cứng, rút ra tấm lọc gió đen bụi, soi đèn vào lớp màng dầu trên kính, rồi bấm phun nước
-          mà vòi im. Bốn món đều nhỏ, và đều bị quên từ lâu. VINALSTAR bắt đầu từ chính những món
-          nhỏ ấy, để chủ xe tự thay được tại nhà và gara có đúng cỡ cho từng dòng xe.
-        </p>
-        <div className="mt-3">
-          <LienKet href={path} onNavigate={onNavigate} className="gach-chan">
-            Đọc trọn câu chuyện
-          </LienKet>
-        </div>
-        <a
-          href="/san-pham"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/san-pham');
-          }}
-          className="btn-primary mt-4 px-6 text-[16px]"
-        >
-          Xem tất cả sản phẩm
-          <ChevronRight className="btn-arrow h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-        </a>
-      </div>
-    </article>
-  );
-}
-
+/**
+ * Trang chủ đi theo mạch: cảnh trên đường, dấu hiệu khách đang gặp, VINALSTAR là ai,
+ * từng sản phẩm gỡ từng chuyện, câu chuyện để đọc thêm, việc tự làm được, rồi mới tới liên hệ.
+ */
 export function HomePage({ onNavigate }: HomePageProps) {
-  const { products, knowledgeArticles, newsArticles } = useBrandHub();
-  const solutions = HOME_SOLUTIONS.map((slug) => products.find((p) => p.slug === slug)).filter(
+  const { products, knowledgeArticles } = useBrandHub();
+  const homeProducts = HOME_PRODUCTS.map((slug) => products.find((p) => p.slug === slug)).filter(
     (p): p is NonNullable<typeof p> => Boolean(p)
   );
-  const stories = HOME_STORIES.map((slug) => TRANG_CAU_CHUYEN.find((s) => s.slug === slug)!);
-  const latest = pickLatest(newsArticles, knowledgeArticles);
-  const channels = getReadyChannels().filter((c) => c.loai === 'online');
+  const findStory = (slug: string) => TRANG_CAU_CHUYEN.find((s) => s.slug === slug)!;
+  const lead = findStory(LEAD_STORY);
+  const leadPath = `/cau-chuyen/${lead.slug}`;
+  const guides = HOME_GUIDES.map((slug) => knowledgeArticles.find((a) => a.slug === slug)).filter(
+    (a): a is NonNullable<typeof a> => Boolean(a)
+  );
 
   return (
     <div className="bg-[var(--trang)]">
       <HomeHero onNavigate={onNavigate} />
 
-      {/* GIẢI PHÁP: ảnh một nửa, chữ một nửa, đổi bên xen kẽ */}
-      <section aria-labelledby="giai-phap-trang-chu" className="nhip">
+      <SymptomPicker onNavigate={onNavigate} />
+
+      {/* VINALSTAR LÀ AI */}
+      <section aria-labelledby="vinalstar-la-ai" className="mang mang-thep nhip">
+        <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
+            <h2 id="vinalstar-la-ai">Bốn món nhỏ, ít ai nhắc bạn thay</h2>
+            <p className="mt-5 text-[18px] leading-[1.7]">
+              Dầu máy và lốp xe có lịch nhắc. Lưỡi gạt, tấm lọc gió, mặt kính và bình nước rửa kính
+              thì không. VINALSTAR là thương hiệu của {config.DOANH_NGHIEP.ten_cong_ty} tại Hà Nội,
+              chuyên về bốn món ấy.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-8">
+              <LienKet href={leadPath} onNavigate={onNavigate}>
+                Chuyện {lead.tieu_de.charAt(0).toLowerCase()}
+                {lead.tieu_de.slice(1)}
+              </LienKet>
+              <LienKet href="/gioi-thieu" onNavigate={onNavigate}>
+                Về VINALSTAR
+              </LienKet>
+            </div>
+          </div>
+          <Anh
+            image={IMAGES.viral.nhomSanPham}
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="aspect-[16/9] w-full object-cover lg:col-span-6"
+          />
+        </div>
+      </section>
+
+      {/* SẢN PHẨM: mỗi hàng bắt đầu từ một cảnh trên xe */}
+      <section aria-labelledby="san-pham-trang-chu" className="mang mang-suong nhip-lon">
         <div className="khung">
-          <h2 id="giai-phap-trang-chu">Khám phá các giải pháp của chúng tôi</h2>
-          <div className="mt-6 space-y-14 md:mt-8 md:space-y-[100px]">
-            <PartsStoryRow onNavigate={onNavigate} />
-            {solutions.map((product, i) => (
-              <SolutionRow
-                key={product.slug}
-                product={product}
-                imageRight={i % 2 === 1}
-                position="home"
-                onNavigate={onNavigate}
-              />
+          <h2 id="san-pham-trang-chu">Mỗi chuyện, một cách gỡ</h2>
+          <div className="mt-8 space-y-16 md:mt-12 md:space-y-[104px]">
+            {homeProducts.map((product, i) => (
+              <RevealBlock key={product.slug}>
+                <SolutionRow
+                  product={product}
+                  imageRight={i % 2 === 1}
+                  position="home"
+                  onNavigate={onNavigate}
+                />
+              </RevealBlock>
             ))}
+          </div>
+          <div className="mt-12 border-t border-[var(--xam-nhat)] pt-4 md:mt-20">
+            <LienKet href="/san-pham" onNavigate={onNavigate}>
+              Xem cả 6 sản phẩm và so sánh thông số
+            </LienKet>
           </div>
         </div>
       </section>
 
-      {/* CÂU CHUYỆN: hai thẻ lớn, ba thẻ nhỏ */}
-      <section aria-labelledby="cau-chuyen-trang-chu" className="nhip">
+      {/* CÂU CHUYỆN: một chuyện lớn, ba chuyện nhỏ */}
+      <section aria-labelledby="cau-chuyen-trang-chu" className="mang mang-than nhip-lon">
         <div className="khung">
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:items-end md:gap-8">
-            <h2 id="cau-chuyen-trang-chu" className="md:col-span-2">
-              Khám phá tất cả các câu chuyện của chúng tôi
-            </h2>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <a
+              href={leadPath}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(leadPath);
+              }}
+              tabIndex={-1}
+              aria-hidden="true"
+              className="group block aspect-[16/10] overflow-hidden lg:order-2 lg:col-span-7"
+            >
+              <Anh
+                image={IMAGES.kinhMua}
+                decorative
+                sizes="(max-width: 1024px) 100vw, 660px"
+                className="media-zoom-hover h-full w-full object-cover"
+              />
+            </a>
+            <div className="lg:col-span-5">
+              <h2 id="cau-chuyen-trang-chu">{lead.tieu_de}</h2>
+              <p className="mt-5 text-[19px] leading-[1.7] text-[var(--xam-chu)]">
+                {lead.mo_dau[0]}
+              </p>
+              <a
+                href={leadPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(leadPath);
+                }}
+                className="btn-primary mt-7 px-7 text-[17px]"
+              >
+                Đọc tiếp câu chuyện
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-14 flex flex-col justify-between gap-1 md:mt-20 md:flex-row md:items-end">
+            <h3 className="text-[22px] md:text-[26px]">Chuyện khác trên đường</h3>
             <LienKet href="/cau-chuyen" onNavigate={onNavigate}>
-              Tìm hiểu tất cả các câu chuyện
+              Tất cả câu chuyện
             </LienKet>
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:mt-10 md:grid-cols-6 md:items-start md:gap-x-8 md:gap-y-12">
-            {stories.map((story, i) => (
-              <div key={story.slug} className={i < 2 ? 'md:col-span-3' : 'md:col-span-2'}>
-                <StoryCard
-                  story={story}
-                  onNavigate={onNavigate}
-                  size={i < 2 ? 'vua' : 'nho'}
-                  headingLevel="h3"
-                />
-              </div>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+            {MORE_STORIES.map((slug) => (
+              <StoryCard
+                key={slug}
+                story={findStory(slug)}
+                onNavigate={onNavigate}
+                headingLevel="h3"
+              />
             ))}
           </div>
         </div>
@@ -169,112 +172,55 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       <CustomerReviews />
 
-      {/* TIN TỨC */}
-      {latest.length > 0 && (
-        <section aria-labelledby="tin-tuc-moi" className="nhip">
+      {/* TỰ LÀM TẠI NHÀ */}
+      {guides.length > 0 && (
+        <section aria-labelledby="tu-lam-tai-nha" className="mang mang-suong nhip-lon">
           <div className="khung">
-            <h2 id="tin-tuc-moi">Tin tức và hướng dẫn mới</h2>
-            <div className="mt-6 grid grid-cols-1 gap-10 md:mt-8 md:grid-cols-3 md:gap-8">
-              {latest.map(({ article, tag, path }) => (
-                <a
-                  key={path}
-                  href={path}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(path);
-                  }}
-                  className="the-anh group block"
-                >
-                  <span className="nen-studio block aspect-[16/9] overflow-hidden">
-                    <Anh
-                      image={article.anh}
-                      decorative
-                      sizes="(max-width: 768px) 100vw, 370px"
-                      className={`media-zoom-hover h-full w-full ${
-                        article.anh.fit === 'contain' ? 'object-contain p-4' : 'object-cover'
-                      }`}
-                    />
-                  </span>
-                  <span className="mt-4 flex items-center justify-between gap-4 text-[15px]">
-                    <span className="bg-[var(--nen-toi)] px-1.5 py-0.5 text-[13px] font-semibold text-white">
-                      {tag}
-                    </span>
-                    <span className="tabular-nums">{formatDate(article.ngay)}</span>
-                  </span>
-                  <h3 className="mt-3 text-[20px] leading-[1.45]">
-                    {keepCodesTogether(article.tieu_de)}
-                  </h3>
-                </a>
+            <h2 id="tu-lam-tai-nha">Việc bạn tự làm được</h2>
+            <p className="mt-4 max-w-[60ch] text-[18px] leading-[1.7]">
+              Đo cỡ gạt, thay lọc gió, tẩy ố kính: làm tại nhà, theo từng bước.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 md:mt-10 md:grid-cols-3">
+              {guides.map((article) => (
+                <ArticleCard
+                  key={article.slug}
+                  article={article}
+                  onNavigate={onNavigate}
+                  compact
+                />
               ))}
             </div>
-            <div className="mt-10 flex flex-wrap justify-center gap-x-10">
-              <LienKet href="/tin-tuc" onNavigate={onNavigate}>
-                Khám phá tất cả tin tức
-              </LienKet>
+            <div className="mt-8 flex flex-wrap gap-x-8">
               <LienKet href="/kien-thuc" onNavigate={onNavigate}>
-                Kiến thức chăm xe
+                Tất cả bài hướng dẫn
+              </LienKet>
+              <LienKet href="/tin-tuc" onNavigate={onNavigate}>
+                Tin tức
               </LienKet>
             </div>
           </div>
         </section>
       )}
 
-      {/* LIÊN HỆ: khung xám và hai ô màu */}
-      <section aria-label="Liên hệ và hợp tác" className="nhip !pb-20 md:!pb-[120px]">
-        <div className="khung">
-          <div className="mang mang-thep grid grid-cols-1 gap-9 px-6 py-9 md:grid-cols-2 md:px-20 md:py-16">
-            <div>
-              <h2 className="text-[24px]">Liên hệ với VINALSTAR</h2>
-              <p className="mt-4 text-[17px] leading-[1.65]">
-                {config.DOANH_NGHIEP.ten_cong_ty}, {config.DOANH_NGHIEP.dia_chi}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-x-7">
-                {channels.map((c) => (
-                  <LienKet
-                    key={c.id}
-                    href={buildUtmUrl(c.url, 'trang_chu')}
-                    onClick={() =>
-                      trackEvent('click_kenh_phan_phoi', { vi_tri: 'trang_chu', kenh: c.ten })
-                    }
-                  >
-                    {c.ten}
-                  </LienKet>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h2 className="text-[24px]">Gửi tin nhắn cho chúng tôi</h2>
-              <p className="mt-4 text-[17px] leading-[1.65]">
-                Cho biết tên xe và đời xe, bộ phận kỹ thuật sẽ tư vấn đúng cỡ.
-              </p>
-              <LienKet href="/lien-he" onNavigate={onNavigate} className="mt-3">
-                Đến trang biểu mẫu
-              </LienKet>
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-6 md:mt-[100px] md:grid-cols-2 md:gap-8">
-            <ColorTile
-              mang="do"
-              title={
-                <>
-                  Chưa chắc xe dùng cỡ nào?
-                  <br />
-                  Gọi ngay.
-                </>
-              }
-              label={<span className="tabular-nums">{config.HOTLINE_DISPLAY}</span>}
-              href={`tel:${config.HOTLINE_RAW}`}
-              onClick={() => trackEvent('click_goi', { vi_tri: 'trang_chu' })}
-            />
-            <ColorTile
-              mang="dam"
-              title="Trở thành đại lý của VINALSTAR."
-              label="Dành cho gara, cửa hàng và nhà phân phối"
-              href="/dai-ly"
-              onNavigate={onNavigate}
-            />
-          </div>
+      {/* HAI NHÓM KHÁCH, HAI LỐI ĐI */}
+      <section aria-label="Liên hệ và hợp tác" className="pb-16 md:pb-[104px]">
+        <div className="khung grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          <ColorTile
+            mang="do"
+            title="Chưa chắc xe dùng cỡ nào?"
+            description="Đọc tên xe và đời xe, bên mình tra cỡ giúp bạn."
+            label={<span className="tabular-nums">Gọi {config.HOTLINE_DISPLAY}</span>}
+            href={`tel:${config.HOTLINE_RAW}`}
+            onClick={() => trackEvent('click_goi', { vi_tri: 'trang_chu' })}
+          />
+          <ColorTile
+            mang="chi"
+            title="Bạn có gara hoặc cửa hàng?"
+            description="Gửi thông tin để nhận tư vấn nhập hàng VINALSTAR."
+            label="Đăng ký làm đại lý"
+            href="/dai-ly"
+            onNavigate={onNavigate}
+          />
         </div>
       </section>
     </div>

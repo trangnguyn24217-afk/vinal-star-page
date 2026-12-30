@@ -86,7 +86,6 @@ export function DealersPage({ breadcrumbs, onNavigate }: DealersPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        kicker="Về công ty"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Điểm bán và hợp tác đại lý"

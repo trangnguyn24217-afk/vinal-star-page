@@ -453,9 +453,9 @@ export function getRouteSeo(
     case 'home': {
       const breadcrumbs: BreadcrumbItem[] = [{ label: 'Trang chủ', path: '/' }];
       return applyOverride({
-        title: 'VINAL AUTO – Trung tâm thương hiệu phụ kiện ô tô VINALSTAR',
+        title: 'VINALSTAR: gạt mưa, lọc gió, tẩy ố kính ô tô | VINAL AUTO',
         description:
-          'Trang chính thức của Công ty TNHH VINAL (VINAL AUTO) và hệ sinh thái phụ kiện ô tô VINALSTAR: gạt mưa AeroGlide & THREE-GLIDE, lọc gió điều hòa, tẩy ố kính và viên sủi rửa kính.',
+          'Gạt mưa kêu rít, kính lóa ban đêm, điều hòa có mùi? Tìm nguyên nhân và cách xử lý với gạt mưa, lọc gió điều hòa, kem tẩy ố kính và viên sủi VINALSTAR.',
         canonicalUrl: `${origin}/`,
         ogType: 'website',
         ogImage: defaultOgImage,
@@ -471,9 +471,9 @@ export function getRouteSeo(
         { label: 'Về VINALSTAR', path: '/gioi-thieu' },
       ];
       return applyOverride({
-        title: 'Về VINALSTAR & Công ty TNHH VINAL (VINAL AUTO)',
+        title: 'Về VINALSTAR | Công ty TNHH VINAL (VINAL AUTO)',
         description:
-          'Câu chuyện thương hiệu, sứ mệnh, giá trị cốt lõi, hồ sơ doanh nghiệp và Trung tâm Tư liệu (Brand Media Center) chính thức của VINALSTAR tại Hà Nội.',
+          'Vì sao VINALSTAR chọn làm bốn món nhỏ trên xe, cách làm việc, thông tin Công ty TNHH VINAL tại Hà Nội và logo, ảnh sản phẩm cho đối tác.',
         canonicalUrl: `${origin}/gioi-thieu`,
         ogType: 'website',
         ogImage: defaultOgImage,
@@ -524,6 +524,10 @@ export function getRouteSeo(
 
     case 'story': {
       const { story } = resolved;
+      const productGroup = Object.keys(config.OG_IMAGES).find(
+        (key) => key !== 'default' && story.san_pham?.startsWith(key)
+      );
+      const ogImage = resolveOgJpgUrl(origin, productGroup);
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
         { label: 'Câu chuyện', path: '/cau-chuyen' },
@@ -534,10 +538,23 @@ export function getRouteSeo(
         description: `${story.nhom}: ${story.tom_tat}`,
         canonicalUrl: `${origin}/cau-chuyen/${story.slug}`,
         ogType: 'website',
-        ogImage: defaultOgImage,
+        ogImage,
         robots: 'index, follow',
         breadcrumbs,
-        jsonLdBlocks: [buildBreadcrumbSchema(origin, breadcrumbs)],
+        jsonLdBlocks: [
+          buildBreadcrumbSchema(origin, breadcrumbs),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: story.tieu_de,
+            description: story.tom_tat,
+            image: new URL(story.anh.src, origin).toString(),
+            inLanguage: 'vi-VN',
+            mainEntityOfPage: `${origin}/cau-chuyen/${story.slug}`,
+            author: { '@type': 'Organization', name: config.DOANH_NGHIEP.ten_thuong_hieu },
+            publisher: { '@type': 'Organization', name: config.DOANH_NGHIEP.ten_cong_ty },
+          },
+        ],
       });
     }
 
@@ -632,7 +649,7 @@ export function getRouteSeo(
       const campaignPath = `/chien-dich/${campaign.slug}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Kiến thức chăm xe', path: '/kien-thuc' },
+        { label: 'Tự chăm xe', path: '/kien-thuc' },
         { label: campaign.title, path: campaignPath },
       ];
       return applyOverride({
@@ -798,7 +815,7 @@ export function getRouteSeo(
     case 'articles': {
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Kiến thức chăm xe', path: '/kien-thuc' },
+        { label: 'Tự chăm xe', path: '/kien-thuc' },
       ];
       return applyOverride({
         title: 'Trung Tâm Kiến Thức Chăm Sóc Xe Ô Tô | VINALSTAR',
@@ -818,7 +835,7 @@ export function getRouteSeo(
       const articleUrl = `${origin}/kien-thuc/${article.slug}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Kiến thức chăm xe', path: '/kien-thuc' },
+        { label: 'Tự chăm xe', path: '/kien-thuc' },
         { label: article.tieu_de, path: `/kien-thuc/${article.slug}` },
       ];
       const articleOgImage = resolveOgJpgUrl(origin, article.san_pham);

@@ -63,10 +63,9 @@ export function ArticlesPage({ breadcrumbs, onNavigate }: ArticlesPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        kicker="VINALSTAR"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
-        title="Kiến thức chăm xe"
+        title="Tự chăm xe tại nhà"
         description="Hướng dẫn chọn, thay và bảo dưỡng gạt mưa, lọc gió điều hòa, kính lái, viết ngắn gọn để tự làm được tại nhà."
       >
         {activeCampaign && (

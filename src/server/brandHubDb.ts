@@ -143,9 +143,9 @@ function createInitialDatabase(): BrandHubDatabase {
     seoOverrides: [
       {
         routePath: '/',
-        title: 'VINALSTAR — Hệ Sinh Thái Phụ Kiện & Chăm Sóc Ô Tô Chính Hãng | VINAL AUTO',
+        title: 'VINALSTAR: gạt mưa, lọc gió, tẩy ố kính ô tô | VINAL AUTO',
         description:
-          'Nền tảng thương hiệu chính thức của VINALSTAR (Công ty TNHH VINAL): gạt mưa AeroGlide & THREE-GLIDE, lọc gió điều hòa F6 + than hoạt tính, tẩy ố kính VN-TOK và viên sủi rửa kính.',
+          'Gạt mưa kêu rít, kính lóa ban đêm, điều hòa có mùi? Tìm nguyên nhân và cách xử lý với gạt mưa, lọc gió điều hòa, kem tẩy ố kính và viên sủi VINALSTAR.',
         robots: 'index, follow',
         updatedAt: now,
       },

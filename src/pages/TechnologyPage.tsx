@@ -56,7 +56,6 @@ export function TechnologyPage({ breadcrumbs, onNavigate }: TechnologyPageProps)
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        kicker="Về công ty"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Sáu vật liệu cho tầm nhìn và không khí khoang lái"

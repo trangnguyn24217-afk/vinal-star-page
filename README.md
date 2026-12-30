@@ -17,16 +17,17 @@ Website thương hiệu chính thức của **VINALSTAR (`VINALSTAR.COM`)**, v�
 
 ---
 
-## 2. Cấu trúc 8 Trụ cột Điều hướng
+## 2. Cấu trúc 9 mục Điều hướng
 
-1. **Trang chủ (`/`)** — 13 phân khu biên tập từ Hero quét kính mưa, Hệ sinh thái 6 danh mục, Sản phẩm chủ lực, Công nghệ vật liệu đến Tin tức và Mạng lưới Đại lý.
+1. **Trang chủ (`/`)** — Đi theo mạch: cảnh trên đường, "Xe bạn đang gặp chuyện gì?", VINALSTAR là ai, bốn sản phẩm (cảnh → con số → cách giải quyết → nút mua), câu chuyện, việc tự làm được, liên hệ. Chữ nằm ở `src/data/giai-phap.ts` và `src/data/chuyen-gap.ts`.
 2. **Sản phẩm (`/san-pham` & `/san-pham/:slug`)** — Bộ lọc 6 danh mục mở rộng, tìm kiếm tức thời theo tên/SKU, lọc tương thích xe và 6 trang chi tiết sản phẩm 12 phân khu (`AeroGlide VN-GMTM`, `THREE-GLIDE VN-GM`, `Lọc gió VN-LGDH`, `Lọc gió Cao cấp VN-LGDH-V`, `Tẩy ố kính VN-TOK`, `Viên sủi rửa kính`).
 3. **Công nghệ (`/cong-nghe`)** — 4 trụ cột vật liệu & kỹ thuật kèm mô hình giải phẫu điểm chạm tương tác.
-4. **Về VINALSTAR (`/gioi-thieu`)** — Hồ sơ pháp nhân, định hướng thương hiệu và cam kết chất lượng.
+4. **Về VINALSTAR (`/gioi-thieu`)** — Vì sao là bốn món này, ba con số, bốn thói quen làm việc, thông tin công ty. Sứ mệnh, tầm nhìn, chuyện công ty chỉ hiện khi đã điền trong `src/config.js`.
 5. **Kiến thức (`/kien-thuc` & `/kien-thuc/:slug`)** — 8 chuyên đề hướng dẫn bảo dưỡng và chăm sóc xe có bộ lọc & tìm kiếm.
 6. **Tin tức (`/tin-tuc` & `/tin-tuc/:slug`)** — Tin thương hiệu, công bố sản phẩm mới và hợp tác B2B.
 7. **Đại lý (`/dai-ly`)** — Danh bạ điểm phân phối chính hãng (lọc theo tỉnh thành/từ khóa) và biểu mẫu đăng ký Gara/Đại lý.
-8. **Liên hệ (`/lien-he`)** — Cổng liên hệ 4 luồng nhu cầu (Tư vấn chung, Hợp tác Gara, Đăng ký Nhà phân phối, Hỗ trợ kỹ thuật).
+8. **Câu chuyện (`/cau-chuyen` & `/cau-chuyen/:slug`)** — 7 chuyện, xếp theo chỗ khách gặp (trên mặt kính, trong khoang xe). Mỗi chuyện: cảnh → nguyên do → con số → cách gỡ → tự làm → kết. Sửa ở `src/data/trang-cau-chuyen.ts`.
+9. **Liên hệ (`/lien-he`)** — Cổng liên hệ 4 luồng nhu cầu (Tư vấn chung, Hợp tác Gara, Đăng ký Nhà phân phối, Hỗ trợ kỹ thuật).
 
 ---
 

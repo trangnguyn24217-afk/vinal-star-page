@@ -50,8 +50,8 @@ interface ProductDetailPageProps {
 }
 
 /**
- * Trang chi tiết sản phẩm: ảnh và nút mua, thanh mục dính, rồi lần lượt điểm nổi bật, thông số,
- * phiên bản, cấu tạo, cách dùng, lưu ý, hỏi đáp. Phần nào chưa có dữ liệu thì tự ẩn.
+ * Trang chi tiết sản phẩm: ảnh và nút mua, thanh mục dính, rồi lần lượt câu chuyện, điểm nổi bật,
+ * cấu tạo, cách dùng, lưu ý an toàn, thông số, phiên bản, hỏi đáp. Phần nào chưa có dữ liệu thì tự ẩn.
  */
 export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductDetailPageProps) {
   const { products, compareSlugs, toggleCompareProduct } = useBrandHub();
@@ -140,11 +140,11 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
   const sections = [
     story && { id: 'cau-chuyen', label: 'Câu chuyện' },
     features.length > 0 && { id: 'tinh-nang', label: 'Điểm nổi bật' },
-    { id: 'thong-so', label: 'Thông số' },
-    product.phien_ban.length > 1 && { id: 'phien-ban', label: 'So sánh phiên bản' },
     hotspots.length > 0 && { id: 'phan-cau-tao', label: 'Cấu tạo' },
     product.cac_buoc && { id: 'cach-dung', label: 'Cách dùng' },
     product.luu_y && { id: 'luu-y', label: 'Lưu ý' },
+    { id: 'thong-so', label: 'Thông số' },
+    product.phien_ban.length > 1 && { id: 'phien-ban', label: 'So sánh phiên bản' },
     product.hoi_dap.length > 0 && { id: 'hoi-dap', label: 'Hỏi đáp' },
   ].filter((x): x is { id: string; label: string } => Boolean(x));
 
@@ -367,6 +367,36 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
         </section>
       )}
 
+      {hotspots.length > 0 && (
+        <div id="phan-cau-tao" className="cho-neo">
+          <ProductHotspotExplorer
+            productName={product.ten_dong}
+            image={product.anh_diem_cham}
+            hotspots={hotspots}
+          />
+        </div>
+      )}
+
+      {product.cac_buoc && (
+        <section id="cach-dung" className="cho-neo mang mang-dam nhip" aria-label="Cách dùng">
+          <div className="khung">
+            <h2>{product.cac_buoc.tieu_de}</h2>
+            <div className="mt-9 md:mt-12">
+              <StepList steps={product.cac_buoc} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* An toàn khi dùng nằm ngay sau cách dùng */}
+      {product.luu_y && (
+        <InfoRow mang="thep" id="luu-y" title={product.luu_y.tieu_de}>
+          <div className="max-w-[68ch] text-[17px] leading-[1.7]">
+            <BulletList items={product.luu_y.danh_sach} />
+          </div>
+        </InfoRow>
+      )}
+
       {/* Thông số, vật liệu, tương thích, tài liệu */}
       <div>
         <InfoRow mang="suong" id="thong-so" title="Thông số kỹ thuật">
@@ -449,35 +479,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
         </section>
       )}
 
-      {hotspots.length > 0 && (
-        <div id="phan-cau-tao" className="cho-neo">
-          <ProductHotspotExplorer
-            productName={product.ten_dong}
-            image={product.anh_diem_cham}
-            hotspots={hotspots}
-          />
-        </div>
-      )}
-
-      {product.cac_buoc && (
-        <section id="cach-dung" className="cho-neo mang mang-dam nhip" aria-label="Cách dùng">
-          <div className="khung">
-            <h2>{product.cac_buoc.tieu_de}</h2>
-            <div className="mt-9 md:mt-12">
-              <StepList steps={product.cac_buoc} />
-            </div>
-          </div>
-        </section>
-      )}
-
       <div>
-        {product.luu_y && (
-          <InfoRow mang="suong" id="luu-y" title={product.luu_y.tieu_de}>
-            <div className="max-w-[68ch] text-[17px] leading-[1.7]">
-              <BulletList items={product.luu_y.danh_sach} />
-            </div>
-          </InfoRow>
-        )}
         {product.hoi_dap.length > 0 && (
           <InfoRow mang="thep" id="hoi-dap" title="Câu hỏi thường gặp">
             <MoreList items={product.hoi_dap.map((q) => ({ title: q.hoi, content: q.dap }))} />

@@ -7,9 +7,10 @@ import { IMAGES, type ImageEntry } from './images';
  * Mỗi chuyện đi theo cùng một mạch:
  *   1. mo_dau     cảnh quen thuộc trên xe
  *   2. nguyen_do  vì sao chuyện đó xảy ra
- *   3. giai_phap  từng phần của sản phẩm gỡ từng phần của vấn đề
- *   4. tu_lam     khách tự làm được gì ngay
- *   5. ket        quay lại đúng cảnh ban đầu
+ *   3. con_so     một con số dễ nhớ, lấy từ thông số sản phẩm
+ *   4. giai_phap  từng phần của sản phẩm gỡ từng phần của vấn đề
+ *   5. tu_lam     khách tự làm được gì ngay
+ *   6. ket        quay lại đúng cảnh ban đầu
  *
  * Đây là tình huống minh họa, không phải lời kể của khách hàng. Chỉ viết điều có trong
  * thông số và hướng dẫn sử dụng của sản phẩm.
@@ -28,6 +29,7 @@ export interface TrangCauChuyen {
   anh_the?: ImageEntry;
   mo_dau: string[];
   nguyen_do: { tieu_de: string; chu: string[]; anh: ImageEntry };
+  con_so: { so: string; chu: string };
   giai_phap: { tieu_de: string; phan: { tieu_de: string; chu: string; anh?: ImageEntry }[] };
   tu_lam: {
     tieu_de: string;
@@ -58,6 +60,10 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
         'Mà đó lại là những thứ quyết định bạn nhìn thấy gì và hít thở gì mỗi khi cầm lái.',
       ],
       anh: IMAGES.viral.heroRainDrive,
+    },
+    con_so: {
+      so: '4 món',
+      chu: 'nhỏ, không món nào có trong lịch nhắc thay dầu hay đảo lốp.',
     },
     giai_phap: {
       tieu_de: 'Bốn món, bốn việc',
@@ -120,6 +126,10 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
       ],
       anh: IMAGES.categories['gat-mua'],
     },
+    con_so: {
+      so: '14 mm',
+      chu: 'là bề rộng thanh thép đàn hồi chạy dọc thân AeroGlide, giữ cho lưỡi ôm theo mặt kính.',
+    },
     giai_phap: {
       tieu_de: 'Một thanh gạt ôm theo mặt kính',
       phan: [
@@ -175,6 +185,10 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
       ],
       anh: IMAGES.kinhMua,
     },
+    con_so: {
+      so: '8 điểm',
+      chu: 'ép dọc theo lưỡi gạt THREE-GLIDE, để không đoạn nào hở ra trước gió.',
+    },
     giai_phap: {
       tieu_de: 'Giữ lưỡi gạt nằm yên trên kính',
       phan: [
@@ -226,6 +240,10 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
         'Nước hoa chỉ che được mùi. Tấm lọc bẩn vẫn ở nguyên chỗ cũ, và sáng nào gió cũng thổi qua nó.',
       ],
       anh: IMAGES.buoc.loc[1],
+    },
+    con_so: {
+      so: '2 lớp',
+      chu: 'trong một tấm lọc: giấy F6 giữ bụi, than hoạt tính giảm mùi.',
     },
     giai_phap: {
       tieu_de: 'Hai lớp lọc trong một tấm',
@@ -283,6 +301,10 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
       ],
       anh: IMAGES.viral.aiCompanionCockpit,
     },
+    con_so: {
+      so: '800 mg/g',
+      chu: 'là chỉ số Iodine của lớp than hoạt tính trong tấm lọc mặt trắng.',
+    },
     giai_phap: {
       tieu_de: 'Đặt một lớp than trên đường gió đi',
       phan: [
@@ -331,6 +353,10 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
         'Nước rửa kính cuốn trôi bụi, còn màng dầu bám lâu ngày thì ở lại. Những đốm trắng do nước khô đi để lại khoáng cũng vậy.',
       ],
       anh: IMAGES.viral.denDoiDien,
+    },
+    con_so: {
+      so: '100 g',
+      chu: 'kem nằm sẵn trong tay cầm. Bóp nhẹ là kem ra ở giữa đế chà.',
     },
     giai_phap: {
       tieu_de: 'Vết đã bám chặt thì phải chà',
@@ -381,6 +407,10 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
       ],
       anh: IMAGES.categories['vien-sui-rua-kinh'],
     },
+    con_so: {
+      so: '60 lít',
+      chu: 'nước rửa kính, pha từ một lọ 15 viên nằm gọn trong hộc xe.',
+    },
     giai_phap: {
       tieu_de: 'Một viên, bốn lít nước sạch',
       phan: [
@@ -427,4 +457,19 @@ export function getStoryBySlug(slug: string): TrangCauChuyen | undefined {
 export function getStoryPathByProduct(productSlug: string): string | undefined {
   const story = TRANG_CAU_CHUYEN.find((s) => s.san_pham === productSlug);
   return story && `/cau-chuyen/${story.slug}`;
+}
+
+/** Số phút đọc, tính theo khoảng 220 tiếng một phút. */
+export function getReadingMinutes(story: TrangCauChuyen): number {
+  const text = [
+    story.tom_tat,
+    ...story.mo_dau,
+    ...story.nguyen_do.chu,
+    story.con_so.chu,
+    ...story.giai_phap.phan.map((p) => p.chu),
+    ...story.tu_lam.buoc,
+    story.ket,
+    story.luu_y ?? '',
+  ].join(' ');
+  return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 }

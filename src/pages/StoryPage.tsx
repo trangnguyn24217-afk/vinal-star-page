@@ -6,7 +6,11 @@ import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { StoryCard } from '../components/StoryCard';
 import { SubBar, cutoutFit, keepCodesTogether } from '../components/ToiGian';
 import { useBrandHub } from '../context/BrandHubContext';
-import { TRANG_CAU_CHUYEN, type TrangCauChuyen } from '../data/trang-cau-chuyen';
+import {
+  TRANG_CAU_CHUYEN,
+  getReadingMinutes,
+  type TrangCauChuyen,
+} from '../data/trang-cau-chuyen';
 import { getProductPath } from '../utils/catalogueLogic';
 import type { BreadcrumbItem } from '../utils/siteLogic';
 
@@ -16,7 +20,7 @@ interface StoryPageProps {
   onNavigate: (path: string) => void;
 }
 
-/** Trang đọc một câu chuyện: cảnh mở đầu, nguyên do, giải pháp, tự làm, câu kết. */
+/** Trang đọc một câu chuyện: cảnh mở đầu, nguyên do, con số, giải pháp, tự làm, câu kết. */
 export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
   const { products } = useBrandHub();
   const product = products.find((p) => p.slug === story.san_pham);
@@ -36,7 +40,9 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
         <header>
           <SubBar breadcrumbs={breadcrumbs} onNavigate={onNavigate} />
           <div className="khung pt-7 md:pt-12">
-            <p className="mb-2 text-[17px]">{story.nhom}</p>
+            <p className="mb-2 text-[17px]">
+              {story.nhom}, đọc khoảng {getReadingMinutes(story)} phút
+            </p>
             <h1 className="max-w-[17em]">{story.tieu_de}</h1>
             <p className="mt-5 max-w-[52ch] text-[19px] leading-[1.65] text-[var(--xam-chu)] md:text-[21px]">
               {story.tom_tat}
@@ -79,6 +85,16 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
               className="aspect-[4/3] w-full bg-white object-cover lg:col-span-6"
             />
           </div>
+        </section>
+
+        {/* Một con số đứng riêng, làm nhịp nghỉ giữa nguyên do và giải pháp */}
+        <section aria-label="Con số đáng nhớ" className="mang mang-than nhip-lon">
+          <p className="khung grid grid-cols-1 items-baseline gap-x-14 gap-y-3 lg:grid-cols-[auto_minmax(0,1fr)]">
+            <span className="con-so whitespace-nowrap font-bold">{story.con_so.so}</span>
+            <span className="max-w-[30ch] text-[21px] leading-[1.55] md:text-[26px]">
+              {story.con_so.chu}
+            </span>
+          </p>
         </section>
 
         <section aria-labelledby="giai-phap" className="mang mang-suong nhip">
