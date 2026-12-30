@@ -7,11 +7,11 @@ import { ArticleCard } from '../components/ArticleCard';
 import { ColorTile } from '../components/ColorTile';
 import { CustomerReviews } from '../components/CustomerReviews';
 import { HomeHero } from '../components/HomeHero';
+import { KhamXe } from '../components/KhamXe';
 import { LienKet } from '../components/LienKet';
-import { RevealBlock } from '../components/MotionPrimitives';
+import { LauKinh } from '../components/kinh/LauKinh';
 import { SolutionRow } from '../components/SolutionRow';
 import { StoryCard } from '../components/StoryCard';
-import { SymptomPicker } from '../components/SymptomPicker';
 import { trackEvent } from '../utils/tracking';
 
 interface HomePageProps {
@@ -24,11 +24,11 @@ const HOME_PRODUCTS = ['gat-mua-aeroglide', 'loc-gio-dieu-hoa', 'tay-o-kinh', 'v
 /** Câu chuyện mở đầu cho cả bộ sản phẩm. */
 const LEAD_STORY = 'mot-buoi-sang-o-gara';
 
-/** Ba chuyện chưa có ở mục "Xe bạn đang gặp chuyện gì?" hoặc đáng đọc thêm. */
+/** Ba chuyện đọc thêm. */
 const MORE_STORIES = [
   'mua-nguoc-gio-tren-cao-toc',
   'chuyen-xe-ve-sau-bua-nuong',
-  'quang-sang-tren-kinh-luc-chin-gio-toi',
+  'mui-la-tren-xe-moi-sang',
 ];
 
 /** Ba bài chủ xe tự làm được ngay. */
@@ -39,8 +39,8 @@ const HOME_GUIDES = [
 ];
 
 /**
- * Trang chủ đi theo mạch: cảnh trên đường, dấu hiệu khách đang gặp, VINALSTAR là ai,
- * từng sản phẩm gỡ từng chuyện, câu chuyện để đọc thêm, việc tự làm được, rồi mới tới liên hệ.
+ * Trang chủ đi theo mạch: cảnh trên đường, khám xe, VINALSTAR là ai, từng sản phẩm gỡ từng chuyện,
+ * tự tay lau kính và câu chuyện, việc tự làm được, rồi mới tới liên hệ.
  */
 export function HomePage({ onNavigate }: HomePageProps) {
   const { products, knowledgeArticles } = useBrandHub();
@@ -58,14 +58,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="bg-[var(--trang)]">
       <HomeHero onNavigate={onNavigate} />
 
-      <SymptomPicker onNavigate={onNavigate} />
+      <KhamXe
+        onNavigate={onNavigate}
+        position="trang_chu"
+        title="Xe bạn đang gặp chuyện gì?"
+        description="Chọn một hoặc nhiều dòng. Bên mình chỉ việc nên làm trước, việc làm sau."
+      />
 
       {/* VINALSTAR LÀ AI */}
-      <section aria-labelledby="vinalstar-la-ai" className="mang mang-thep nhip">
-        <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-6">
-            <h2 id="vinalstar-la-ai">Bốn món nhỏ, ít ai nhắc bạn thay</h2>
-            <p className="mt-5 text-[18px] leading-[1.7]">
+      <section aria-labelledby="vinalstar-la-ai" className="mang mang-thep nhip-lon">
+        <div className="khung grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
+          <h2 id="vinalstar-la-ai" className="lg:col-span-5">
+            Bốn món nhỏ, ít ai nhắc bạn thay
+          </h2>
+          <div className="lg:col-span-7">
+            <p className="max-w-[58ch] text-[19px] leading-[1.7] md:text-[21px]">
               Dầu máy và lốp xe có lịch nhắc. Lưỡi gạt, tấm lọc gió, mặt kính và bình nước rửa kính
               thì không. VINALSTAR là thương hiệu của {config.DOANH_NGHIEP.ten_cong_ty} tại Hà Nội,
               chuyên về bốn món ấy.
@@ -80,11 +87,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </LienKet>
             </div>
           </div>
-          <Anh
-            image={IMAGES.viral.nhomSanPham}
-            sizes="(max-width: 1024px) 100vw, 560px"
-            className="aspect-[16/9] w-full object-cover lg:col-span-6"
-          />
         </div>
       </section>
 
@@ -94,14 +96,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <h2 id="san-pham-trang-chu">Mỗi chuyện, một cách gỡ</h2>
           <div className="mt-8 space-y-16 md:mt-12 md:space-y-[104px]">
             {homeProducts.map((product, i) => (
-              <RevealBlock key={product.slug}>
-                <SolutionRow
-                  product={product}
-                  imageRight={i % 2 === 1}
-                  position="home"
-                  onNavigate={onNavigate}
-                />
-              </RevealBlock>
+              <SolutionRow
+                key={product.slug}
+                product={product}
+                imageRight={i % 2 === 1}
+                position="home"
+                onNavigate={onNavigate}
+              />
             ))}
           </div>
           <div className="mt-12 border-t border-[var(--xam-nhat)] pt-4 md:mt-20">
@@ -115,7 +116,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* CÂU CHUYỆN: một chuyện lớn, ba chuyện nhỏ */}
       <section aria-labelledby="cau-chuyen-trang-chu" className="mang mang-than nhip-lon">
         <div className="khung">
+          {/* Khách tự lau kính để thấy vì sao đèn bị loang */}
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-4">
+              <h2>Đèn không chói hơn. Kính bẩn hơn.</h2>
+              <p className="mt-5 text-[19px] leading-[1.7] text-[var(--xam-chu)]">
+                Ban ngày bạn khó thấy màng dầu trên kính. Ban đêm, nó kéo mỗi ngọn đèn thành một
+                quầng sáng.
+              </p>
+              <LienKet
+                href="/cau-chuyen/quang-sang-tren-kinh-luc-chin-gio-toi"
+                onNavigate={onNavigate}
+                className="mt-4"
+              >
+                Đọc câu chuyện
+              </LienKet>
+            </div>
+            <div className="lg:col-span-8">
+              <LauKinh position="trang_chu" />
+            </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 gap-8 md:mt-24 lg:grid-cols-12 lg:items-center lg:gap-16">
             <a
               href={leadPath}
               onClick={(e) => {

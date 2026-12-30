@@ -15,6 +15,7 @@ import {
 
 export type ResolvedRoute =
   | { page: 'home'; statusCode: 200 }
+  | { page: 'checkup'; statusCode: 200 }
   | { page: 'about'; statusCode: 200 }
   | { page: 'technology'; statusCode: 200 }
   | { page: 'stories'; statusCode: 200 }
@@ -87,6 +88,7 @@ export function resolveRoute(
   const path = normalizePathname(rawPathname);
 
   if (path === '/') return { page: 'home', statusCode: 200 };
+  if (path === '/kham-xe') return { page: 'checkup', statusCode: 200 };
   if (path === '/gioi-thieu') return { page: 'about', statusCode: 200 };
   if (path === '/cong-nghe') return { page: 'technology', statusCode: 200 };
   if (path === '/cau-chuyen') return { page: 'stories', statusCode: 200 };
@@ -354,6 +356,7 @@ export function buildSitemapXml(
   const seenLocs = new Set<string>();
   const urls: { loc: string; changefreq: string; priority: string }[] = [
     { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${origin}/kham-xe`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${origin}/gioi-thieu`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${origin}/cong-nghe`, changefreq: 'monthly', priority: '0.9' },
     { loc: `${origin}/san-pham`, changefreq: 'weekly', priority: '0.9' },
@@ -462,6 +465,24 @@ export function getRouteSeo(
         robots: 'index, follow',
         breadcrumbs,
         jsonLdBlocks: [buildOrganizationSchema(origin), buildWebSiteSchema(origin)],
+      });
+    }
+
+    case 'checkup': {
+      const breadcrumbs: BreadcrumbItem[] = [
+        { label: 'Trang chủ', path: '/' },
+        { label: 'Khám xe', path: '/kham-xe' },
+      ];
+      return applyOverride({
+        title: 'Khám xe trong một phút: gạt mưa, kính lái, lọc gió | VINALSTAR',
+        description:
+          'Gạt mưa kêu rít, đèn loang trên kính, điều hòa có mùi, vòi phun nước im? Chọn dấu hiệu để biết việc nên làm trước, làm sau và cách tự kiểm tra tại nhà.',
+        canonicalUrl: `${origin}/kham-xe`,
+        ogType: 'website',
+        ogImage: defaultOgImage,
+        robots: 'index, follow',
+        breadcrumbs,
+        jsonLdBlocks: [buildBreadcrumbSchema(origin, breadcrumbs)],
       });
     }
 
@@ -961,13 +982,21 @@ export function buildHeadHtml(seo: RouteSeoData): string {
   }
 
   const isHomeCanonical = /^https?:\/\/[^/]+\/?$/.test(seo.canonicalUrl);
-  if (isHomeCanonical && hasRealImage(IMAGES.hero)) {
-    const srcSetAttr = IMAGES.hero.srcSet
-      ? ` imagesrcset="${escapeHtmlAttr(IMAGES.hero.srcSet)}" imagesizes="${escapeHtmlAttr(IMAGES.hero.sizes || '100vw')}"`
-      : '';
-    tags.push(
-      `<link rel="preload" as="image" href="${escapeHtmlAttr(IMAGES.hero.src)}"${srcSetAttr} fetchpriority="high" />`
-    );
+  if (isHomeCanonical) {
+    // Tải trước đúng tấm ảnh mà HomeHero dùng: bản dọc cho điện thoại, bản ngang cho máy tính
+    const taiTruoc = [
+      { image: IMAGES.kinhMuaDemDoc, media: '(max-width: 767px)' },
+      { image: IMAGES.kinhMuaDem, media: '(min-width: 768px)' },
+    ];
+    for (const { image, media } of taiTruoc) {
+      if (!hasRealImage(image)) continue;
+      const srcSetAttr = image.srcSet
+        ? ` imagesrcset="${escapeHtmlAttr(image.srcSet)}" imagesizes="100vw"`
+        : '';
+      tags.push(
+        `<link rel="preload" as="image" href="${escapeHtmlAttr(image.src)}"${srcSetAttr} media="${media}" fetchpriority="high" />`
+      );
+    }
   }
 
   for (const block of seo.jsonLdBlocks) {

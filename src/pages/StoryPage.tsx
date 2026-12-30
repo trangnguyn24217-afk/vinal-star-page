@@ -1,6 +1,7 @@
 import { motion, useScroll } from 'framer-motion';
 import { useRef } from 'react';
 import { Anh } from '../components/Anh';
+import { LauKinh } from '../components/kinh/LauKinh';
 import { LienKet } from '../components/LienKet';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { StoryCard } from '../components/StoryCard';
@@ -50,12 +51,14 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
           </div>
           {/* Ảnh tràn sát mép trái màn hình, mép phải thẳng hàng với nội dung */}
           <div className="anh-dau-chuyen mt-9 md:mt-12">
-            <Anh
-              image={story.anh}
-              eager
-              sizes="(max-width: 1024px) 100vw, 1300px"
-              className={`aspect-[4/3] w-full object-cover sm:aspect-[21/10] ${story.vi_tri_anh ?? ''}`}
-            />
+            <div className="anh-chuyen">
+              <Anh
+                image={story.anh}
+                eager
+                sizes="(max-width: 1024px) 100vw, 1300px"
+                className={`aspect-[4/3] w-full object-cover sm:aspect-[21/10] ${story.vi_tri_anh ?? ''}`}
+              />
+            </div>
           </div>
         </header>
 
@@ -86,6 +89,14 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
             />
           </div>
         </section>
+
+        {story.san_pham === 'tay-o-kinh' && (
+          <section aria-label="Thử lau tấm kính bám màng dầu" className="mang mang-suong nhip">
+            <div className="khung">
+              <LauKinh position="cau_chuyen_tay_o" />
+            </div>
+          </section>
+        )}
 
         {/* Một con số đứng riêng, làm nhịp nghỉ giữa nguyên do và giải pháp */}
         <section aria-label="Con số đáng nhớ" className="mang mang-than nhip-lon">

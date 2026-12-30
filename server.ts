@@ -2,6 +2,7 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import compression from 'compression';
 import express from 'express';
 import type { Request, Response } from 'express';
 
@@ -41,6 +42,8 @@ async function createApp() {
   const app = express();
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
+  // Nén HTML, CSS, JS, JSON trước khi gửi: gói mã chính từ 747 kB còn khoảng 224 kB
+  app.use(compression());
   app.use(express.json({ limit: '256kb' }));
 
   const clientDist = path.resolve(__dirname, 'dist/client');

@@ -76,7 +76,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
         {
           tieu_de: 'Lọc gió điều hòa: giữ bụi, giảm mùi',
           chu: 'Giấy lọc F6 giữ bụi mịn và phấn hoa, than hoạt tính hấp phụ mùi ẩm mốc và khói xe. Có hơn 30 cỡ theo dòng xe.',
-          anh: IMAGES.viral.cabinFilterF6,
+          anh: IMAGES.canh.locGio,
         },
         {
           tieu_de: 'Kem tẩy ố VN-TOK: xử lý màng dầu',
@@ -228,7 +228,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     tieu_de: 'Mùi lạ trên xe mỗi sáng',
     tom_tat:
       'Có một tấm lọc nằm sau hộp đồ ghế phụ. Nhiều người đi xe mấy năm liền mà chưa từng thấy nó.',
-    anh: IMAGES.viral.aiCompanionCockpit,
+    anh: IMAGES.viral.khoangLai,
     mo_dau: [
       'Bảy giờ sáng, bạn ngồi vào xe và bật điều hòa. Mùi ẩm mốc phả ra trước cả hơi mát.',
       'Bạn hạ kính xuống cho thoáng thì gặp ngay khói bụi giờ đi làm. Đóng kính lại, mùi vẫn còn đó. Lọ nước hoa treo trên gương đã thay mấy lần mà không ăn thua.',
@@ -288,7 +288,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     nhom: 'Lọc gió cao cấp',
     tieu_de: 'Chuyến xe về sau bữa nướng',
     tom_tat: 'Bữa ăn đã xong. Mùi khói thì theo mọi người lên xe.',
-    anh: IMAGES.viral.cabinFilterF6,
+    anh: IMAGES.canh.locGio,
     mo_dau: [
       'Tối cuối tuần, cả nhóm ngồi quanh bếp nướng tới khuya. Lúc ra về, mùi khói bám trên áo, trên tóc, rồi theo mọi người lên xe.',
       'Cửa đóng, điều hòa chạy, mùi ở lại suốt đường về. Sáng hôm sau mở cửa xe đi làm, nó vẫn còn đó.',
@@ -299,7 +299,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
         'Khi để chế độ lấy gió trong, không khí chạy vòng qua hệ thống điều hòa rồi quay lại khoang xe. Mùi cũng đi theo vòng đó.',
         'Giấy lọc giữ được hạt bụi, còn mùi thì lọt qua. Muốn giảm mùi, trên đường gió đi phải có thêm một lớp vật liệu giữ được mùi.',
       ],
-      anh: IMAGES.viral.aiCompanionCockpit,
+      anh: IMAGES.viral.khoangLai,
     },
     con_so: {
       so: '800 mg/g',
@@ -393,7 +393,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     nhom: 'Viên sủi rửa kính',
     tieu_de: 'Bấm phun nước mà không ra giọt nào',
     tom_tat: 'Nước rửa kính hay cạn đúng vào lúc kính bẩn nhất.',
-    anh: IMAGES.viral.effervescentTablet,
+    anh: IMAGES.canh.vienSui,
     anh_the: IMAGES.buoc.sui[0],
     mo_dau: [
       'Giữa trưa, trên đường dài. Xe tải phía trước hất bụi lên kính, thêm vài vết côn trùng đã khô cứng. Bạn bấm phun nước rửa kính.',

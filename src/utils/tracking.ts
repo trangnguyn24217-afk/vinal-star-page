@@ -14,7 +14,11 @@ export type TrackingEventName =
   | 'product_compare'
   | 'dealer_search'
   | 'download_document'
-  | 'campaign_cta';
+  | 'campaign_cta'
+  | 'kham_xe'
+  | 'chep_loi_nhan'
+  | 'lau_kinh'
+  | 'chon_co_gat';
 
 export type ConsentStatus = 'unset' | 'granted' | 'denied';
 

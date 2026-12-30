@@ -22,6 +22,8 @@ export interface ShopeeModalProduct {
   sku?: string;
   image?: ImageEntry;
   position?: string;
+  /** Điều khách cần nhớ chọn khi sang Shopee, ví dụ cỡ gạt từng bên */
+  nhac?: string;
 }
 
 interface ShopeeCartContextValue {
@@ -165,6 +167,12 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
                     )}
                   </div>
                 </div>
+
+                {activeItem.nhac && (
+                  <p className="mt-5 bg-[var(--nen-nga)] px-4 py-3 text-[16px] leading-[1.5]">
+                    Nhớ chọn trên Shopee: <strong>{activeItem.nhac}</strong>
+                  </p>
+                )}
 
                 {/* Nút chính: mở Shopee */}
                 <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">

@@ -55,7 +55,7 @@ export const CAU_CHUYEN: Record<string, CauChuyen> = {
       'Lọc gió VINALSTAR có hai lớp trong một tấm. Giấy lọc F6 giữ bụi mịn và phấn hoa. Than hoạt tính hấp phụ mùi ẩm mốc, khói xe và mùi đồ ăn. Phần lớn xe tự thay được tại nhà theo 4 bước, có hơn 30 cỡ theo dòng xe.',
     ket: 'Sáng hôm sau, bạn đóng kín cửa xe và bật bài nhạc quen.',
     luu_y: 'Đã thay lọc mà vẫn còn mùi nặng thì nên đưa xe đi kiểm tra dàn lạnh.',
-    anh: IMAGES.viral.aiCompanionCockpit,
+    anh: IMAGES.viral.khoangLai,
   },
   'loc-gio-dieu-hoa-cao-cap': {
     tieu_de: 'Chuyến xe về sau bữa nướng',

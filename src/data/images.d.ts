@@ -19,15 +19,15 @@ export interface ImagesManifest {
     | 'heroRainDrive'
     | 'denDoiDien'
     | 'nhomSanPham'
-    | 'wiperAeroGlide'
-    | 'cabinFilterF6'
-    | 'glassPolishVnTok'
-    | 'effervescentTablet'
-    | 'aiCompanionCockpit',
+    | 'khoangLai',
     ImageEntry
   >;
   hero: ImageEntry;
+  canh: Record<'gatTren' | 'gatLuoi' | 'locGio' | 'tayO' | 'vienSui', ImageEntry>;
   kinhMua: ImageEntry;
+  kinhMuaDem: ImageEntry;
+  kinhMuaDemDoc: ImageEntry;
+  kinhDauDem: ImageEntry;
   tachNen: Record<
     'aeroLuoi' | 'aeroTren' | 'aeroThanh' | 'locHaiMat' | 'locXanh' | 'tokTach' | 'suiTach',
     ImageEntry

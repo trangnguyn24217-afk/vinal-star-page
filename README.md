@@ -20,6 +20,7 @@ Website thương hiệu chính thức của **VINALSTAR (`VINALSTAR.COM`)**, v�
 ## 2. Cấu trúc 9 mục Điều hướng
 
 1. **Trang chủ (`/`)** — Đi theo mạch: cảnh trên đường, "Xe bạn đang gặp chuyện gì?", VINALSTAR là ai, bốn sản phẩm (cảnh → con số → cách giải quyết → nút mua), câu chuyện, việc tự làm được, liên hệ. Chữ nằm ở `src/data/giai-phap.ts` và `src/data/chuyen-gap.ts`.
+1b. **Khám xe (`/kham-xe`)** — Khách chọn dấu hiệu, web chỉ việc làm trước, làm sau và soạn sẵn lời nhắn. Link quảng cáo chọn sẵn dấu hiệu: `/kham-xe?dau-hieu=loa,rit` (các mã: `rit`, `cao-toc`, `loa`, `dom`, `dieu-hoa`, `nuoc`). Luật nằm ở `src/utils/chanDoan.ts`.
 2. **Sản phẩm (`/san-pham` & `/san-pham/:slug`)** — Bộ lọc 6 danh mục mở rộng, tìm kiếm tức thời theo tên/SKU, lọc tương thích xe và 6 trang chi tiết sản phẩm 12 phân khu (`AeroGlide VN-GMTM`, `THREE-GLIDE VN-GM`, `Lọc gió VN-LGDH`, `Lọc gió Cao cấp VN-LGDH-V`, `Tẩy ố kính VN-TOK`, `Viên sủi rửa kính`).
 3. **Công nghệ (`/cong-nghe`)** — 4 trụ cột vật liệu & kỹ thuật kèm mô hình giải phẫu điểm chạm tương tác.
 4. **Về VINALSTAR (`/gioi-thieu`)** — Vì sao là bốn món này, ba con số, bốn thói quen làm việc, thông tin công ty. Sứ mệnh, tầm nhìn, chuyện công ty chỉ hiện khi đã điền trong `src/config.js`.
@@ -28,6 +29,14 @@ Website thương hiệu chính thức của **VINALSTAR (`VINALSTAR.COM`)**, v�
 7. **Đại lý (`/dai-ly`)** — Danh bạ điểm phân phối chính hãng (lọc theo tỉnh thành/từ khóa) và biểu mẫu đăng ký Gara/Đại lý.
 8. **Câu chuyện (`/cau-chuyen` & `/cau-chuyen/:slug`)** — 7 chuyện, xếp theo chỗ khách gặp (trên mặt kính, trong khoang xe). Mỗi chuyện: cảnh → nguyên do → con số → cách gỡ → tự làm → kết. Sửa ở `src/data/trang-cau-chuyen.ts`.
 9. **Liên hệ (`/lien-he`)** — Cổng liên hệ 4 luồng nhu cầu (Tư vấn chung, Hợp tác Gara, Đăng ký Nhà phân phối, Hỗ trợ kỹ thuật).
+
+### Cảnh kính vẽ bằng WebGL
+
+`src/components/kinh/`: màn mở đầu (mưa và gạt mưa) và phần tự tay lau kính. Mã vẽ tải riêng sau khi trang đã hiện, tự giảm độ nét trên máy yếu, và nhường chỗ cho ảnh tĩnh `public/images/nen/kinh-*-dem*.webp` khi máy không chạy được, khách tắt chuyển động hoặc bật tiết kiệm dữ liệu.
+
+### Ảnh sản phẩm
+
+Ảnh đại diện trong `public/images/canh/` ghép từ ảnh thật đã tách nền. Không dùng ảnh AI vẽ sản phẩm, vì hình dáng khác hàng giao cho khách.
 
 ---
 

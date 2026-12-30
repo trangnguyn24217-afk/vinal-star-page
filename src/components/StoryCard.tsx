@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import type { TrangCauChuyen } from '../data/trang-cau-chuyen';
+import { danhDauAnhChuyen } from '../utils/chuyenCanh';
 import { Anh } from './Anh';
 
 interface StoryCardProps {
@@ -29,6 +30,8 @@ export function StoryCard({
       href={path}
       onClick={(e) => {
         e.preventDefault();
+        // Ảnh trên thẻ nở thành ảnh đầu trang câu chuyện
+        danhDauAnhChuyen(e.currentTarget.querySelector('img'));
         onNavigate(path);
       }}
       className="the-anh group block"

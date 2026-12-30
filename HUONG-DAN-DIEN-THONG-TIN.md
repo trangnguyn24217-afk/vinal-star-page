@@ -12,6 +12,7 @@ Mọi thứ dưới đây điền trong `src/config.js`, trừ khi ghi khác. M�
 | Facebook, Shopee, TikTok | `KENH_PHAN_PHOI` | Đã gắn. Đổi link thì sửa `url`, bỏ phần sau dấu `?` |
 | Mã số thuế, email, giờ làm việc | `DOANH_NGHIEP` | Hiện ở cuối trang, Giới thiệu, Liên hệ |
 | Chính sách đại lý | `CHINH_SACH_DAI_LY` | Chiết khấu, đơn đầu tiên, đổi trả |
+| Giá bán | `GIA_BAN` | Ví dụ `'239.000đ/chiếc'`. Chỉ điền giá đang bán thật, đổi giá trên Shopee thì sửa ở đây |
 | Tên miền | `SITE_URL` | Đang ghi `https://vinalauto.vn`, đổi nếu dùng tên miền khác |
 
 Bảo hành và xuất xứ từng sản phẩm, mã và hạn sử dụng của viên sủi: điền ở `src/data/products.js`, mục `thong_so`.

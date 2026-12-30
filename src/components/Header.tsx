@@ -32,6 +32,7 @@ interface PrimaryDrawerItem {
 }
 
 const PRIMARY_DRAWER_ITEMS: PrimaryDrawerItem[] = [
+  { id: 'checkup', label: 'Khám xe trong một phút', href: '/kham-xe' },
   { id: 'products', label: 'Sản phẩm & Dịch vụ', drawerKey: 'products' },
   { id: 'real-stories', label: 'Câu chuyện', href: '/cau-chuyen' },
   { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
@@ -184,10 +185,11 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
 ];
 
-type TopTabId = 'products' | 'stories' | 'guides' | 'company';
+type TopTabId = 'checkup' | 'products' | 'stories' | 'guides' | 'company';
 
-/** 4 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
+/** 5 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
 const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
+  { id: 'checkup', label: 'Khám xe', href: '/kham-xe' },
   { id: 'products', label: 'Sản phẩm & Dịch vụ', href: '/san-pham', drawerKey: 'products' },
   { id: 'stories', label: 'Câu chuyện', href: '/cau-chuyen' },
   { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
@@ -195,6 +197,7 @@ const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerR
 ];
 
 function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
+  if (tab === 'checkup') return currentPath === '/kham-xe';
   if (tab === 'products') {
     return (
       currentPath === '/san-pham' ||
@@ -306,7 +309,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 bg-[var(--trang)] transition-shadow duration-[200ms] ${
+      className={`dau-trang sticky top-0 z-40 bg-[var(--trang)] transition-shadow duration-[200ms] ${
         compact ? 'shadow-[0_2px_10px_rgba(32,33,36,0.14)]' : ''
       }`}
     >
@@ -334,7 +337,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             />
           </a>
 
-          {/* Cụm phải: 4 mục chính, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
+          {/* Cụm phải: 5 mục chính, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
           <div className="flex h-full items-center gap-2 sm:gap-4">
             <nav
               aria-label="Điều hướng chính VINALSTAR"

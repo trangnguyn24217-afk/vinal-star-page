@@ -554,6 +554,17 @@
     letter-spacing: -0.02em;
   }
 
+  /* Vuốt dọc vẫn cuộn trang, kéo ngang thì lau kính */
+  .lau-kinh {
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  /* Kết quả khám xe hiện ra khi khách vừa chọn */
+  .ket-qua {
+    animation: hienKetQua 420ms var(--ease-chuan) both;
+  }
+
   /* Con số đứng riêng trong câu chuyện và trang giới thiệu */
   .con-so {
     font-size: clamp(64px, 11vw, 148px);
@@ -879,6 +890,40 @@
   opacity: 1 !important;
   transform: none !important;
   clip-path: none !important;
+}
+
+@keyframes hienKetQua {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ============================================================================
+ * CHUYỂN TRANG: thanh đầu trang đứng yên, ảnh trên thẻ nở thành ảnh đầu trang câu chuyện
+ * ============================================================================ */
+.dau-trang {
+  view-transition-name: dau-trang;
+}
+
+.anh-chuyen {
+  view-transition-name: anh-chuyen;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+
+::view-transition-group(anh-chuyen) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(anh-chuyen),
+::view-transition-new(anh-chuyen) {
+  height: 100%;
+  object-fit: cover;
 }
 
 @keyframes chayThanh {

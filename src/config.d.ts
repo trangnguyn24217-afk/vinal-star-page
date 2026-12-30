@@ -67,6 +67,7 @@ export interface SiteConfig {
   GOOGLE_MAPS_TOA_DO: string;
   WEB_DAT_HANG_URL: string;
   SHOPEE_SAN_PHAM?: Record<string, string>;
+  GIA_BAN: Record<string, string>;
   WEB_TRA_CUU_URL: string;
   KENH_PHAN_PHOI: DistributionChannel[];
   SHEET_WEBHOOK_URL: string;

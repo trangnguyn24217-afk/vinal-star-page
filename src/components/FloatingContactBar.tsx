@@ -3,13 +3,17 @@ import { config } from '../config';
 import { getMainChat } from '../utils/contactLinks';
 import { buildUtmUrl } from '../utils/siteLogic';
 import { trackEvent } from '../utils/tracking';
-import { resolveProductShopeeUrl } from './ShopeeCartModal';
+import type { Product } from '../data/products';
+import { resolveProductShopeeUrl, useShopeeCart } from './ShopeeCartModal';
 
 interface FloatingContactBarProps {
   onNavigate: (path: string) => void;
+  /** Sản phẩm khách đang xem: nút đỏ đổi thành mua đúng món này */
+  product?: Product;
 }
 
-export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
+export function FloatingContactBar({ onNavigate, product }: FloatingContactBarProps) {
+  const { openShopeeModal } = useShopeeCart();
   const chat = getMainChat();
   const shopeeUrl = buildUtmUrl(resolveProductShopeeUrl('default'), 'thanh_di_dong');
 
@@ -79,13 +83,25 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
             href={shopeeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent('click_kenh_phan_phoi', { vi_tri: 'thanh_di_dong', kenh: 'Shopee' })
-            }
+            onClick={(e) => {
+              if (product) {
+                e.preventDefault();
+                openShopeeModal({
+                  slug: product.slug,
+                  name: product.ten_dong,
+                  subtitle: product.cau_ngan,
+                  sku: product.ma,
+                  image: product.anh_tach_nen,
+                  position: `thanh_di_dong_${product.slug}`,
+                });
+                return;
+              }
+              trackEvent('click_kenh_phan_phoi', { vi_tri: 'thanh_di_dong', kenh: 'Shopee' });
+            }}
             className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 bg-[var(--do)] text-[13px] font-semibold text-[var(--trang)]"
           >
             <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            <span>Shopee</span>
+            <span>{product ? 'Mua món này' : 'Shopee'}</span>
           </a>
         </div>
       </nav>

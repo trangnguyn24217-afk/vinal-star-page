@@ -9,7 +9,7 @@
       "cau_ngan": "Thân mềm không khung xương, cánh gió TPE liền khối, lưỡi phủ Graphite Nano.",
       "ma": "VN-GMTM",
       "san_pham_moi": false,
-      "mo_ta_ngan": "Hai phiên bản AeroGlide thân mềm và THREE-GLIDE 3 khúc. Lưỡi cao su thiên nhiên phủ Graphite Nano giúp giảm ma sát và hạn chế tiếng rít khi gạt.",
+      "mo_ta_ngan": "Gạt mưa thân mềm, không khung xương. Thanh thép đàn hồi 14 mm trải đều lực ép dọc theo lưỡi. Lưỡi cao su thiên nhiên phủ Graphite Nano để giảm ma sát và hạn chế tiếng rít.",
       "trang_rieng": {
         "ten": "Xem trang AeroGlide",
         "url": "https://vinalstar.store/gat-mua-o-to/aeroglide/",
@@ -33,13 +33,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "viral-wiper-aeroglide",
-        "src": "/images/viral/wiper-aeroglide.jpg",
-        "srcSet": "",
-        "sizes": "(max-width: 768px) 100vw, 50vw",
-        "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide phủ Graphite Nano giữa tia nước tốc độ cao",
-        "width": 1200,
-        "height": 900,
+        "slotId": "canh-gat-tren",
+        "src": "/images/canh/gat-mua-tren-kinh.webp",
+        "srcSet": "/images/canh/gat-mua-tren-kinh-480w.webp 480w, /images/canh/gat-mua-tren-kinh-960w.webp 960w, /images/canh/gat-mua-tren-kinh.webp 1280w",
+        "sizes": "(max-width: 768px) 100vw, 660px",
+        "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa",
+        "width": 1280,
+        "height": 960,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -54,13 +54,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "viral-wiper-aeroglide",
-          "src": "/images/viral/wiper-aeroglide.jpg",
-          "srcSet": "",
-          "sizes": "(max-width: 768px) 100vw, 50vw",
-          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide phủ Graphite Nano giữa tia nước tốc độ cao",
-          "width": 1200,
-          "height": 900,
+          "slotId": "canh-gat-tren",
+          "src": "/images/canh/gat-mua-tren-kinh.webp",
+          "srcSet": "/images/canh/gat-mua-tren-kinh-480w.webp 480w, /images/canh/gat-mua-tren-kinh-960w.webp 960w, /images/canh/gat-mua-tren-kinh.webp 1280w",
+          "sizes": "(max-width: 768px) 100vw, 660px",
+          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa",
+          "width": 1280,
+          "height": 960,
           "fit": "cover"
         },
         {
@@ -383,13 +383,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "viral-wiper-aeroglide",
-          "src": "/images/viral/wiper-aeroglide.jpg",
-          "srcSet": "",
-          "sizes": "(max-width: 768px) 100vw, 50vw",
-          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide phủ Graphite Nano giữa tia nước tốc độ cao",
-          "width": 1200,
-          "height": 900,
+          "slotId": "canh-gat-tren",
+          "src": "/images/canh/gat-mua-tren-kinh.webp",
+          "srcSet": "/images/canh/gat-mua-tren-kinh-480w.webp 480w, /images/canh/gat-mua-tren-kinh-960w.webp 960w, /images/canh/gat-mua-tren-kinh.webp 1280w",
+          "sizes": "(max-width: 768px) 100vw, 660px",
+          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa",
+          "width": 1280,
+          "height": 960,
           "fit": "cover"
         },
         {
@@ -662,13 +662,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "viral-cabin-filter-f6",
-        "src": "/images/viral/cabin-filter-f6.jpg",
-        "srcSet": "",
-        "sizes": "(max-width: 768px) 100vw, 50vw",
-        "alt": "Lọc gió điều hòa hai lớp VINALSTAR: giấy lọc F6 xanh và than hoạt tính tổ ong",
-        "width": 1200,
-        "height": 900,
+        "slotId": "canh-loc-gio",
+        "src": "/images/canh/loc-gio-hai-mat.webp",
+        "srcSet": "/images/canh/loc-gio-hai-mat-480w.webp 480w, /images/canh/loc-gio-hai-mat-960w.webp 960w, /images/canh/loc-gio-hai-mat.webp 1280w",
+        "sizes": "(max-width: 768px) 100vw, 660px",
+        "alt": "Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh",
+        "width": 1280,
+        "height": 960,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -683,13 +683,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "viral-cabin-filter-f6",
-          "src": "/images/viral/cabin-filter-f6.jpg",
-          "srcSet": "",
-          "sizes": "(max-width: 768px) 100vw, 50vw",
-          "alt": "Lọc gió điều hòa hai lớp VINALSTAR: giấy lọc F6 xanh và than hoạt tính tổ ong",
-          "width": 1200,
-          "height": 900,
+          "slotId": "canh-loc-gio",
+          "src": "/images/canh/loc-gio-hai-mat.webp",
+          "srcSet": "/images/canh/loc-gio-hai-mat-480w.webp 480w, /images/canh/loc-gio-hai-mat-960w.webp 960w, /images/canh/loc-gio-hai-mat.webp 1280w",
+          "sizes": "(max-width: 768px) 100vw, 660px",
+          "alt": "Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh",
+          "width": 1280,
+          "height": 960,
           "fit": "cover"
         },
         {
@@ -1054,13 +1054,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "viral-cabin-filter-f6",
-          "src": "/images/viral/cabin-filter-f6.jpg",
-          "srcSet": "",
-          "sizes": "(max-width: 768px) 100vw, 50vw",
-          "alt": "Lọc gió điều hòa hai lớp VINALSTAR: giấy lọc F6 xanh và than hoạt tính tổ ong",
-          "width": 1200,
-          "height": 900,
+          "slotId": "canh-loc-gio",
+          "src": "/images/canh/loc-gio-hai-mat.webp",
+          "srcSet": "/images/canh/loc-gio-hai-mat-480w.webp 480w, /images/canh/loc-gio-hai-mat-960w.webp 960w, /images/canh/loc-gio-hai-mat.webp 1280w",
+          "sizes": "(max-width: 768px) 100vw, 660px",
+          "alt": "Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh",
+          "width": 1280,
+          "height": 960,
           "fit": "cover"
         },
         {
@@ -1396,13 +1396,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "viral-glass-polish-vntok",
-        "src": "/images/viral/glass-polish-vntok.jpg",
-        "srcSet": "",
-        "sizes": "(max-width: 768px) 100vw, 50vw",
-        "alt": "Kem tẩy ố kính VINALSTAR VN-TOK phục hồi kính lái trong suốt sạch màng dầu",
-        "width": 1200,
-        "height": 900,
+        "slotId": "canh-tay-o",
+        "src": "/images/canh/tay-o-kinh-dem.webp",
+        "srcSet": "/images/canh/tay-o-kinh-dem-480w.webp 480w, /images/canh/tay-o-kinh-dem-960w.webp 960w, /images/canh/tay-o-kinh-dem.webp 1280w",
+        "sizes": "(max-width: 768px) 100vw, 660px",
+        "alt": "Kem tẩy ố kính VINALSTAR VN-TOK trước ánh đèn phố đêm",
+        "width": 1280,
+        "height": 960,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -1417,13 +1417,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "viral-glass-polish-vntok",
-          "src": "/images/viral/glass-polish-vntok.jpg",
-          "srcSet": "",
-          "sizes": "(max-width: 768px) 100vw, 50vw",
-          "alt": "Kem tẩy ố kính VINALSTAR VN-TOK phục hồi kính lái trong suốt sạch màng dầu",
-          "width": 1200,
-          "height": 900,
+          "slotId": "canh-tay-o",
+          "src": "/images/canh/tay-o-kinh-dem.webp",
+          "srcSet": "/images/canh/tay-o-kinh-dem-480w.webp 480w, /images/canh/tay-o-kinh-dem-960w.webp 960w, /images/canh/tay-o-kinh-dem.webp 1280w",
+          "sizes": "(max-width: 768px) 100vw, 660px",
+          "alt": "Kem tẩy ố kính VINALSTAR VN-TOK trước ánh đèn phố đêm",
+          "width": 1280,
+          "height": 960,
           "fit": "cover"
         },
         {
@@ -1721,13 +1721,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "viral-effervescent-tablet",
-        "src": "/images/viral/effervescent-tablet.jpg",
-        "srcSet": "",
-        "sizes": "(max-width: 768px) 100vw, 50vw",
-        "alt": "Viên sủi nước rửa kính VINALSTAR hòa tan bọt xanh cô đặc trong nước sạch",
-        "width": 1200,
-        "height": 900,
+        "slotId": "canh-vien-sui",
+        "src": "/images/canh/vien-sui-bo.webp",
+        "srcSet": "/images/canh/vien-sui-bo-480w.webp 480w, /images/canh/vien-sui-bo-960w.webp 960w, /images/canh/vien-sui-bo.webp 1280w",
+        "sizes": "(max-width: 768px) 100vw, 660px",
+        "alt": "Hộp, lọ và viên sủi rửa kính VINALSTAR",
+        "width": 1280,
+        "height": 960,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -1742,13 +1742,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "viral-effervescent-tablet",
-          "src": "/images/viral/effervescent-tablet.jpg",
-          "srcSet": "",
-          "sizes": "(max-width: 768px) 100vw, 50vw",
-          "alt": "Viên sủi nước rửa kính VINALSTAR hòa tan bọt xanh cô đặc trong nước sạch",
-          "width": 1200,
-          "height": 900,
+          "slotId": "canh-vien-sui",
+          "src": "/images/canh/vien-sui-bo.webp",
+          "srcSet": "/images/canh/vien-sui-bo-480w.webp 480w, /images/canh/vien-sui-bo-960w.webp 960w, /images/canh/vien-sui-bo.webp 1280w",
+          "sizes": "(max-width: 768px) 100vw, 660px",
+          "alt": "Hộp, lọ và viên sủi rửa kính VINALSTAR",
+          "width": 1280,
+          "height": 960,
           "fit": "cover"
         },
         {

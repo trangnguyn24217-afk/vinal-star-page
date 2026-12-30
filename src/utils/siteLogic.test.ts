@@ -24,6 +24,7 @@ describe('siteLogic — định tuyến & SEO công ty VINAL AUTO', () => {
     assert.equal(resolveRoute('/san-pham/tay-o-kinh').page, 'product-detail');
     assert.equal(resolveRoute('/cong-nghe').page, 'technology');
     assert.equal(resolveRoute('/cau-chuyen').page, 'stories');
+    assert.equal(resolveRoute('/kham-xe').page, 'checkup');
     assert.equal(resolveRoute('/cau-chuyen/mui-la-tren-xe-moi-sang').page, 'story');
     assert.equal(resolveRoute('/cau-chuyen/khong-co').page, 'not-found');
     assert.equal(resolveRoute('/tra-cuu-xe').page, 'compatibility');

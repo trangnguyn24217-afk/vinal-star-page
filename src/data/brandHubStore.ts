@@ -50,10 +50,12 @@ export const INITIAL_BRAND_PRODUCTS: Product[] = [
     ten_dong: 'Gạt Mưa Thân Mềm VINALSTAR AeroGlide',
     ten_noi_bat: 'AeroGlide',
     cau_ngan: 'Thân mềm không khung xương, cánh gió TPE liền khối, lưỡi phủ Graphite Nano.',
+    mo_ta_ngan:
+      'Gạt mưa thân mềm, không khung xương. Thanh thép đàn hồi 14 mm trải đều lực ép dọc theo lưỡi. Lưỡi cao su thiên nhiên phủ Graphite Nano để giảm ma sát và hạn chế tiếng rít.',
     ma: 'VN-GMTM',
     noi_bat: true,
     kieu_the: 'anh',
-    anh_dai_dien: IMAGES.viral.wiperAeroGlide,
+    anh_dai_dien: IMAGES.canh.gatTren,
     cong_nghe_tom_tat:
       'Cấu trúc thanh phẳng (Flat Beam) kết hợp sống thép carbon cao bản 14 mm định hình nhiệt và cánh lướt gió TPE liền khối. Bề mặt lưỡi cao su thiên nhiên phủ Graphite Nano giúp giảm hệ số ma sát trượt khi đảo chiều trên kính ướt.',
     tuong_thich_ghi_chu:
@@ -137,7 +139,7 @@ export const INITIAL_BRAND_PRODUCTS: Product[] = [
     ten_nhom: 'Lọc gió điều hòa',
     noi_bat: true,
     kieu_the: 'anh',
-    anh_dai_dien: IMAGES.viral.cabinFilterF6,
+    anh_dai_dien: IMAGES.canh.locGio,
     cong_nghe_tom_tat:
       'Cấu trúc lọc kép kết hợp giấy lọc sợi composite cấp F6 xếp nếp dày giữ bụi mịn, phấn hoa cùng lớp than hoạt tính tổ ong chỉ số Iodine 800 mg/g hấp phụ mùi ẩm mốc, khói xe.',
     tuong_thich_ghi_chu:
@@ -182,7 +184,7 @@ export const INITIAL_BRAND_PRODUCTS: Product[] = [
     danh_muc_ten: 'Chăm sóc kính lái',
     noi_bat: true,
     kieu_the: 'anh',
-    anh_dai_dien: IMAGES.viral.glassPolishVnTok,
+    anh_dai_dien: IMAGES.canh.tayO,
     cong_nghe_tom_tat:
       'Ứng dụng hạt đánh bóng quang học mịn Cerium Dioxide (CeO₂) trên nền cao lanh và glycerol, giúp bóc tách màng dầu giao thông và cặn khoáng canxi bám chặt trên mặt kính ngoài.',
     tuong_thich_ghi_chu:
@@ -194,7 +196,7 @@ export const INITIAL_BRAND_PRODUCTS: Product[] = [
     danh_muc_ten: 'Chăm sóc kính lái',
     noi_bat: true,
     kieu_the: 'anh',
-    anh_dai_dien: IMAGES.viral.effervescentTablet,
+    anh_dai_dien: IMAGES.canh.vienSui,
     cong_nghe_tom_tat:
       'Cơ chế phản ứng sủi tự khuếch tán (Sodium Bicarbonate + Fumaric Acid) phân tán đồng nhất chất hoạt động bề mặt Sodium Lauryl Sulfate trong 4 lít nước sạch mà không cần đong khuấy.',
     tuong_thich_ghi_chu:

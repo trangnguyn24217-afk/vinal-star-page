@@ -1,22 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Phone, X } from 'lucide-react';
 import { config } from '../config';
 import { useBrandHub } from '../context/BrandHubContext';
 import { getArticlesByProduct } from '../data/articles';
 import { CAU_CHUYEN } from '../data/cau-chuyen';
+import { CHON_MUA } from '../data/chon-mua';
 import { getStoryPathByProduct } from '../data/trang-cau-chuyen';
 import type { Product } from '../data/products';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { Anh } from '../components/Anh';
 import { ArticleCard } from '../components/ArticleCard';
+import { ChonCoGat, moTaCo } from '../components/ChonCoGat';
 import { ContactBand } from '../components/ContactBand';
 import { CustomerReviews } from '../components/CustomerReviews';
+import { LauKinh } from '../components/kinh/LauKinh';
 import { LienKet } from '../components/LienKet';
 import { RevealItem, RevealStagger } from '../components/MotionPrimitives';
 import { ProductHotspotExplorer } from '../components/ProductHotspotExplorer';
 import { ProductStory } from '../components/ProductStory';
-import { ProductTile } from '../components/ProductTile';
 import { ProductVideo } from '../components/ProductVideo';
 import { StepList } from '../components/StepList';
 import {
@@ -25,6 +27,7 @@ import {
   InfoRow,
   JumpLinks,
   MoreList,
+  ProductCutout,
   SpecRows,
   SubBar,
   cutoutFit,
@@ -32,6 +35,7 @@ import {
 } from '../components/ToiGian';
 import { VerificationProofBlock } from '../components/VerificationProofBlock';
 import {
+  getProductPath,
   getReadyDocuments,
   getVisibleHotspots,
   getVisibleSpecs,
@@ -58,11 +62,13 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
   const isComparing = compareSlugs.includes(product.slug);
   const images = product.bo_anh.filter((img) => hasRealImage(img));
   const [index, setIndex] = useState(0);
+  const [coGat, setCoGat] = useState<(number | null)[]>([null, null]);
   const touchStartX = useRef<number | null>(null);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     setIndex(0);
+    setCoGat([null, null]);
   }, [product.slug]);
 
   const current = images[index] || images[0] || product.anh_dai_dien;
@@ -79,12 +85,13 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
       : product.slug;
   const relatedArticles = getArticlesByProduct(articleLookupSlug);
 
-  const relatedProducts = products
-    .filter(
-      (p) =>
-        p.slug !== product.slug && !(product.slug === 'gat-mua' && p.slug === 'gat-mua-aeroglide')
-    )
-    .slice(0, 3);
+  const chonMua = CHON_MUA[product.slug];
+  const diCung = (chonMua?.di_cung ?? []).flatMap((d) => {
+    const found = products.find((p) => p.slug === d.slug);
+    return found ? [{ product: found, vi_sao: d.vi_sao }] : [];
+  });
+  const laGatMua = product.slug.startsWith('gat-mua');
+  const gia = config.GIA_BAN[product.slug === 'gat-mua' ? 'gat-mua-aeroglide' : product.slug];
 
   const handleDownloadSpecSheet = () => {
     trackEvent('download_document', {
@@ -138,6 +145,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
   const story = CAU_CHUYEN[product.slug];
 
   const sections = [
+    chonMua && { id: 'co-hop-khong', label: 'Có hợp xe bạn không' },
     story && { id: 'cau-chuyen', label: 'Câu chuyện' },
     features.length > 0 && { id: 'tinh-nang', label: 'Điểm nổi bật' },
     hotspots.length > 0 && { id: 'phan-cau-tao', label: 'Cấu tạo' },
@@ -264,7 +272,20 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
                 ))}
               </ul>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              {laGatMua && (
+                <ChonCoGat
+                  value={coGat}
+                  onChange={setCoGat}
+                  onNavigate={onNavigate}
+                  position={position}
+                />
+              )}
+
+              {gia && !isPlaceholderValue(gia) && (
+                <p className="mt-6 text-[30px] font-bold tabular-nums leading-[1.2]">{gia}</p>
+              )}
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                 <AddToCartShopeeButton
                   className="min-h-[54px] flex-1 !text-[17px]"
                   item={{
@@ -274,6 +295,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
                     sku: product.ma,
                     image: product.anh_tach_nen,
                     position,
+                    nhac: moTaCo(coGat),
                   }}
                 />
                 <a
@@ -287,6 +309,11 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
               </div>
 
               <div className="mt-3 flex flex-col items-start">
+                <LienKet href="/chinh-sach/doi-tra" onNavigate={onNavigate}>
+                  {/^(gat-mua|loc-gio)/.test(product.slug)
+                    ? 'Đặt nhầm cỡ thì đổi thế nào'
+                    : 'Đổi trả thế nào'}
+                </LienKet>
                 {own && hasExternalUrl(own.url) && (
                   <LienKet
                     href={buildUtmUrl(own.url, position)}
@@ -338,10 +365,45 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
               sku: product.ma,
               image: product.anh_tach_nen,
               position: `${position}_thanh_muc`,
+              nhac: moTaCo(coGat),
             }}
           />
         </div>
       </div>
+
+      {chonMua && (
+        <section
+          id="co-hop-khong"
+          aria-labelledby="tieu-de-co-hop"
+          className="cho-neo mang mang-suong nhip-lon"
+        >
+          <div className="khung">
+            <h2 id="tieu-de-co-hop">Có hợp xe bạn không?</h2>
+            <div className="mt-8 grid grid-cols-1 gap-10 md:mt-10 md:grid-cols-2 md:gap-16">
+              {[
+                { ten: 'Hợp khi', muc: chonMua.hop, Icon: Check, mau: 'text-[var(--do)]' },
+                { ten: 'Chưa nên mua khi', muc: chonMua.chua_hop, Icon: X, mau: 'text-[var(--xam)]' },
+              ].map(({ ten, muc, Icon, mau }) => (
+                <div key={ten}>
+                  <h3 className="text-[21px] md:text-[23px]">{ten}</h3>
+                  <ul className="mt-4 space-y-3.5">
+                    {muc.map((m) => (
+                      <li key={m} className="flex gap-3 text-[18px] leading-[1.6]">
+                        <Icon
+                          className={`mt-1 h-5 w-5 shrink-0 ${mau}`}
+                          strokeWidth={2.25}
+                          aria-hidden="true"
+                        />
+                        <span>{m}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {story && (
         <ProductStory
@@ -349,6 +411,22 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
           fullPath={getStoryPathByProduct(product.slug)}
           onNavigate={onNavigate}
         />
+      )}
+
+      {product.slug === 'tay-o-kinh' && (
+        <section aria-labelledby="lau-thu" className="mang mang-than nhip-lon">
+          <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-4">
+              <h2 id="lau-thu">Đèn không chói hơn. Kính bẩn hơn.</h2>
+              <p className="mt-5 text-[18px] leading-[1.7] text-[var(--xam-chu)]">
+                Ban đêm, màng dầu trên kính kéo mỗi ngọn đèn thành một quầng sáng.
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <LauKinh position={position} />
+            </div>
+          </div>
+        </section>
       )}
 
       {features.length > 0 && (
@@ -503,16 +581,35 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
         </section>
       )}
 
-      <section aria-labelledby="san-pham-khac" className="mang mang-thep nhip">
-        <div className="khung">
-          <h2 id="san-pham-khac">Sản phẩm khác</h2>
-          <div className="mt-9 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedProducts.map((p) => (
-              <ProductTile key={p.slug} product={p} onNavigate={onNavigate} />
-            ))}
+      {diCung.length > 0 && (
+        <section aria-labelledby="lam-cung-luc" className="mang mang-thep nhip-lon">
+          <div className="khung">
+            <h2 id="lam-cung-luc">Nên làm cùng lúc</h2>
+            <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-10 md:grid-cols-2 lg:gap-x-16">
+              {diCung.map(({ product: p, vi_sao }) => (
+                <div key={p.slug} className="grid grid-cols-1 gap-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:items-center">
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    onClick={() => onNavigate(getProductPath(p))}
+                    className="group block"
+                  >
+                    <ProductCutout product={p} sizes="(max-width: 640px) 100vw, 200px" />
+                  </button>
+                  <div>
+                    <h3 className="text-[21px]">{keepCodesTogether(p.ten_nhom)}</h3>
+                    <p className="mt-2 text-[18px] leading-[1.65]">{vi_sao}</p>
+                    <LienKet href={getProductPath(p)} onNavigate={onNavigate} className="mt-1">
+                      Xem sản phẩm
+                    </LienKet>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <ContactBand
         title={`Cần tư vấn về ${product.ten_nhom.charAt(0).toLowerCase()}${product.ten_nhom.slice(1)}?`}

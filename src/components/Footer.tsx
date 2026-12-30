@@ -11,6 +11,7 @@ interface FooterProps {
 }
 
 const FOOTER_LINKS = [
+  { label: 'Khám xe', href: '/kham-xe' },
   { label: 'Sản phẩm & Dịch vụ', href: '/san-pham' },
   { label: 'Câu chuyện', href: '/cau-chuyen' },
   { label: 'Tự chăm xe', href: '/kien-thuc' },

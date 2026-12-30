@@ -63,18 +63,7 @@ const chuaCoAnh = (slotId, alt, placeholderLabel) => ({
   slotId, src: '', srcSet: '', sizes: '100vw', alt, placeholderLabel, width: 1200, height: 800, fit: 'cover',
 });
 
-/* ---- Bộ ảnh quảng bá hiện đại (Viral Campaign Visuals) ---- */
-const anhViral = (slotId, file, width, height, alt) => ({
-  slotId,
-  src: `/images/viral/${file}`,
-  srcSet: '',
-  sizes: '(max-width: 768px) 100vw, 50vw',
-  alt,
-  width,
-  height,
-  fit: 'cover',
-});
-
+/* ---- Ảnh cảnh đời sống ---- */
 const viralHeroRainDrive = anh(
   'viral-hero-rain-drive',
   'viral/hero-rain-drive',
@@ -99,41 +88,23 @@ const viralNhomSanPham = anh(
   'Gạt mưa, lọc gió điều hòa, kem tẩy ố kính và viên sủi rửa kính VINALSTAR trên bàn trong gara',
   { widths: [960], sizes: '(max-width: 768px) 100vw, 568px' }
 );
-const viralWiperAeroGlide = anhViral(
-  'viral-wiper-aeroglide',
-  'wiper-aeroglide.jpg',
-  1200,
-  900,
-  'Gạt mưa thân mềm VINALSTAR AeroGlide phủ Graphite Nano giữa tia nước tốc độ cao'
-);
-const viralCabinFilterF6 = anhViral(
-  'viral-cabin-filter-f6',
-  'cabin-filter-f6.jpg',
-  1200,
-  900,
-  'Lọc gió điều hòa hai lớp VINALSTAR: giấy lọc F6 xanh và than hoạt tính tổ ong'
-);
-const viralGlassPolishVnTok = anhViral(
-  'viral-glass-polish-vntok',
-  'glass-polish-vntok.jpg',
-  1200,
-  900,
-  'Kem tẩy ố kính VINALSTAR VN-TOK phục hồi kính lái trong suốt sạch màng dầu'
-);
-const viralEffervescentTablet = anhViral(
-  'viral-effervescent-tablet',
-  'effervescent-tablet.jpg',
-  1200,
-  900,
-  'Viên sủi nước rửa kính VINALSTAR hòa tan bọt xanh cô đặc trong nước sạch'
-);
-const viralAiCompanionCockpit = anhViral(
-  'viral-ai-companion-cockpit',
-  'ai-companion-cockpit.jpg',
+const viralKhoangLai = anh(
+  'viral-khoang-lai',
+  'viral/khoang-lai',
   1600,
   900,
-  'Khoang lái hiện đại đồng hành cùng ứng dụng chăm sóc xe thông minh VINALSTAR'
+  'Khoang lái ô tô trong phố buổi chiều',
+  { widths: [960] }
 );
+
+/* ---- Ảnh sản phẩm thật đã tách nền, đặt vào bối cảnh dùng (tạo từ ảnh trong gat-mua, loc-gio, tay-o-kinh, vien-sui) ---- */
+const canhSanPham = (slotId, file, alt) =>
+  anh(slotId, `canh/${file}`, 1280, 960, alt, { sizes: '(max-width: 768px) 100vw, 660px' });
+const canhGatTren = canhSanPham('canh-gat-tren', 'gat-mua-tren-kinh', 'Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa');
+const canhGatLuoi = canhSanPham('canh-gat-luoi', 'gat-mua-mat-luoi', 'Mặt lưỡi cao su của gạt mưa AeroGlide trên nền kính mưa');
+const canhLocGio = canhSanPham('canh-loc-gio', 'loc-gio-hai-mat', 'Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh');
+const canhTayO = canhSanPham('canh-tay-o', 'tay-o-kinh-dem', 'Kem tẩy ố kính VINALSTAR VN-TOK trước ánh đèn phố đêm');
+const canhVienSui = canhSanPham('canh-vien-sui', 'vien-sui-bo', 'Hộp, lọ và viên sủi rửa kính VINALSTAR');
 
 export const IMAGES = {
   brand: {
@@ -164,18 +135,22 @@ export const IMAGES = {
     heroRainDrive: viralHeroRainDrive,
     denDoiDien: viralDenDoiDien,
     nhomSanPham: viralNhomSanPham,
-    wiperAeroGlide: viralWiperAeroGlide,
-    cabinFilterF6: viralCabinFilterF6,
-    glassPolishVnTok: viralGlassPolishVnTok,
-    effervescentTablet: viralEffervescentTablet,
-    aiCompanionCockpit: viralAiCompanionCockpit,
+    khoangLai: viralKhoangLai,
   },
+
+  /** Ảnh sản phẩm thật đặt trong bối cảnh dùng: ảnh đại diện trên web */
+  canh: { gatTren: canhGatTren, gatLuoi: canhGatLuoi, locGio: canhLocGio, tayO: canhTayO, vienSui: canhVienSui },
 
   /** Ảnh sản phẩm lớn ở đầu trang chủ (được tải trước để hiện nhanh) */
   hero: { ...aeroLuoi, sizes: '(max-width: 1024px) 70vw, 460px' },
 
   /** Lớp kính mưa: màn mở đầu trang chủ và nền dải liên hệ */
   kinhMua: anh('kinh-mua', 'nen/kinh-mua', 1920, 1200, '', { widths: [960], sizes: '100vw' }),
+
+  /** Khung hình đầu của cảnh kính vẽ bằng WebGL; máy không chạy được thì thấy ảnh này */
+  kinhMuaDem: anh('kinh-mua-dem', 'nen/kinh-mua-dem', 1600, 900, '', { widths: [960], sizes: '100vw' }),
+  kinhMuaDemDoc: anh('kinh-mua-dem-doc', 'nen/kinh-mua-dem-doc', 920, 1360, '', { widths: [], sizes: '100vw' }),
+  kinhDauDem: anh('kinh-dau-dem', 'nen/kinh-dau-dem', 1200, 752, 'Hình minh họa: đèn xe loang thành quầng khi kính bám màng dầu', { widths: [960] }),
 
   /** Ảnh đã tách nền, dùng cho đầu trang, menu và thẻ sản phẩm */
   tachNen: { aeroLuoi, aeroTren, aeroThanh, locHaiMat, locXanh, tokTach, suiTach },
@@ -212,10 +187,10 @@ export const IMAGES = {
   },
 
   products: {
-    gatMua: { gallery: [viralWiperAeroGlide, aeroTren, aeroTay, aeroDe, aeroDau, aeroNgam, gatMuaMua] },
-    locGio: { gallery: [viralCabinFilterF6, locHaiMat, locXanh, locThan, locGiay, locTrang] },
-    tayOKinh: { gallery: [viralGlassPolishVnTok, tokTach, tokThat, tokCauTao, tokThanhPhan, tokThongSo] },
-    vienSui: { gallery: [viralEffervescentTablet, suiTach, suiHopLo, suiCanCanh, suiTan, suiBot] },
+    gatMua: { gallery: [canhGatTren, aeroTren, aeroTay, aeroDe, aeroDau, aeroNgam, gatMuaMua] },
+    locGio: { gallery: [canhLocGio, locHaiMat, locXanh, locThan, locGiay, locTrang] },
+    tayOKinh: { gallery: [canhTayO, tokTach, tokThat, tokCauTao, tokThanhPhan, tokThongSo] },
+    vienSui: { gallery: [canhVienSui, suiTach, suiHopLo, suiCanCanh, suiTan, suiBot] },
   },
 
   /**

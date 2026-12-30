@@ -44,6 +44,19 @@ export const config = {
     'vien-sui-rua-kinh': '',
   },
 
+  /**
+   * Giá bán hiện trên trang sản phẩm, ví dụ '239.000đ/chiếc'. Dòng nào còn "[CẦN ĐIỀN]" thì tự ẩn.
+   * Chỉ điền giá đang bán thật và nhớ sửa khi đổi giá trên Shopee.
+   */
+  GIA_BAN: {
+    'gat-mua-aeroglide': '[CẦN ĐIỀN]',
+    'gat-mua-three-glide': '[CẦN ĐIỀN]',
+    'loc-gio-dieu-hoa': '[CẦN ĐIỀN]',
+    'loc-gio-dieu-hoa-cao-cap': '[CẦN ĐIỀN]',
+    'tay-o-kinh': '[CẦN ĐIỀN]',
+    'vien-sui-rua-kinh': '[CẦN ĐIỀN]',
+  },
+
   /** Web tra cứu mã theo xe. Có link thì nút "Tra cỡ theo xe" tự hiện. */
   WEB_TRA_CUU_URL: '',
 

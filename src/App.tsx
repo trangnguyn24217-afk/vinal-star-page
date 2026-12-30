@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { ConsentBanner } from './components/ConsentBanner';
 import { FloatingContactBar } from './components/FloatingContactBar';
 import { Footer } from './components/Footer';
@@ -9,10 +9,10 @@ import { ProductCompareBar } from './components/ProductCompareBar';
 import { ShopeeCartProvider } from './components/ShopeeCartModal';
 import { BrandHubProvider, useBrandHub } from './context/BrandHubContext';
 import { AboutPage } from './pages/AboutPage';
-import { AdminPage } from './pages/AdminPage';
 import { ArticlePage } from './pages/ArticlePage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { CampaignLandingPage } from './pages/CampaignLandingPage';
+import { CheckupPage } from './pages/CheckupPage';
 import { ContactPage } from './pages/ContactPage';
 import { DealersPage } from './pages/DealersPage';
 import { HomePage } from './pages/HomePage';
@@ -26,7 +26,7 @@ import { StoryPage } from './pages/StoryPage';
 import { SupportWarrantyPage } from './pages/SupportWarrantyPage';
 import { TechnologyPage } from './pages/TechnologyPage';
 import { VehicleCompatibilityPage } from './pages/VehicleCompatibilityPage';
-import { EASE_CURVE, MOTION_DURATION } from './utils/motionLogic';
+import { chuyenCanh } from './utils/chuyenCanh';
 import {
   getRouteSeo,
   normalizePathname,
@@ -35,6 +35,9 @@ import {
   type SeoOverrideItem,
 } from './utils/siteLogic';
 import { loadConsentedTracking, syncDocumentHead, trackPixelPageView } from './utils/tracking';
+
+/** Trang quản trị nặng và khách không dùng tới nên chỉ tải khi mở /admin. */
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 
 interface AppProps {
   initialPath?: string;
@@ -77,6 +80,9 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
   }, [initialPath, initialSearch]);
 
   const [locationState, setLocationState] = useState(initialLoc);
+  /** Trang quản trị chỉ dựng ở trình duyệt, máy chủ không dựng */
+  const [daGan, setDaGan] = useState(false);
+  useEffect(() => setDaGan(true), []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -158,23 +164,31 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
 
     window.history.pushState({}, '', nextUrl);
     trackPixelPageView();
-    setLocationState({ pathname: nextPathname, search: nextSearch });
+    chuyenCanh(() => {
+      setLocationState({ pathname: nextPathname, search: nextSearch });
+      if (!parsed.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+    });
 
     if (parsed.hash) {
       const targetId = parsed.hash.slice(1);
       window.setTimeout(() => {
         const el = document.getElementById(targetId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      }, 420);
     }
   }, []);
 
   const isAdminRoute = resolvedRoute.page === 'admin';
 
   if (isAdminRoute) {
-    return <AdminPage onNavigate={navigate} />;
+    const dangMo = <p className="khung py-20 text-[17px]">Đang mở trang quản trị…</p>;
+    return daGan ? (
+      <Suspense fallback={dangMo}>
+        <AdminPage onNavigate={navigate} />
+      </Suspense>
+    ) : (
+      dangMo
+    );
   }
 
   return (
@@ -183,15 +197,12 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
       <Header currentPath={locationState.pathname} onNavigate={navigate} />
 
       <main id="noi-dung-chinh" className="flex-1">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={`${locationState.pathname}${locationState.search}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: MOTION_DURATION.page, ease: EASE_CURVE }}
-          >
+          <div key={`${locationState.pathname}${locationState.search}`}>
             {resolvedRoute.page === 'home' && <HomePage onNavigate={navigate} />}
+
+            {resolvedRoute.page === 'checkup' && (
+              <CheckupPage breadcrumbs={seo.breadcrumbs} onNavigate={navigate} />
+            )}
 
             {resolvedRoute.page === 'about' && (
               <AboutPage breadcrumbs={seo.breadcrumbs} onNavigate={navigate} />
@@ -274,15 +285,17 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
             )}
 
             {resolvedRoute.page === 'not-found' && <NotFoundPage onNavigate={navigate} />}
-          </motion.div>
-        </AnimatePresence>
+          </div>
       </main>
 
       <div className="chua-thanh-day bg-[var(--nen-toi)] md:!pb-0">
         <Footer onNavigate={navigate} />
       </div>
       <ProductCompareBar onNavigate={navigate} />
-      <FloatingContactBar onNavigate={navigate} />
+      <FloatingContactBar
+        onNavigate={navigate}
+        product={resolvedRoute.page === 'product-detail' ? resolvedRoute.product : undefined}
+      />
       <BackToTopButton />
       <ConsentBanner />
     </div>
