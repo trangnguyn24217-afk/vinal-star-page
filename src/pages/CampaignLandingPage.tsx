@@ -34,8 +34,9 @@ export function CampaignLandingPage({
   const otherCampaigns = campaigns.filter((c) => c.slug !== campaign.slug && c.active);
 
   return (
-    <div className="bg-[var(--trang)] pb-10">
+    <div className="bg-[var(--trang)]">
       <PageIntro
+        mang="dam"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title={campaign.title}
@@ -62,25 +63,26 @@ export function CampaignLandingPage({
         />
       </MaskImageReveal>
 
-      <section className="khung nhip" aria-labelledby="quy-trinh-kiem-tra">
-        <h2 id="quy-trinh-kiem-tra">{campaign.checklistTitle}</h2>
-        <ol className="mt-9 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
-          {campaign.checklistItems.map((item, i) => (
-            <li key={item.step}>
-              <h3 className="text-[20px]">
-                {i + 1}. {item.title}
-              </h3>
-              <p className="mt-2 text-[17px] leading-[1.7] text-[var(--xam-chu)]">{item.detail}</p>
-            </li>
-          ))}
-        </ol>
+      <section className="mang mang-suong nhip" aria-labelledby="quy-trinh-kiem-tra">
+        <div className="khung">
+          <h2 id="quy-trinh-kiem-tra">{campaign.checklistTitle}</h2>
+          <ol className="mt-9 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
+            {campaign.checklistItems.map((item, i) => (
+              <li key={item.step}>
+                <h3 className="text-[20px]">
+                  {i + 1}. {item.title}
+                </h3>
+                <p className="mt-2 text-[17px] leading-[1.7] text-[var(--xam-chu)]">
+                  {item.detail}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {featuredProducts.length > 0 && (
-        <section
-          aria-labelledby="san-pham-chien-dich"
-          className="nhip border-t border-[var(--xam-nhat)]"
-        >
+        <section aria-labelledby="san-pham-chien-dich" className="mang mang-thep nhip">
           <div className="khung">
             <h2 id="san-pham-chien-dich">Sản phẩm nên dùng</h2>
             <div className="mt-9 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -93,10 +95,7 @@ export function CampaignLandingPage({
       )}
 
       {featuredArticles.length > 0 && (
-        <section
-          aria-labelledby="tai-lieu-chien-dich"
-          className="nhip border-t border-[var(--xam-nhat)]"
-        >
+        <section aria-labelledby="tai-lieu-chien-dich" className="mang mang-chi nhip">
           <div className="khung">
             <h2 id="tai-lieu-chien-dich">Hướng dẫn tự làm</h2>
             <div className="mt-9 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -108,12 +107,12 @@ export function CampaignLandingPage({
         </section>
       )}
 
-      <div className="khung">
-        <InfoRow id="tu-van-chien-dich" title="Gửi dòng xe để nhận đúng cỡ">
+      <div>
+        <InfoRow mang="do" id="tu-van-chien-dich" title="Gửi dòng xe để nhận đúng cỡ">
           <p className="mb-7 max-w-[62ch] text-[17px] leading-[1.7] text-[var(--xam-chu)]">
             Để lại tên xe, đời xe và số điện thoại. Bộ phận kỹ thuật VINAL AUTO sẽ đối chiếu đúng cỡ
-            gạt mưa (14"–26"), kiểu ngàm nối và mã lọc gió điều hòa cho xe của bạn, đồng thời hướng dẫn
-            tự thay tại nhà.
+            gạt mưa (14"–26"), kiểu ngàm nối và mã lọc gió điều hòa cho xe của bạn, đồng thời hướng
+            dẫn tự thay tại nhà.
           </p>
           <LeadForm
             formType="contact"
@@ -124,7 +123,7 @@ export function CampaignLandingPage({
           />
         </InfoRow>
         {otherCampaigns.length > 0 && (
-          <InfoRow title="Mốc bảo dưỡng khác">
+          <InfoRow mang="suong" title="Mốc bảo dưỡng khác">
             <div className="flex flex-col items-start">
               {otherCampaigns.map((c) => (
                 <LienKet key={c.slug} href={`/chien-dich/${c.slug}`} onNavigate={onNavigate}>

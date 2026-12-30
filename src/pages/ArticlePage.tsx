@@ -40,11 +40,8 @@ function Block({ block }: { block: ArticleBlock }) {
       );
     case 'luuy':
       return (
-        <p className="flex gap-3.5 border-t-2 border-[var(--do)] bg-[var(--nen-nga)] p-5 md:p-6">
-          <TriangleAlert
-            className="mt-1 h-5 w-5 shrink-0 text-[var(--do)]"
-            aria-hidden="true"
-          />
+        <p className="flex gap-3.5 border-t-2 border-[var(--do)] giay p-5 md:p-6">
+          <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-[var(--do)]" aria-hidden="true" />
           <span>{block.chu}</span>
         </p>
       );
@@ -58,91 +55,101 @@ export function ArticlePage({ article, breadcrumbs, onNavigate }: ArticlePagePro
   const product = products.find((p) => p.slug === article.san_pham);
   const others = knowledgeArticles
     .filter((a) => a.slug !== article.slug)
-    .sort((a, b) => Number(b.san_pham === article.san_pham) - Number(a.san_pham === article.san_pham))
+    .sort(
+      (a, b) => Number(b.san_pham === article.san_pham) - Number(a.san_pham === article.san_pham)
+    )
     .slice(0, 3);
   const [y, m, d] = article.ngay.split('-');
 
   return (
     <div className="bg-[var(--trang)]">
-      <article className="khung pb-[clamp(40px,4.6vw,66px)] pt-6 md:pt-8">
-        <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
-
-        <div className="mt-8 grid grid-cols-1 gap-12 md:mt-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-8">
-            <h1 className="text-[clamp(30px,3.7vw,48px)]">{article.tieu_de}</h1>
+      <article>
+        <header className="mang mang-dam">
+          <div className="khung pb-14 pt-6 md:pb-20 md:pt-8">
+            <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
+            <h1 className="mt-8 max-w-[22em] text-[clamp(30px,3.7vw,48px)] md:mt-12">
+              {article.tieu_de}
+            </h1>
             <p className="mt-5 text-[15px] text-[var(--xam-chu)]">
               VINAL AUTO, <time dateTime={article.ngay}>{`${d}/${m}/${y}`}</time>
             </p>
-            <Anh
-              image={article.anh}
-              eager
-              sizes="(max-width: 1024px) 100vw, 820px"
-              className="mt-8 aspect-[16/9] w-full object-cover"
-            />
-            <div className="mt-10 max-w-[68ch] space-y-5 text-[17px] leading-[1.8] md:text-[18px]">
-              {article.noi_dung.map((block, i) => (
-                <Block key={i} block={block} />
-              ))}
-            </div>
-            {article.nguon && (
-              <div className="mt-12 max-w-[68ch] border-t border-[var(--xam-nhat)] pt-5 text-[15px] text-[var(--xam-chu)]">
-                <p className="font-semibold text-[var(--den)]">Nguồn tham khảo</p>
-                <ul className="mt-2 space-y-1.5">
-                  {article.nguon.map((n) => (
-                    <li key={n.url}>
-                      <a
-                        href={n.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-4 hover:text-[var(--do)]"
-                      >
-                        {n.ten}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+          </div>
+        </header>
+
+        <div className="mang mang-suong nhip">
+          <div className="khung grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-8">
+              <Anh
+                image={article.anh}
+                eager
+                sizes="(max-width: 1024px) 100vw, 820px"
+                className="aspect-[16/9] w-full object-cover"
+              />
+              <div className="mt-10 max-w-[68ch] space-y-5 text-[17px] leading-[1.8] md:text-[18px]">
+                {article.noi_dung.map((block, i) => (
+                  <Block key={i} block={block} />
+                ))}
               </div>
+              {article.nguon && (
+                <div className="mt-12 max-w-[68ch] border-t border-[var(--xam-nhat)] pt-5 text-[15px] text-[var(--xam-chu)]">
+                  <p className="font-semibold text-[var(--den)]">Nguồn tham khảo</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {article.nguon.map((n) => (
+                      <li key={n.url}>
+                        <a
+                          href={n.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-4 hover:text-[var(--do)]"
+                        >
+                          {n.ten}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            {product && (
+              <aside className="lg:col-span-4">
+                <div className="nen-studio p-7 lg:sticky lg:top-28">
+                  <div className="flex h-[240px] items-center justify-center">
+                    <Anh
+                      image={product.anh_tach_nen}
+                      decorative
+                      sizes="260px"
+                      className="bong-san-pham h-full w-auto object-contain"
+                    />
+                  </div>
+                  <h2 className="mt-7 text-[24px]">{product.ten_nhom} VINALSTAR</h2>
+                  <p className="mt-2 text-[16px] leading-[1.65] text-[var(--xam-chu)]">
+                    {product.cau_ngan}
+                  </p>
+                  <div className="mt-6 flex flex-col gap-3">
+                    <AddToCartShopeeButton
+                      item={{
+                        slug: product.slug,
+                        name: product.ten_dong,
+                        subtitle: product.cau_ngan,
+                        sku: product.ma,
+                        image: product.anh_tach_nen,
+                        position: `bai_viet_${article.slug}`,
+                      }}
+                      className="min-h-[52px] w-full"
+                    />
+                    <LienKet href={getProductPath(product)} onNavigate={onNavigate}>
+                      Xem thông số và cách dùng
+                    </LienKet>
+                  </div>
+                </div>
+              </aside>
             )}
           </div>
-
-          {product && (
-            <aside className="lg:col-span-4">
-              <div className="nen-studio p-7 lg:sticky lg:top-28">
-                <div className="flex h-[240px] items-center justify-center">
-                  <Anh
-                    image={product.anh_tach_nen}
-                    decorative
-                    sizes="260px"
-                    className="bong-san-pham h-full w-auto object-contain"
-                  />
-                </div>
-                <h2 className="mt-7 text-[24px]">{product.ten_nhom} VINALSTAR</h2>
-                <p className="mt-2 text-[16px] leading-[1.65] text-[var(--xam-chu)]">
-                  {product.cau_ngan}
-                </p>
-                <div className="mt-6 flex flex-col gap-3">
-                  <AddToCartShopeeButton
-                    item={{
-                      slug: product.slug,
-                      name: product.ten_dong,
-                      subtitle: product.cau_ngan,
-                      sku: product.ma,
-                      image: product.anh_tach_nen,
-                      position: `bai_viet_${article.slug}`,
-                    }}
-                    className="min-h-[52px] w-full"
-                  />
-                  <LienKet href={getProductPath(product)} onNavigate={onNavigate}>
-                    Xem thông số và cách dùng
-                  </LienKet>
-                </div>
-              </div>
-            </aside>
-          )}
         </div>
       </article>
 
-      <section aria-labelledby="bai-khac" className="nhip">
+      <section aria-labelledby="bai-khac" className="mang mang-chi nhip">
         <div className="khung">
           <SectionHeading id="bai-khac" title="Đọc thêm" />
           <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-9 md:grid-cols-3">

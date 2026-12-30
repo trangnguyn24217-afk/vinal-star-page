@@ -176,7 +176,7 @@ export function LeadForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="giay space-y-6 p-5 sm:p-7 md:p-9">
       <div className="sr-only" aria-hidden="true">
         <label htmlFor={`${idPrefix}-website`}>Không điền vào ô này</label>
         <input
@@ -238,7 +238,11 @@ export function LeadForm({
               role="alert"
               className="mt-2 flex items-start gap-1.5 text-[14px] font-medium text-[var(--do)]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <span>{errors.fullName}</span>
             </p>
           )}
@@ -292,7 +296,11 @@ export function LeadForm({
               role="alert"
               className="mt-2 flex items-start gap-1.5 text-[14px] font-medium text-[var(--do)]"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <span>{errors.phone}</span>
             </p>
           )}
@@ -346,7 +354,11 @@ export function LeadForm({
             role="alert"
             className="mt-2 flex items-start gap-1.5 text-[14px] font-medium text-[var(--do)]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span>{errors.province}</span>
           </p>
         )}
@@ -355,9 +367,7 @@ export function LeadForm({
       {/* Thông tin doanh nghiệp / gara khi đăng ký hợp tác đại lý */}
       {formType === 'dealer' && (
         <div className="space-y-6 border-y border-[var(--xam-nhat)] py-6">
-          <p className="text-[15px] font-bold text-[var(--do)]">
-            Thông tin đơn vị kinh doanh
-          </p>
+          <p className="text-[15px] font-bold text-[var(--do)]">Thông tin đơn vị kinh doanh</p>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="relative">
               <input
@@ -446,7 +456,7 @@ export function LeadForm({
                   : 'translate-y-0 scale-100 text-[15px]'
               } ${focusedField === 'expectedVolume' ? 'text-[var(--do)]' : 'text-[var(--xam-chu)]'}`}
             >
-              Quy mô dự kiến / Nhóm hàng quan tâm (ví dụ: 50 cặp gạt mưa/tháng)
+              Quy mô nhập dự kiến mỗi tháng
             </label>
           </div>
         </div>
@@ -498,7 +508,11 @@ export function LeadForm({
             role="alert"
             className="mt-2 flex items-start gap-1.5 text-[14px] font-medium text-[var(--do)]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span>{errors.message}</span>
           </p>
         )}
@@ -542,7 +556,11 @@ export function LeadForm({
             role="alert"
             className="mt-2 flex items-start gap-1.5 text-[14px] font-medium text-[var(--do)]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span>{errors.consent}</span>
           </p>
         )}

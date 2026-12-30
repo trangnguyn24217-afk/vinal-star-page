@@ -30,14 +30,16 @@ export function ProductHotspotExplorer({
   if (!hotspots.length) return null;
 
   return (
-    <section aria-labelledby="cau-tao" className="nhip">
+    <section aria-labelledby="cau-tao" className="mang mang-thep nhip">
       <div className="khung">
         <SectionHeading id="cau-tao" title="Cấu tạo" />
 
         <div className="mt-10 grid grid-cols-1 items-center gap-10 md:mt-14 lg:grid-cols-12 lg:gap-16">
-          <RevealBlock className={`nen-studio flex justify-center overflow-hidden px-6 pt-10 md:pt-14 lg:col-span-7 ${
+          <RevealBlock
+            className={`nen-studio flex justify-center overflow-hidden px-6 pt-10 md:pt-14 lg:col-span-7 ${
               image.src.includes('aeroglide') ? '' : 'pb-10 md:pb-14'
-            }`}>
+            }`}
+          >
             <div className="relative">
               <Anh
                 image={image}

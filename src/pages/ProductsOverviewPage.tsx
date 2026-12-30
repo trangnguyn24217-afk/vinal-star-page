@@ -71,6 +71,7 @@ export function ProductsOverviewPage({ breadcrumbs, onNavigate }: ProductsOvervi
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
+        mang="than"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title={activeCategory ? activeCategory.name : 'Sản phẩm VINALSTAR'}
@@ -81,60 +82,65 @@ export function ProductsOverviewPage({ breadcrumbs, onNavigate }: ProductsOvervi
         }
       />
 
-      <section className="khung pb-20 md:pb-28" aria-label="Danh sách sản phẩm">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-          <div className="min-w-0 flex-1">
-            <TextTabs
-              label="Nhóm sản phẩm"
-              items={CURATED_GROUPS.map((g) => ({ key: g.slug, label: g.label }))}
-              value={selectedCategory}
-              onChange={handleCategorySelect}
-            />
+      <section
+        className="mang mang-thep pb-20 pt-10 md:pb-28 md:pt-14"
+        aria-label="Danh sách sản phẩm"
+      >
+        <div className="khung">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div className="min-w-0 flex-1">
+              <TextTabs
+                label="Nhóm sản phẩm"
+                items={CURATED_GROUPS.map((g) => ({ key: g.slug, label: g.label }))}
+                value={selectedCategory}
+                onChange={handleCategorySelect}
+              />
+            </div>
+            <div className="relative lg:w-[300px]">
+              <Search
+                className="pointer-events-none absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--xam)]"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Tìm theo tên hoặc mã"
+                aria-label="Tìm sản phẩm theo tên hoặc mã"
+                className="min-h-[53px] w-full border-b border-[var(--xam-nhat)] bg-transparent pl-8 text-[16px] outline-none transition-colors duration-[180ms] focus:border-[var(--den)]"
+              />
+            </div>
           </div>
-          <div className="relative lg:w-[300px]">
-            <Search
-              className="pointer-events-none absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--xam)]"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm theo tên hoặc mã"
-              aria-label="Tìm sản phẩm theo tên hoặc mã"
-              className="min-h-[53px] w-full border-b border-[var(--xam-nhat)] bg-transparent pl-8 text-[16px] outline-none transition-colors duration-[180ms] focus:border-[var(--den)]"
-            />
-          </div>
-        </div>
 
-        {filteredProducts.length > 0 ? (
-          <RevealStagger
-            key={selectedCategory}
-            className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-14 lg:grid-cols-3"
-          >
-            {filteredProducts.map((product) => (
-              <RevealItem key={product.slug}>
-                <ProductTile
-                  product={product}
-                  onNavigate={onNavigate}
-                  headingLevel="h2"
-                  withCompare
-                />
-              </RevealItem>
-            ))}
-          </RevealStagger>
-        ) : (
-          <div className="mt-14">
-            <h2 className="text-[24px]">Không có sản phẩm khớp với tìm kiếm</h2>
-            <p className="mt-2 text-[17px] text-[var(--xam-chu)]">
-              Thử tên khác hoặc xem lại toàn bộ sản phẩm.
-            </p>
-            <button type="button" onClick={reset} className="btn-primary mt-5 px-6 text-[16px]">
-              Xem tất cả sản phẩm
-            </button>
-          </div>
-        )}
+          {filteredProducts.length > 0 ? (
+            <RevealStagger
+              key={selectedCategory}
+              className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-14 lg:grid-cols-3"
+            >
+              {filteredProducts.map((product) => (
+                <RevealItem key={product.slug}>
+                  <ProductTile
+                    product={product}
+                    onNavigate={onNavigate}
+                    headingLevel="h2"
+                    withCompare
+                  />
+                </RevealItem>
+              ))}
+            </RevealStagger>
+          ) : (
+            <div className="mt-14">
+              <h2 className="text-[24px]">Không có sản phẩm khớp với tìm kiếm</h2>
+              <p className="mt-2 text-[17px] text-[var(--xam-chu)]">
+                Thử tên khác hoặc xem lại toàn bộ sản phẩm.
+              </p>
+              <button type="button" onClick={reset} className="btn-primary mt-5 px-6 text-[16px]">
+                Xem tất cả sản phẩm
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       <ContactBand

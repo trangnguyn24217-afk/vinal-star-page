@@ -7,6 +7,9 @@ import type { BreadcrumbItem } from '../utils/siteLogic';
 import { Anh } from './Anh';
 import { Breadcrumb } from './Breadcrumb';
 
+/** Sáu mảng nền lấy từ màu logo, định nghĩa trong index.css. */
+export type Mang = 'do' | 'dam' | 'than' | 'chi' | 'thep' | 'suong';
+
 /* Bộ khung dùng chung cho mọi trang con: đầu trang, hàng thông tin, bảng thông số, mục mở ra. */
 
 interface PageIntroProps {
@@ -15,20 +18,31 @@ interface PageIntroProps {
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
+  /** Màu nền của phần mở đầu */
+  mang?: Mang;
 }
 
 /** Phần mở đầu của trang con: đường dẫn, tiêu đề, một đoạn giới thiệu. */
-export function PageIntro({ breadcrumbs, onNavigate, title, description, children }: PageIntroProps) {
+export function PageIntro({
+  breadcrumbs,
+  onNavigate,
+  title,
+  description,
+  children,
+  mang = 'do',
+}: PageIntroProps) {
   return (
-    <header className="khung pb-10 pt-6 md:pb-14 md:pt-8">
-      <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
-      <h1 className="mt-8 max-w-[18em] md:mt-12">{title}</h1>
-      {description && (
-        <p className="mt-5 max-w-[62ch] text-[18px] leading-[1.7] text-[var(--xam-chu)]">
-          {description}
-        </p>
-      )}
-      {children}
+    <header className={`mang mang-${mang}`}>
+      <div className="khung pb-14 pt-6 md:pb-20 md:pt-8">
+        <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
+        <h1 className="mt-8 max-w-[18em] md:mt-12">{title}</h1>
+        {description && (
+          <p className="mt-5 max-w-[62ch] text-[18px] leading-[1.7] text-[var(--xam-chu)]">
+            {description}
+          </p>
+        )}
+        {children}
+      </div>
     </header>
   );
 }
@@ -40,17 +54,27 @@ interface InfoRowProps {
   /** Cấp tiêu đề, mặc định h2 */
   as?: 'h2' | 'h3';
   className?: string;
+  /** Màu nền của mục */
+  mang?: Mang;
 }
 
-/** Một hàng thông tin: tên mục bên trái, nội dung bên phải, ngăn nhau bằng một đường kẻ mảnh. */
-export function InfoRow({ id, title, children, as: Heading = 'h2', className = '' }: InfoRowProps) {
+/** Một mục thông tin: mảng nền tràn màn hình, tên mục bên trái, nội dung bên phải. */
+export function InfoRow({
+  id,
+  title,
+  children,
+  as: Heading = 'h2',
+  className = '',
+  mang = 'suong',
+}: InfoRowProps) {
   return (
-    <section
-      id={id}
-      className={`hang-thong-tin grid grid-cols-1 gap-4 border-t border-[var(--xam-nhat)] py-9 md:py-12 lg:grid-cols-12 lg:gap-8 ${className}`}
-    >
-      <Heading className="text-[22px] leading-[1.3] md:text-[26px] lg:col-span-4">{title}</Heading>
-      <div className="min-w-0 lg:col-span-8">{children}</div>
+    <section id={id} className={`hang-thong-tin mang mang-${mang} py-12 md:py-[72px] ${className}`}>
+      <div className="khung grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
+        <Heading className="text-[25px] leading-[1.3] md:text-[30px] lg:col-span-4">
+          {title}
+        </Heading>
+        <div className="min-w-0 lg:col-span-8">{children}</div>
+      </div>
     </section>
   );
 }
@@ -190,7 +214,11 @@ interface TextTabsProps {
 export function TextTabs({ label, items, value, onChange }: TextTabsProps) {
   return (
     <div className="thanh-muc vuot-mep overflow-x-auto border-b border-[var(--xam-nhat)]">
-      <div role="tablist" aria-label={label} className="flex gap-x-7 whitespace-nowrap md:flex-wrap">
+      <div
+        role="tablist"
+        aria-label={label}
+        className="flex gap-x-7 whitespace-nowrap md:flex-wrap"
+      >
         {items.map((item) => (
           <button
             key={item.key}
@@ -238,7 +266,9 @@ export function ProductCutout({
         }`}
       />
       {showNew && product.san_pham_moi && (
-        <span className="absolute left-4 top-4 text-[15px] font-semibold text-[var(--do)]">Mới</span>
+        <span className="absolute left-4 top-4 text-[15px] font-semibold text-[var(--do)]">
+          Mới
+        </span>
       )}
     </span>
   );
@@ -246,7 +276,8 @@ export function ProductCutout({
 
 /** Ảnh thân gạt AeroGlide bị cắt ở mép dưới nên đặt sát đáy khung; các ảnh khác nằm giữa. */
 export function cutoutFit(src: string): string {
-  if (/aeroglide-(mat-tren|luoi-cao-su)/.test(src)) return 'object-contain object-bottom px-[10%] pt-[10%]';
+  if (/aeroglide-(mat-tren|luoi-cao-su)/.test(src))
+    return 'object-contain object-bottom px-[10%] pt-[10%]';
   if (src.includes('nen-trang')) return 'object-contain p-[12%] mix-blend-multiply';
   return 'object-contain p-[12%]';
 }
@@ -269,7 +300,9 @@ export function ProductStrip({ onNavigate }: { onNavigate: (path: string) => voi
               className="the-anh group block"
             >
               <ProductCutout product={p} sizes="(max-width: 640px) 45vw, 190px" />
-              <h3 className="mt-3 text-[16px] leading-[1.4] md:text-[17px]">{keepCodesTogether(p.ten_nhom)}</h3>
+              <h3 className="mt-3 text-[16px] leading-[1.4] md:text-[17px]">
+                {keepCodesTogether(p.ten_nhom)}
+              </h3>
             </a>
           </li>
         );

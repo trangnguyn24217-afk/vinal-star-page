@@ -140,10 +140,7 @@ export function VehicleCompatibilityPage({
   };
 
   const universalGlassProducts = useMemo(
-    () =>
-      products.filter(
-        (p) => p.slug === 'tay-o-kinh' || p.slug === 'vien-sui-rua-kinh'
-      ),
+    () => products.filter((p) => p.slug === 'tay-o-kinh' || p.slug === 'vien-sui-rua-kinh'),
     [products]
   );
 
@@ -173,10 +170,7 @@ export function VehicleCompatibilityPage({
           <div className="mt-8 border border-white/15 bg-[#282A2F] p-5 md:p-7">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label
-                  htmlFor="vcf-make"
-                  className="block text-[15px] font-bold text-[var(--bac)]"
-                >
+                <label htmlFor="vcf-make" className="block text-[15px] font-bold text-[var(--bac)]">
                   1. Hãng xe (Make)
                 </label>
                 <select
@@ -218,10 +212,7 @@ export function VehicleCompatibilityPage({
               </div>
 
               <div>
-                <label
-                  htmlFor="vcf-year"
-                  className="block text-[15px] font-bold text-[var(--bac)]"
-                >
+                <label htmlFor="vcf-year" className="block text-[15px] font-bold text-[var(--bac)]">
                   3. Đời xe (Year)
                 </label>
                 <select
@@ -289,7 +280,8 @@ export function VehicleCompatibilityPage({
 
               <div className="flex flex-wrap items-center gap-3">
                 <span className="text-[15px] text-[var(--bac)]">
-                  Khớp <strong className="text-white">{matchedRecords.length}</strong> cấu hình xe đã xác minh
+                  Khớp <strong className="text-white">{matchedRecords.length}</strong> cấu hình xe
+                  đã xác minh
                 </span>
                 {(make || keyword) && (
                   <button
@@ -334,7 +326,7 @@ export function VehicleCompatibilityPage({
       </section>
 
       {/* Fitment Results Section */}
-      <section aria-labelledby="ket-qua-tuong-thich" className="nhip">
+      <section aria-labelledby="ket-qua-tuong-thich" className="mang mang-suong nhip">
         <div className="khung">
           {activeRecord ? (
             <FitmentDetailView
@@ -349,9 +341,7 @@ export function VehicleCompatibilityPage({
             <div>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-[15px] font-bold text-[var(--do)]">
-                    VERIFIED VEHICLE CATALOG
-                  </p>
+                  <p className="text-[15px] font-bold text-[var(--do)]">VERIFIED VEHICLE CATALOG</p>
                   <SectionHeading
                     id="ket-qua-tuong-thich"
                     title={
@@ -375,9 +365,7 @@ export function VehicleCompatibilityPage({
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[15px] font-bold text-[var(--do)]">
-                            {rec.make}
-                          </span>
+                          <span className="text-[15px] font-bold text-[var(--do)]">{rec.make}</span>
                           <span className="text-[15px] font-semibold text-[var(--xam-chu)]">
                             {rec.yearRange}
                           </span>
@@ -563,11 +551,10 @@ function FitmentDetailView({
         {/* 3 Core Fitment Parameters */}
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="border border-[var(--xam-nhat)] bg-[var(--nen-nga)] p-5">
-            <p className="text-[15px] font-bold text-[var(--xam)]">
-              GẠT MƯA BÊN LÁI / BÊN PHỤ
-            </p>
+            <p className="text-[15px] font-bold text-[var(--xam)]">GẠT MƯA BÊN LÁI / BÊN PHỤ</p>
             <p className="mt-2 text-[22px] font-bold text-[var(--den)]">
-              {record.wiperDriverInch}" ({record.wiperDriverMm} mm) & {record.wiperPassengerInch}" ({record.wiperPassengerMm} mm)
+              {record.wiperDriverInch}" ({record.wiperDriverMm} mm) & {record.wiperPassengerInch}" (
+              {record.wiperPassengerMm} mm)
             </p>
             <p className="mt-1.5 text-[15px] text-[var(--xam-chu)]">
               Kiểu ngàm: <strong className="text-[var(--den)]">{record.wiperConnector}</strong>
@@ -575,12 +562,8 @@ function FitmentDetailView({
           </div>
 
           <div className="border border-[var(--xam-nhat)] bg-[var(--nen-nga)] p-5">
-            <p className="text-[15px] font-bold text-[var(--xam)]">
-              LỌC GIÓ ĐIỀU HÒA CABIN
-            </p>
-            <p className="mt-2 text-[22px] font-bold text-[var(--den)]">
-              {record.cabinFilterCode}
-            </p>
+            <p className="text-[15px] font-bold text-[var(--xam)]">LỌC GIÓ ĐIỀU HÒA CABIN</p>
+            <p className="mt-2 text-[22px] font-bold text-[var(--den)]">{record.cabinFilterCode}</p>
             <p className="mt-1.5 text-[15px] text-[var(--xam-chu)]">
               Quy cách hộc lọc:{' '}
               <strong className="text-[var(--den)]">{record.cabinFilterDimensionMm}</strong>
@@ -588,9 +571,7 @@ function FitmentDetailView({
           </div>
 
           <div className="border border-[var(--xam-nhat)] bg-[var(--nen-nga)] p-5">
-            <p className="text-[15px] font-bold text-[var(--xam)]">
-              GHI CHÚ XÁC MINH KỸ THUẬT
-            </p>
+            <p className="text-[15px] font-bold text-[var(--xam)]">GHI CHÚ XÁC MINH KỸ THUẬT</p>
             <p className="mt-2 text-[14px] leading-[1.6] text-[var(--den)]">
               {record.verificationNote}
             </p>
@@ -602,7 +583,10 @@ function FitmentDetailView({
       <div>
         <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--do)]">
           <Wind className="h-4 w-4" aria-hidden="true" />
-          <span>1. HỆ THỐNG GẠT MƯA TƯƠNG THÍCH ({record.wiperDriverInch}" & {record.wiperPassengerInch}")</span>
+          <span>
+            1. HỆ THỐNG GẠT MƯA TƯƠNG THÍCH ({record.wiperDriverInch}" & {record.wiperPassengerInch}
+            ")
+          </span>
         </div>
         <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
           {recommendedWipers.map((prod) => (
@@ -680,9 +664,7 @@ function FitmentProductRow({
       </a>
       <div className="flex flex-1 flex-col justify-between">
         <div>
-          <span className="text-[15px] font-bold text-[var(--do)]">
-            SKU: {product.ma}
-          </span>
+          <span className="text-[15px] font-bold text-[var(--do)]">SKU: {product.ma}</span>
           <h3 className="mt-1 text-[18px] font-bold">
             <a
               href={path}

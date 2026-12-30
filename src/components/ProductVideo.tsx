@@ -14,7 +14,7 @@ export function ProductVideo({ url, title }: ProductVideoProps) {
   const youtubeId = getYoutubeId(url);
 
   return (
-    <section aria-labelledby="video" className="nhip">
+    <section aria-labelledby="video" className="mang mang-than nhip">
       <div className="khung">
         <h2 id="video">Xem video</h2>
         <div className="mt-10 aspect-video w-full overflow-hidden bg-[var(--nen-toi)]">

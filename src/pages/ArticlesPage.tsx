@@ -63,6 +63,7 @@ export function ArticlesPage({ breadcrumbs, onNavigate }: ArticlesPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
+        mang="chi"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Kiến thức chăm xe"
@@ -79,55 +80,60 @@ export function ArticlesPage({ breadcrumbs, onNavigate }: ArticlesPageProps) {
         )}
       </PageIntro>
 
-      <section className="khung pb-20 md:pb-28" aria-label="Danh sách bài viết">
-        <div className="relative mb-4 max-w-[520px]">
-          <Search
-            className="pointer-events-none absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--xam)]"
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm bài viết, ví dụ: gạt mưa kêu rít"
-            aria-label="Tìm bài viết hướng dẫn"
-            className="min-h-[53px] w-full border-b border-[var(--xam-nhat)] bg-transparent pl-8 text-[17px] outline-none transition-colors duration-[180ms] focus:border-[var(--den)]"
-          />
-        </div>
-        <TextTabs
-          label="Chuyên mục kiến thức"
-          items={tabs.map((c) => ({ key: c.key, label: c.label }))}
-          value={selectedCategory}
-          onChange={(key) => setSelectedCategory(key as KnowledgeCategoryKey)}
-        />
-
-        {filteredArticles.length > 0 ? (
-          <RevealStagger
-            key={selectedCategory}
-            className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-14 lg:grid-cols-3"
-          >
-            {filteredArticles.map((a) => (
-              <RevealItem key={a.slug}>
-                <ArticleCard article={a} onNavigate={onNavigate} headingLevel="h2" />
-              </RevealItem>
-            ))}
-          </RevealStagger>
-        ) : (
-          <div className="mt-14">
-            <h2 className="text-[24px]">Không có bài viết khớp với tìm kiếm</h2>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory('all');
-                setQuery('');
-              }}
-              className="btn-primary mt-5 px-6 text-[16px]"
-            >
-              Xem tất cả bài viết
-            </button>
+      <section
+        className="mang mang-suong pb-20 pt-10 md:pb-28 md:pt-14"
+        aria-label="Danh sách bài viết"
+      >
+        <div className="khung">
+          <div className="relative mb-4 max-w-[520px]">
+            <Search
+              className="pointer-events-none absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--xam)]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Tìm bài viết, ví dụ: gạt mưa kêu rít"
+              aria-label="Tìm bài viết hướng dẫn"
+              className="min-h-[53px] w-full border-b border-[var(--xam-nhat)] bg-transparent pl-8 text-[17px] outline-none transition-colors duration-[180ms] focus:border-[var(--den)]"
+            />
           </div>
-        )}
+          <TextTabs
+            label="Chuyên mục kiến thức"
+            items={tabs.map((c) => ({ key: c.key, label: c.label }))}
+            value={selectedCategory}
+            onChange={(key) => setSelectedCategory(key as KnowledgeCategoryKey)}
+          />
+
+          {filteredArticles.length > 0 ? (
+            <RevealStagger
+              key={selectedCategory}
+              className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-14 lg:grid-cols-3"
+            >
+              {filteredArticles.map((a) => (
+                <RevealItem key={a.slug}>
+                  <ArticleCard article={a} onNavigate={onNavigate} headingLevel="h2" />
+                </RevealItem>
+              ))}
+            </RevealStagger>
+          ) : (
+            <div className="mt-14">
+              <h2 className="text-[24px]">Không có bài viết khớp với tìm kiếm</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setQuery('');
+                }}
+                className="btn-primary mt-5 px-6 text-[16px]"
+              >
+                Xem tất cả bài viết
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       <ContactBand

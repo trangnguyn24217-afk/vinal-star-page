@@ -87,8 +87,9 @@ const POLICIES = [
 
 export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarrantyPageProps) {
   return (
-    <div className="bg-[var(--trang)] pb-10">
+    <div className="bg-[var(--trang)]">
       <PageIntro
+        mang="do"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Hỗ trợ và bảo hành"
@@ -104,7 +105,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
         </a>
       </PageIntro>
 
-      <div className="thanh-dinh border-y border-[var(--xam-nhat)] bg-[var(--trang)]">
+      <div className="thanh-dinh mang mang-than">
         <div className="khung">
           <JumpLinks
             label="Các phần trong trang hỗ trợ"
@@ -118,8 +119,8 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
         </div>
       </div>
 
-      <div className="khung [&>section:first-child]:border-t-0">
-        <InfoRow id="chan-doan-su-co" title="Lỗi thường gặp">
+      <div>
+        <InfoRow mang="suong" id="chan-doan-su-co" title="Lỗi thường gặp">
           <MoreList
             items={TROUBLES.map((t, i) => ({
               title: t.symptom,
@@ -141,7 +142,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
           />
         </InfoRow>
 
-        <InfoRow id="tro-ly-bao-hanh" title="Bảo hành và đổi trả">
+        <InfoRow mang="chi" id="tro-ly-bao-hanh" title="Bảo hành và đổi trả">
           <MoreList
             items={WARRANTY_CASES.map((c, i) => ({
               title: c.title,
@@ -162,7 +163,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
           />
         </InfoRow>
 
-        <InfoRow id="chinh-sach-ho-tro" title="Chính sách">
+        <InfoRow mang="thep" id="chinh-sach-ho-tro" title="Chính sách">
           <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {POLICIES.map((p) => (
               <LienKet key={p.href} href={p.href} onNavigate={onNavigate}>
@@ -172,10 +173,10 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
           </div>
         </InfoRow>
 
-        <InfoRow id="gui-yeu-cau-ho-tro" title="Gửi yêu cầu hỗ trợ">
+        <InfoRow mang="dam" id="gui-yeu-cau-ho-tro" title="Gửi yêu cầu hỗ trợ">
           <p className="mb-7 max-w-[62ch] text-[17px] leading-[1.7] text-[var(--xam-chu)]">
-            Ghi rõ mã sản phẩm (VN-GMTM, VN-GM, VN-LGDH, VN-TOK...), dòng xe, đời xe và nơi đặt mua để
-            được phản hồi nhanh.
+            Ghi rõ mã sản phẩm (VN-GMTM, VN-GM, VN-LGDH, VN-TOK...), dòng xe, đời xe và nơi đặt mua
+            để được phản hồi nhanh.
           </p>
           <LeadForm
             formType="warranty"

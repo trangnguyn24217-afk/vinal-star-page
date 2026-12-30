@@ -21,7 +21,7 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('click_nhan_tin', { vi_tri: 'nut_noi', kenh: chat.ten })}
-          className="nut-noi group fixed z-40 hidden h-14 min-w-14 items-center justify-center bg-[var(--nen-toi)] px-4 text-[16px] text-[var(--trang)] transition-colors duration-[180ms] hover:bg-[var(--do)] focus-visible:bg-[var(--do)] md:inline-flex"
+          className="nut-noi group fixed z-40 hidden h-14 min-w-14 items-center justify-center border border-white/70 bg-[var(--do)] px-4 text-[16px] text-[var(--trang)] transition-colors duration-[180ms] hover:bg-[var(--do-dam)] focus-visible:bg-[var(--do)] md:inline-flex"
         >
           <MessageCircle className="h-6 w-6 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span className="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width,margin] duration-[250ms] group-hover:ml-2.5 group-hover:max-w-[180px] group-focus-visible:ml-2.5 group-focus-visible:max-w-[180px]">

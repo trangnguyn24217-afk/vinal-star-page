@@ -79,6 +79,12 @@
   --xam: #6a6a6e;
 
   --trang: #ffffff;
+
+  /* Nút chính và chữ nằm trên màu nhấn; các mảng nền bên dưới đổi lại cho hợp */
+  --nut: #b8161b;
+  --nut-dam: #7e0c10;
+  --nut-chu: #ffffff;
+  --tren-do: #ffffff;
   --thanh-cong: #1c1c1e;
 
   --radius-vuong: 0px;
@@ -332,6 +338,105 @@
     display: none;
   }
 
+  /* ------------------------------------------------------------------
+   * MẢNG NỀN: sáu màu lấy từ logo, mỗi mục trong trang dùng một mảng.
+   * Mỗi mảng đổi luôn màu chữ, đường kẻ, liên kết và nút bên trong.
+   *   mang-do    đỏ cánh chim      mang-dam   đỏ đậm
+   *   mang-than  đen graphite      mang-chi   xám chì
+   *   mang-thep  thép              mang-suong thép sáng
+   * ------------------------------------------------------------------ */
+  .mang {
+    color: var(--den);
+  }
+
+  .mang-do,
+  .mang-dam,
+  .mang-than,
+  .mang-chi {
+    --den: #ffffff;
+    --do: #ffffff;
+    --do-dam: #e7e7e9;
+    --tren-do: #1c1c1e;
+    --xam: #dcdde0;
+    --xam-nhat: rgba(255, 255, 255, 0.26);
+    --nen-nga: rgba(255, 255, 255, 0.1);
+  }
+
+  .mang-do {
+    --xam-chu: #ffe3e1;
+    --nut: #ffffff;
+    --nut-dam: #e7e7e9;
+    --nut-chu: #96100f;
+    background: var(--do-kim);
+  }
+
+  .mang-dam {
+    --xam-chu: #f6d8d6;
+    --nut: #ffffff;
+    --nut-dam: #e7e7e9;
+    --nut-chu: #7e0c10;
+    background: linear-gradient(155deg, #7e0c10 0%, #5a070b 100%);
+  }
+
+  .mang-than {
+    --xam-chu: #cbccd0;
+    background: #1c1c1e;
+  }
+
+  .mang-chi {
+    --xam-chu: #e0e1e4;
+    background: linear-gradient(155deg, #505156 0%, #3b3c40 100%);
+  }
+
+  .mang-thep {
+    --do: #7e0c10;
+    --do-dam: #4f0609;
+    --xam-chu: #2f2f32;
+    --xam: #3a3a3d;
+    --xam-nhat: #8e8f94;
+    background: linear-gradient(120deg, #cbccd0 0%, #b4b4b7 55%, #a9aaae 100%);
+  }
+
+  .mang-suong {
+    --do: #a81318;
+    --xam-chu: #434347;
+    --xam: #55555a;
+    --xam-nhat: #bfc0c4;
+    background: #e1e2e5;
+  }
+
+  /* Ô nhập, khung ảnh và thẻ nền sáng nằm trong mảng màu thì trở về chữ đậm trên nền sáng */
+  .giay,
+  .mang .nen-studio,
+  .mang [class*="bg-[var(--trang)]"] {
+    --den: #1c1c1e;
+    --do: #b8161b;
+    --do-dam: #7e0c10;
+    --tren-do: #ffffff;
+    --xam: #6a6a6e;
+    --xam-chu: #4c4c4f;
+    --xam-nhat: #dadbdd;
+    --nen-nga: #f3f3f4;
+    --nut: #b8161b;
+    --nut-dam: #7e0c10;
+    --nut-chu: #ffffff;
+    color: var(--den);
+  }
+
+  .giay {
+    background: var(--trang);
+  }
+
+  @media print {
+    .mang {
+      --den: #1c1c1e;
+      --do: #b8161b;
+      --xam-chu: #4c4c4f;
+      --xam-nhat: #dadbdd;
+      background: none;
+    }
+  }
+
   /* Khoảng thở rộng giữa các phần trên trang chủ */
   .nhip-rong {
     padding-block: clamp(36px, 4.6vw, 64px);
@@ -570,8 +675,8 @@
     justify-content: center;
     gap: 8px;
     border-radius: var(--radius-vuong);
-    background-color: var(--do);
-    color: var(--trang);
+    background-color: var(--nut);
+    color: var(--nut-chu);
     white-space: nowrap;
     transition:
       background-color var(--dur-tuong-tac) var(--ease-chuan),
@@ -579,11 +684,11 @@
   }
 
   .btn-primary:hover {
-    background-color: var(--do-dam);
+    background-color: var(--nut-dam);
   }
 
   .btn-primary:active {
-    background-color: var(--do-dam);
+    background-color: var(--nut-dam);
     transform: scale(0.98);
   }
 
@@ -603,7 +708,7 @@
     gap: 8px;
     border-radius: var(--radius-vuong);
     border: 1px solid var(--do);
-    background-color: var(--trang);
+    background-color: transparent;
     color: var(--do);
     font-weight: 400;
     white-space: nowrap;
@@ -616,7 +721,7 @@
 
   .btn-outline:hover {
     background-color: var(--do);
-    color: var(--trang);
+    color: var(--tren-do);
     border-color: var(--do);
   }
 

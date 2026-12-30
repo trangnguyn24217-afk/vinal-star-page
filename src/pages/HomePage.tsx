@@ -7,11 +7,7 @@ import { ContactBand } from '../components/ContactBand';
 import { CustomerReviews } from '../components/CustomerReviews';
 import { HomeHero } from '../components/HomeHero';
 import { LienKet } from '../components/LienKet';
-import {
-  RevealBlock,
-  RevealItem,
-  RevealStagger,
-} from '../components/MotionPrimitives';
+import { RevealBlock, RevealItem, RevealStagger } from '../components/MotionPrimitives';
 import { StoryChapter } from '../components/StoryChapter';
 import { ProductStrip, keepCodesTogether } from '../components/ToiGian';
 
@@ -72,8 +68,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <HomeHero />
 
       {/* CÂU CHUYỆN: bốn chương theo thứ tự thời gian. Sản phẩm chỉ xuất hiện ở cuối mỗi chương. */}
-      <section id="cau-chuyen" aria-label="Một ngày sau vô-lăng" className="cho-neo nhip-rong">
-        <ol className="khung space-y-20 md:space-y-32">
+      <section id="cau-chuyen" aria-label="Một ngày sau vô-lăng" className="cho-neo">
+        <ol>
           {MOT_NGAY.map((chapter, index) => (
             <StoryChapter
               key={chapter.slug}
@@ -86,17 +82,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* SẢN PHẨM: chỉ hiện sau khi câu chuyện đã kể xong */}
-      <section aria-labelledby="san-pham-trong-chuyen" className="nhip-rong">
+      <section aria-labelledby="san-pham-trong-chuyen" className="mang mang-thep nhip">
         <div className="khung">
-          <div className="border-t border-[var(--xam-nhat)] pt-12 md:pt-16">
-            <SectionHeader
-              id="san-pham-trong-chuyen"
-              title="Những món nhỏ cho ngày mai dễ chịu hơn"
-              linkLabel="Xem tất cả sản phẩm"
-              linkHref="/san-pham"
-              onNavigate={onNavigate}
-            />
-          </div>
+          <SectionHeader
+            id="san-pham-trong-chuyen"
+            title="Những món nhỏ cho ngày mai dễ chịu hơn"
+            linkLabel="Xem tất cả sản phẩm"
+            linkHref="/san-pham"
+            onNavigate={onNavigate}
+          />
           <div className="mt-8 md:mt-10">
             <ProductStrip onNavigate={onNavigate} />
           </div>
@@ -107,7 +101,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* KIẾN THỨC */}
       {articles.length > 0 && (
-        <section aria-labelledby="kien-thuc-cham-xe" className="nhip-rong">
+        <section aria-labelledby="kien-thuc-cham-xe" className="mang mang-suong nhip">
           <div className="khung">
             <SectionHeader
               id="kien-thuc-cham-xe"
@@ -129,7 +123,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* TIN TỨC: ảnh nhỏ bên trái, ngày và tiêu đề bên phải */}
       {news.length > 0 && (
-        <section aria-labelledby="tin-tuc-moi" className="nhip-rong">
+        <section aria-labelledby="tin-tuc-moi" className="mang mang-chi nhip">
           <div className="khung">
             <SectionHeader
               id="tin-tuc-moi"
@@ -183,9 +177,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
       )}
 
       {/* ĐẠI LÝ */}
-      <section aria-labelledby="dai-ly-trang-chu" className="nhip-rong !pb-20 md:!pb-28">
+      <section aria-labelledby="dai-ly-trang-chu" className="mang mang-thep nhip">
         <div className="khung">
-          <div className="flex flex-col justify-between gap-5 border-t border-[var(--xam-nhat)] pt-10 md:flex-row md:items-center md:pt-14">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
             <div>
               <h2 id="dai-ly-trang-chu">Trở thành đại lý VINALSTAR</h2>
               <p className="mt-2 text-[17px] text-[var(--xam-chu)]">

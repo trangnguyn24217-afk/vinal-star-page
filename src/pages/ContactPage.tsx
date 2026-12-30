@@ -33,7 +33,8 @@ const INQUIRY_TABS: {
   {
     key: 'technical',
     label: 'Lắp đặt',
-    subtitle: 'Giải đáp thao tác tự tháo lắp lọc gió, gạt mưa hoặc cách sử dụng kem tẩy ố VN-TOK an toàn.',
+    subtitle:
+      'Giải đáp thao tác tự tháo lắp lọc gió, gạt mưa hoặc cách sử dụng kem tẩy ố VN-TOK an toàn.',
     submitLabel: 'Gửi câu hỏi kỹ thuật',
     messageLabel: 'Sản phẩm đang quan tâm và câu hỏi thao tác',
     placeholder: 'Ví dụ: Hỏi cách kiểm tra mặt kính trước khi dùng kem tẩy ố VN-TOK...',
@@ -41,7 +42,8 @@ const INQUIRY_TABS: {
   {
     key: 'warranty',
     label: 'Bảo hành, đơn hàng',
-    subtitle: 'Hỗ trợ kiểm tra sản phẩm đã đặt mua qua các gian hàng trực tuyến chính hãng VINALSTAR.',
+    subtitle:
+      'Hỗ trợ kiểm tra sản phẩm đã đặt mua qua các gian hàng trực tuyến chính hãng VINALSTAR.',
     submitLabel: 'Gửi yêu cầu bảo hành',
     messageLabel: 'Mã sản phẩm, kênh đặt mua và nội dung cần hỗ trợ',
     placeholder: 'Ví dụ: Đơn đặt trên Shopee, mã sản phẩm VN-GMTM và mô tả tình trạng...',
@@ -52,7 +54,8 @@ const INQUIRY_TABS: {
     subtitle: 'Đăng ký làm đại lý, gara đối tác hoặc nhà phân phối khu vực sản phẩm VINALSTAR.',
     submitLabel: 'Gửi đề xuất hợp tác',
     messageLabel: 'Khu vực phân phối và nhóm hàng quan tâm',
-    placeholder: 'Ví dụ: Gara bảo dưỡng tại Hải Phòng, quan tâm nhập gạt mưa và lọc gió VINALSTAR...',
+    placeholder:
+      'Ví dụ: Gara bảo dưỡng tại Hải Phòng, quan tâm nhập gạt mưa và lọc gió VINALSTAR...',
   },
 ];
 
@@ -67,42 +70,45 @@ export function ContactPage({ breadcrumbs, onNavigate }: ContactPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
+        mang="do"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Liên hệ"
         description={`Gọi hotline để được trả lời ngay, hoặc gửi câu hỏi cho ${dn.ten_cong_ty} (${dn.ten_thuong_mai}) theo mẫu bên dưới.`}
       />
 
-      <section className="khung grid grid-cols-1 gap-12 pb-16 md:pb-24 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-5">
-          <ContactDetails position="trang_lien_he" />
-        </div>
+      <section className="mang mang-suong nhip">
+        <div className="khung grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <ContactDetails position="trang_lien_he" />
+          </div>
 
-        <div className="lg:col-span-7">
-          <TextTabs
-            label="Chọn loại yêu cầu"
-            items={INQUIRY_TABS.map((t) => ({ key: t.key, label: t.label }))}
-            value={activeTab}
-            onChange={(key) => setActiveTab(key as InquiryTabKey)}
-          />
-          <p className="mt-6 text-[17px] leading-[1.65]">{currentTab.subtitle}</p>
-          <p className="mt-1 text-[15px] text-[var(--xam-chu)]">
-            Mục có dấu <span className="text-[var(--do)]">*</span> là bắt buộc.
-          </p>
-          <div className="mt-7" key={currentTab.key}>
-            <LeadForm
-              formType={currentTab.key}
-              submitLabel={currentTab.submitLabel}
-              messageLabel={currentTab.messageLabel}
-              messagePlaceholder={currentTab.placeholder}
-              onNavigate={onNavigate}
+          <div className="lg:col-span-7">
+            <TextTabs
+              label="Chọn loại yêu cầu"
+              items={INQUIRY_TABS.map((t) => ({ key: t.key, label: t.label }))}
+              value={activeTab}
+              onChange={(key) => setActiveTab(key as InquiryTabKey)}
             />
+            <p className="mt-6 text-[17px] leading-[1.65]">{currentTab.subtitle}</p>
+            <p className="mt-1 text-[15px] text-[var(--xam-chu)]">
+              Mục có dấu <span className="text-[var(--do)]">*</span> là bắt buộc.
+            </p>
+            <div className="mt-7" key={currentTab.key}>
+              <LeadForm
+                formType={currentTab.key}
+                submitLabel={currentTab.submitLabel}
+                messageLabel={currentTab.messageLabel}
+                messagePlaceholder={currentTab.placeholder}
+                onNavigate={onNavigate}
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {mapUrl && (
-        <section aria-label="Bản đồ trụ sở VINAL AUTO" className="pb-16 md:pb-24">
+        <section aria-label="Bản đồ trụ sở VINAL AUTO" className="mang mang-than nhip">
           <div className="khung">
             <h2 id="ban-do-tru-so">Trụ sở tại Hà Nội</h2>
             <iframe
@@ -118,7 +124,7 @@ export function ContactPage({ breadcrumbs, onNavigate }: ContactPageProps) {
       )}
 
       {hasOnline && (
-        <section aria-labelledby="kenh" className="nhip border-t border-[var(--xam-nhat)]">
+        <section aria-labelledby="kenh" className="mang mang-thep nhip">
           <div className="khung">
             <h2 id="kenh">Kênh chính hãng</h2>
             <div className="mt-8">

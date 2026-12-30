@@ -9,7 +9,7 @@ export function CustomerReviews({ productSlug }: { productSlug?: string }) {
   if (reviews.length === 0) return null;
 
   return (
-    <section aria-labelledby="danh-gia" className="nhip">
+    <section aria-labelledby="danh-gia" className="mang mang-dam nhip">
       <div className="khung">
         <SectionHeading id="danh-gia" title="Khách đã dùng nói gì" />
         <RevealStagger className="mt-10 grid grid-cols-1 gap-x-10 gap-y-12 md:mt-14 md:grid-cols-2 lg:grid-cols-3">

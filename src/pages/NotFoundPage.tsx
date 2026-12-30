@@ -11,7 +11,7 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   };
 
   return (
-    <div className="bg-[var(--trang)] py-20 md:py-28">
+    <div className="mang mang-do py-24 md:py-36">
       <div className="khung">
         <h1 className="mt-2 text-[var(--den)]">Không tìm thấy trang</h1>
         <p className="mt-4 max-w-[60ch] text-[16px] leading-[1.7] text-[var(--xam-chu)]">

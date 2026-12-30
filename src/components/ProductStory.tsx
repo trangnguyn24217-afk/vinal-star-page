@@ -5,7 +5,11 @@ import { MaskImageReveal } from './MotionPrimitives';
 /** Câu chuyện sản phẩm: tình huống trên xe, vì sao xảy ra, sản phẩm giải quyết thế nào. */
 export function ProductStory({ story }: { story: CauChuyen }) {
   return (
-    <section id="cau-chuyen" aria-labelledby="tieu-de-cau-chuyen" className="cho-neo nhip">
+    <section
+      id="cau-chuyen"
+      aria-labelledby="tieu-de-cau-chuyen"
+      className="cho-neo mang mang-thep nhip"
+    >
       <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <MaskImageReveal className="lg:sticky lg:top-[148px]">

@@ -82,6 +82,7 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
+        mang="dam"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Bắt đầu từ những chi tiết thầm lặng giữ bình yên cho mỗi chuyến đi"
@@ -101,8 +102,8 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
         />
       </MaskImageReveal>
 
-      <div className="khung pt-6 md:pt-10 [&>section:first-child]:border-t-0">
-        <InfoRow id="ho-so" title="Đơn vị đứng sau thương hiệu">
+      <div>
+        <InfoRow mang="suong" id="ho-so" title="Đơn vị đứng sau thương hiệu">
           <p className="mb-8 max-w-[68ch] text-[17px] leading-[1.7]">
             {real(dn.cau_chuyen_cong_ty)
               ? dn.cau_chuyen_cong_ty
@@ -114,52 +115,58 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
           )}
         </InfoRow>
 
-        <InfoRow id="su-menh-tam-nhin" title="Sứ mệnh và tầm nhìn">
+        <InfoRow mang="do" id="su-menh-tam-nhin" title="Sứ mệnh và tầm nhìn">
           <TextBlocks items={direction} oneColumn />
         </InfoRow>
 
-        <InfoRow id="gia-tri-cot-loi" title="Bốn giá trị cốt lõi">
+        <InfoRow mang="chi" id="gia-tri-cot-loi" title="Bốn giá trị cốt lõi">
           <TextBlocks items={BRAND_VALUES} />
         </InfoRow>
 
         {commitments.length > 0 && (
-          <InfoRow title="Cam kết chất lượng">
+          <InfoRow mang="suong" title="Cam kết chất lượng">
             <TextBlocks items={commitments.map((c) => ({ title: c.tieu_de, body: c.noi_dung }))} />
           </InfoRow>
         )}
       </div>
 
       {dn.video_gioi_thieu_url && (
-        <section className="khung nhip">
-          <video
-            src={dn.video_gioi_thieu_url}
-            controls
-            playsInline
-            className="aspect-video w-full bg-[var(--nen-toi)] object-cover"
-          />
-        </section>
-      )}
-
-      {capacity.length > 0 && (
-        <section aria-labelledby="nang-luc" className="khung nhip border-t border-[var(--xam-nhat)]">
-          <h2 id="nang-luc">Kho hàng và năng lực</h2>
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {capacity.map((c) => (
-              <div key={c.id}>
-                {c.anh && hasRealImage(c.anh) && (
-                  <Anh image={c.anh} className="mb-5 aspect-[4/3] w-full object-cover" />
-                )}
-                <h3>{c.tieu_de}</h3>
-                {real(c.noi_dung) && (
-                  <p className="mt-2 text-[17px] leading-[1.7] text-[var(--xam-chu)]">{c.noi_dung}</p>
-                )}
-              </div>
-            ))}
+        <section className="mang mang-than nhip">
+          <div className="khung">
+            <video
+              src={dn.video_gioi_thieu_url}
+              controls
+              playsInline
+              className="aspect-video w-full bg-[var(--nen-toi)] object-cover"
+            />
           </div>
         </section>
       )}
 
-      <section aria-labelledby="dong-san-pham" className="nhip border-t border-[var(--xam-nhat)]">
+      {capacity.length > 0 && (
+        <section aria-labelledby="nang-luc" className="mang mang-chi nhip">
+          <div className="khung">
+            <h2 id="nang-luc">Kho hàng và năng lực</h2>
+            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+              {capacity.map((c) => (
+                <div key={c.id}>
+                  {c.anh && hasRealImage(c.anh) && (
+                    <Anh image={c.anh} className="mb-5 aspect-[4/3] w-full object-cover" />
+                  )}
+                  <h3>{c.tieu_de}</h3>
+                  {real(c.noi_dung) && (
+                    <p className="mt-2 text-[17px] leading-[1.7] text-[var(--xam-chu)]">
+                      {c.noi_dung}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="dong-san-pham" className="mang mang-thep nhip">
         <div className="khung">
           <h2 id="dong-san-pham" className="mb-9">
             Sản phẩm {dn.ten_thuong_hieu}
@@ -170,8 +177,8 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
 
       <DigitalStorySection />
 
-      <div className="khung [&>section:first-child]:border-t-0">
-        <InfoRow id="media-center" title="Logo và ảnh cho đối tác">
+      <div>
+        <InfoRow mang="suong" id="media-center" title="Logo và ảnh cho đối tác">
           <p className="mb-6 max-w-[62ch] text-[17px] leading-[1.7] text-[var(--xam-chu)]">
             Logo, ảnh sản phẩm tách nền và tài liệu kỹ thuật cho báo chí, gara và đại lý.
           </p>
@@ -194,7 +201,9 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
                   )}
                 </span>
                 <span>
-                  <span className="block text-[17px] font-semibold leading-[1.45]">{asset.title}</span>
+                  <span className="block text-[17px] font-semibold leading-[1.45]">
+                    {asset.title}
+                  </span>
                   <span className="mt-0.5 block text-[15px] text-[var(--xam-chu)]">
                     {asset.format}, {asset.dimensions}
                   </span>
@@ -239,7 +248,9 @@ function TextBlocks({
   oneColumn?: boolean;
 }) {
   return (
-    <div className={`grid max-w-[76ch] grid-cols-1 gap-x-10 gap-y-8 ${oneColumn ? '' : 'md:grid-cols-2'}`}>
+    <div
+      className={`grid max-w-[76ch] grid-cols-1 gap-x-10 gap-y-8 ${oneColumn ? '' : 'md:grid-cols-2'}`}
+    >
       {items.map((item) => (
         <div key={item.title}>
           <h3 className="text-[19px]">{item.title}</h3>

@@ -27,7 +27,7 @@ export function DigitalStorySection() {
     <section
       id="hanh-trinh-so-vinalstar"
       aria-labelledby="tieu-de-hanh-trinh-so"
-      className="bg-[var(--nen-nga)] py-14 md:py-20"
+      className="mang mang-than py-14 md:py-20"
     >
       <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
         <MaskImageReveal className="lg:col-span-6">
@@ -43,7 +43,9 @@ export function DigitalStorySection() {
             {STORY_DOMAINS.map((item) => (
               <div key={item.title} className="py-4">
                 <dt className="text-[18px] font-semibold">{item.title}</dt>
-                <dd className="mt-1 text-[17px] leading-[1.65] text-[var(--xam-chu)]">{item.line}</dd>
+                <dd className="mt-1 text-[17px] leading-[1.65] text-[var(--xam-chu)]">
+                  {item.line}
+                </dd>
               </div>
             ))}
           </dl>

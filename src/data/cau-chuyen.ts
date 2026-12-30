@@ -1,3 +1,4 @@
+import type { Mang } from '../components/ToiGian';
 import { IMAGES, type ImageEntry } from './images';
 
 /**
@@ -111,6 +112,8 @@ export const MO_DAU = {
 
 export interface Chuong {
   slug: string;
+  /** Màu nền của chương, đổi theo ánh sáng trong ngày */
+  mang: Mang;
   gio: string;
   tieu_de: string;
   ke: string[];
@@ -124,6 +127,7 @@ export interface Chuong {
 export const MOT_NGAY: Chuong[] = [
   {
     slug: 'loc-gio-dieu-hoa',
+    mang: 'suong',
     gio: '7 giờ sáng',
     tieu_de: 'Mùi lạ ra trước hơi mát',
     ke: [
@@ -142,6 +146,7 @@ export const MOT_NGAY: Chuong[] = [
   },
   {
     slug: 'vien-sui-rua-kinh',
+    mang: 'do',
     gio: '12 giờ trưa',
     tieu_de: 'Bấm phun nước, vòi im lặng',
     ke: [
@@ -159,6 +164,7 @@ export const MOT_NGAY: Chuong[] = [
   },
   {
     slug: 'gat-mua-aeroglide',
+    mang: 'chi',
     gio: '5 giờ chiều',
     tieu_de: 'Cơn mưa không báo trước',
     ke: [
@@ -176,6 +182,7 @@ export const MOT_NGAY: Chuong[] = [
   },
   {
     slug: 'tay-o-kinh',
+    mang: 'than',
     gio: '9 giờ tối',
     tieu_de: 'Quầng sáng trên mặt kính',
     ke: [
