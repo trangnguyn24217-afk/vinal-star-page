@@ -6,7 +6,7 @@ Website thương hiệu chính thức của **VINALSTAR (`VINALSTAR.COM`)**, v�
 
 ## 1. Kiến trúc & Công nghệ (Zero-Backend SSR Brand Hub)
 
-- **Giao diện & Hoạt ảnh:** React 19, TypeScript, Tailwind CSS v4, Framer Motion 15, Lucide Icons, phông chữ `Be Vietnam Pro` tự lưu trữ nội bộ (`.woff2`).
+- **Giao diện & Hoạt ảnh:** React 19, TypeScript, Tailwind CSS v4, Framer Motion 15, Lucide Icons, phông chữ `Archivo` (dạng biến thiên) tự lưu trữ nội bộ (`.woff2`).
 - **Hệ màu thương hiệu:**
   - Graphite Black: `#202124`
   - Brand Red: `#C8202F`
@@ -32,11 +32,11 @@ Website thương hiệu chính thức của **VINALSTAR (`VINALSTAR.COM`)**, v�
 
 ### Cảnh kính vẽ bằng WebGL
 
-`src/components/kinh/`: màn mở đầu (mưa và gạt mưa) và phần tự tay lau kính. Mã vẽ tải riêng sau khi trang đã hiện, tự giảm độ nét trên máy yếu, và nhường chỗ cho ảnh tĩnh `public/images/nen/kinh-*-dem*.webp` khi máy không chạy được, khách tắt chuyển động hoặc bật tiết kiệm dữ liệu.
+`src/components/kinh/`: phần tự tay lau kính ở trang Tẩy ố kính. Mã vẽ tải riêng sau khi trang đã hiện, tự giảm độ nét trên máy yếu, và nhường chỗ cho ảnh tĩnh `public/images/nen/kinh-dau-dem*.webp` khi máy không chạy được, khách tắt chuyển động hoặc bật tiết kiệm dữ liệu.
 
 ### Ảnh sản phẩm
 
-Ảnh đại diện trong `public/images/canh/` ghép từ ảnh thật đã tách nền. Không dùng ảnh AI vẽ sản phẩm, vì hình dáng khác hàng giao cho khách.
+Ảnh đại diện trong `public/images/mau/` đặt ảnh thật đã tách nền lên nền phẳng, màu lấy từ `src/data/mau-san-pham.ts`. Không dùng ảnh AI vẽ sản phẩm, vì hình dáng khác hàng giao cho khách.
 
 ---
 

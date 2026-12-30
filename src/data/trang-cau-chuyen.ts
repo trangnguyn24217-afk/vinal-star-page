@@ -76,7 +76,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
         {
           tieu_de: 'Lọc gió điều hòa: giữ bụi, giảm mùi',
           chu: 'Giấy lọc F6 giữ bụi mịn và phấn hoa, than hoạt tính hấp phụ mùi ẩm mốc và khói xe. Có hơn 30 cỡ theo dòng xe.',
-          anh: IMAGES.canh.locGio,
+          anh: IMAGES.mau.loc,
         },
         {
           tieu_de: 'Kem tẩy ố VN-TOK: xử lý màng dầu',
@@ -288,7 +288,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     nhom: 'Lọc gió cao cấp',
     tieu_de: 'Chuyến xe về sau bữa nướng',
     tom_tat: 'Bữa ăn đã xong. Mùi khói thì theo mọi người lên xe.',
-    anh: IMAGES.canh.locGio,
+    anh: IMAGES.mau.loc,
     mo_dau: [
       'Tối cuối tuần, cả nhóm ngồi quanh bếp nướng tới khuya. Lúc ra về, mùi khói bám trên áo, trên tóc, rồi theo mọi người lên xe.',
       'Cửa đóng, điều hòa chạy, mùi ở lại suốt đường về. Sáng hôm sau mở cửa xe đi làm, nó vẫn còn đó.',
@@ -393,7 +393,7 @@ export const TRANG_CAU_CHUYEN: TrangCauChuyen[] = [
     nhom: 'Viên sủi rửa kính',
     tieu_de: 'Bấm phun nước mà không ra giọt nào',
     tom_tat: 'Nước rửa kính hay cạn đúng vào lúc kính bẩn nhất.',
-    anh: IMAGES.canh.vienSui,
+    anh: IMAGES.mau.vienSui,
     anh_the: IMAGES.buoc.sui[0],
     mo_dau: [
       'Giữa trưa, trên đường dài. Xe tải phía trước hất bụi lên kính, thêm vài vết côn trùng đã khô cứng. Bạn bấm phun nước rửa kính.',

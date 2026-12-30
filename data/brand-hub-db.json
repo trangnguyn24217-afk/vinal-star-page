@@ -33,13 +33,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "canh-gat-tren",
-        "src": "/images/canh/gat-mua-tren-kinh.webp",
-        "srcSet": "/images/canh/gat-mua-tren-kinh-480w.webp 480w, /images/canh/gat-mua-tren-kinh-960w.webp 960w, /images/canh/gat-mua-tren-kinh.webp 1280w",
-        "sizes": "(max-width: 768px) 100vw, 660px",
-        "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa",
-        "width": 1280,
-        "height": 960,
+        "slotId": "mau-gat-mua",
+        "src": "/images/mau/gat-mua.webp",
+        "srcSet": "/images/mau/gat-mua-480w.webp 480w, /images/mau/gat-mua-960w.webp 960w, /images/mau/gat-mua.webp 1600w",
+        "sizes": "(max-width: 768px) 100vw, 50vw",
+        "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide, mặt lưỡi cao su",
+        "width": 1600,
+        "height": 1200,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -54,13 +54,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "canh-gat-tren",
-          "src": "/images/canh/gat-mua-tren-kinh.webp",
-          "srcSet": "/images/canh/gat-mua-tren-kinh-480w.webp 480w, /images/canh/gat-mua-tren-kinh-960w.webp 960w, /images/canh/gat-mua-tren-kinh.webp 1280w",
-          "sizes": "(max-width: 768px) 100vw, 660px",
-          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa",
-          "width": 1280,
-          "height": 960,
+          "slotId": "mau-gat-mua",
+          "src": "/images/mau/gat-mua.webp",
+          "srcSet": "/images/mau/gat-mua-480w.webp 480w, /images/mau/gat-mua-960w.webp 960w, /images/mau/gat-mua.webp 1600w",
+          "sizes": "(max-width: 768px) 100vw, 50vw",
+          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide, mặt lưỡi cao su",
+          "width": 1600,
+          "height": 1200,
           "fit": "cover"
         },
         {
@@ -383,13 +383,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "canh-gat-tren",
-          "src": "/images/canh/gat-mua-tren-kinh.webp",
-          "srcSet": "/images/canh/gat-mua-tren-kinh-480w.webp 480w, /images/canh/gat-mua-tren-kinh-960w.webp 960w, /images/canh/gat-mua-tren-kinh.webp 1280w",
-          "sizes": "(max-width: 768px) 100vw, 660px",
-          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa",
-          "width": 1280,
-          "height": 960,
+          "slotId": "mau-gat-mua",
+          "src": "/images/mau/gat-mua.webp",
+          "srcSet": "/images/mau/gat-mua-480w.webp 480w, /images/mau/gat-mua-960w.webp 960w, /images/mau/gat-mua.webp 1600w",
+          "sizes": "(max-width: 768px) 100vw, 50vw",
+          "alt": "Gạt mưa thân mềm VINALSTAR AeroGlide, mặt lưỡi cao su",
+          "width": 1600,
+          "height": 1200,
           "fit": "cover"
         },
         {
@@ -662,13 +662,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "canh-loc-gio",
-        "src": "/images/canh/loc-gio-hai-mat.webp",
-        "srcSet": "/images/canh/loc-gio-hai-mat-480w.webp 480w, /images/canh/loc-gio-hai-mat-960w.webp 960w, /images/canh/loc-gio-hai-mat.webp 1280w",
-        "sizes": "(max-width: 768px) 100vw, 660px",
+        "slotId": "mau-loc-gio",
+        "src": "/images/mau/loc-gio.webp",
+        "srcSet": "/images/mau/loc-gio-480w.webp 480w, /images/mau/loc-gio-960w.webp 960w, /images/mau/loc-gio.webp 1600w",
+        "sizes": "(max-width: 768px) 100vw, 50vw",
         "alt": "Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh",
-        "width": 1280,
-        "height": 960,
+        "width": 1600,
+        "height": 1200,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -683,13 +683,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "canh-loc-gio",
-          "src": "/images/canh/loc-gio-hai-mat.webp",
-          "srcSet": "/images/canh/loc-gio-hai-mat-480w.webp 480w, /images/canh/loc-gio-hai-mat-960w.webp 960w, /images/canh/loc-gio-hai-mat.webp 1280w",
-          "sizes": "(max-width: 768px) 100vw, 660px",
+          "slotId": "mau-loc-gio",
+          "src": "/images/mau/loc-gio.webp",
+          "srcSet": "/images/mau/loc-gio-480w.webp 480w, /images/mau/loc-gio-960w.webp 960w, /images/mau/loc-gio.webp 1600w",
+          "sizes": "(max-width: 768px) 100vw, 50vw",
           "alt": "Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh",
-          "width": 1280,
-          "height": 960,
+          "width": 1600,
+          "height": 1200,
           "fit": "cover"
         },
         {
@@ -1054,13 +1054,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "canh-loc-gio",
-          "src": "/images/canh/loc-gio-hai-mat.webp",
-          "srcSet": "/images/canh/loc-gio-hai-mat-480w.webp 480w, /images/canh/loc-gio-hai-mat-960w.webp 960w, /images/canh/loc-gio-hai-mat.webp 1280w",
-          "sizes": "(max-width: 768px) 100vw, 660px",
+          "slotId": "mau-loc-gio",
+          "src": "/images/mau/loc-gio.webp",
+          "srcSet": "/images/mau/loc-gio-480w.webp 480w, /images/mau/loc-gio-960w.webp 960w, /images/mau/loc-gio.webp 1600w",
+          "sizes": "(max-width: 768px) 100vw, 50vw",
           "alt": "Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh",
-          "width": 1280,
-          "height": 960,
+          "width": 1600,
+          "height": 1200,
           "fit": "cover"
         },
         {
@@ -1396,13 +1396,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "canh-tay-o",
-        "src": "/images/canh/tay-o-kinh-dem.webp",
-        "srcSet": "/images/canh/tay-o-kinh-dem-480w.webp 480w, /images/canh/tay-o-kinh-dem-960w.webp 960w, /images/canh/tay-o-kinh-dem.webp 1280w",
-        "sizes": "(max-width: 768px) 100vw, 660px",
-        "alt": "Kem tẩy ố kính VINALSTAR VN-TOK trước ánh đèn phố đêm",
-        "width": 1280,
-        "height": 960,
+        "slotId": "mau-tay-o",
+        "src": "/images/mau/tay-o-kinh.webp",
+        "srcSet": "/images/mau/tay-o-kinh-480w.webp 480w, /images/mau/tay-o-kinh-960w.webp 960w, /images/mau/tay-o-kinh.webp 1600w",
+        "sizes": "(max-width: 768px) 100vw, 50vw",
+        "alt": "Kem tẩy ố kính VINALSTAR VN-TOK liền tay cầm và đế chà",
+        "width": 1600,
+        "height": 1200,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -1417,13 +1417,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "canh-tay-o",
-          "src": "/images/canh/tay-o-kinh-dem.webp",
-          "srcSet": "/images/canh/tay-o-kinh-dem-480w.webp 480w, /images/canh/tay-o-kinh-dem-960w.webp 960w, /images/canh/tay-o-kinh-dem.webp 1280w",
-          "sizes": "(max-width: 768px) 100vw, 660px",
-          "alt": "Kem tẩy ố kính VINALSTAR VN-TOK trước ánh đèn phố đêm",
-          "width": 1280,
-          "height": 960,
+          "slotId": "mau-tay-o",
+          "src": "/images/mau/tay-o-kinh.webp",
+          "srcSet": "/images/mau/tay-o-kinh-480w.webp 480w, /images/mau/tay-o-kinh-960w.webp 960w, /images/mau/tay-o-kinh.webp 1600w",
+          "sizes": "(max-width: 768px) 100vw, 50vw",
+          "alt": "Kem tẩy ố kính VINALSTAR VN-TOK liền tay cầm và đế chà",
+          "width": 1600,
+          "height": 1200,
           "fit": "cover"
         },
         {
@@ -1721,13 +1721,13 @@
         }
       ],
       "anh_dai_dien": {
-        "slotId": "canh-vien-sui",
-        "src": "/images/canh/vien-sui-bo.webp",
-        "srcSet": "/images/canh/vien-sui-bo-480w.webp 480w, /images/canh/vien-sui-bo-960w.webp 960w, /images/canh/vien-sui-bo.webp 1280w",
-        "sizes": "(max-width: 768px) 100vw, 660px",
+        "slotId": "mau-vien-sui",
+        "src": "/images/mau/vien-sui.webp",
+        "srcSet": "/images/mau/vien-sui-480w.webp 480w, /images/mau/vien-sui-960w.webp 960w, /images/mau/vien-sui.webp 1600w",
+        "sizes": "(max-width: 768px) 100vw, 50vw",
         "alt": "Hộp, lọ và viên sủi rửa kính VINALSTAR",
-        "width": 1280,
-        "height": 960,
+        "width": 1600,
+        "height": 1200,
         "fit": "cover"
       },
       "anh_tach_nen": {
@@ -1742,13 +1742,13 @@
       },
       "bo_anh": [
         {
-          "slotId": "canh-vien-sui",
-          "src": "/images/canh/vien-sui-bo.webp",
-          "srcSet": "/images/canh/vien-sui-bo-480w.webp 480w, /images/canh/vien-sui-bo-960w.webp 960w, /images/canh/vien-sui-bo.webp 1280w",
-          "sizes": "(max-width: 768px) 100vw, 660px",
+          "slotId": "mau-vien-sui",
+          "src": "/images/mau/vien-sui.webp",
+          "srcSet": "/images/mau/vien-sui-480w.webp 480w, /images/mau/vien-sui-960w.webp 960w, /images/mau/vien-sui.webp 1600w",
+          "sizes": "(max-width: 768px) 100vw, 50vw",
           "alt": "Hộp, lọ và viên sủi rửa kính VINALSTAR",
-          "width": 1280,
-          "height": 960,
+          "width": 1600,
+          "height": 1200,
           "fit": "cover"
         },
         {

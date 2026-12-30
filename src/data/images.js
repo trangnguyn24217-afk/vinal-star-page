@@ -80,14 +80,6 @@ const viralDenDoiDien = anh(
   'Đèn xe loang trên mặt kính đọng nước mưa buổi tối',
   { widths: [960], sizes: '(max-width: 768px) 100vw, 55vw' }
 );
-const viralNhomSanPham = anh(
-  'viral-nhom-san-pham',
-  'viral/nhom-san-pham',
-  1600,
-  900,
-  'Gạt mưa, lọc gió điều hòa, kem tẩy ố kính và viên sủi rửa kính VINALSTAR trên bàn trong gara',
-  { widths: [960], sizes: '(max-width: 768px) 100vw, 568px' }
-);
 const viralKhoangLai = anh(
   'viral-khoang-lai',
   'viral/khoang-lai',
@@ -97,14 +89,14 @@ const viralKhoangLai = anh(
   { widths: [960] }
 );
 
-/* ---- Ảnh sản phẩm thật đã tách nền, đặt vào bối cảnh dùng (tạo từ ảnh trong gat-mua, loc-gio, tay-o-kinh, vien-sui) ---- */
-const canhSanPham = (slotId, file, alt) =>
-  anh(slotId, `canh/${file}`, 1280, 960, alt, { sizes: '(max-width: 768px) 100vw, 660px' });
-const canhGatTren = canhSanPham('canh-gat-tren', 'gat-mua-tren-kinh', 'Gạt mưa thân mềm VINALSTAR AeroGlide trên nền kính mưa');
-const canhGatLuoi = canhSanPham('canh-gat-luoi', 'gat-mua-mat-luoi', 'Mặt lưỡi cao su của gạt mưa AeroGlide trên nền kính mưa');
-const canhLocGio = canhSanPham('canh-loc-gio', 'loc-gio-hai-mat', 'Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh');
-const canhTayO = canhSanPham('canh-tay-o', 'tay-o-kinh-dem', 'Kem tẩy ố kính VINALSTAR VN-TOK trước ánh đèn phố đêm');
-const canhVienSui = canhSanPham('canh-vien-sui', 'vien-sui-bo', 'Hộp, lọ và viên sủi rửa kính VINALSTAR');
+/* ---- Ảnh sản phẩm thật đã tách nền, đặt trên nền phẳng theo màu của từng món (xem mau-san-pham.ts) ---- */
+const nenMau = (slotId, file, alt) =>
+  anh(slotId, `mau/${file}`, 1600, 1200, alt, { sizes: '(max-width: 768px) 100vw, 50vw' });
+const mauGat = nenMau('mau-gat-mua', 'gat-mua', 'Gạt mưa thân mềm VINALSTAR AeroGlide, mặt lưỡi cao su');
+const mauLoc = nenMau('mau-loc-gio', 'loc-gio', 'Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh');
+const mauTayO = nenMau('mau-tay-o', 'tay-o-kinh', 'Kem tẩy ố kính VINALSTAR VN-TOK liền tay cầm và đế chà');
+const mauVienSui = nenMau('mau-vien-sui', 'vien-sui', 'Hộp, lọ và viên sủi rửa kính VINALSTAR');
+const mauCaNha = anh('mau-ca-nha', 'mau/ca-nha', 1920, 1080, 'Lọc gió, kem tẩy ố, viên sủi rửa kính và gạt mưa VINALSTAR', { sizes: '(max-width: 1024px) 100vw, 780px' });
 
 export const IMAGES = {
   brand: {
@@ -134,12 +126,21 @@ export const IMAGES = {
   viral: {
     heroRainDrive: viralHeroRainDrive,
     denDoiDien: viralDenDoiDien,
-    nhomSanPham: viralNhomSanPham,
+    nhomSanPham: mauCaNha,
     khoangLai: viralKhoangLai,
   },
 
-  /** Ảnh sản phẩm thật đặt trong bối cảnh dùng: ảnh đại diện trên web */
-  canh: { gatTren: canhGatTren, gatLuoi: canhGatLuoi, locGio: canhLocGio, tayO: canhTayO, vienSui: canhVienSui },
+  /** Ảnh đại diện sản phẩm trên nền màu phẳng */
+  mau: {
+    gat: mauGat,
+    loc: mauLoc,
+    tayO: mauTayO,
+    vienSui: mauVienSui,
+    caNha: mauCaNha,
+    /** Cần gạt tách nền cho màn mở đầu trang chủ */
+    gatTach: anh('mau-gat-tach', 'mau/gat-mua-tach', 1091, 1500, '', { widths: [], fit: 'contain' }),
+    gatTachDoc: anh('mau-gat-tach-doc', 'mau/gat-mua-tach-doc', 545, 750, '', { widths: [], fit: 'contain' }),
+  },
 
   /** Ảnh sản phẩm lớn ở đầu trang chủ (được tải trước để hiện nhanh) */
   hero: { ...aeroLuoi, sizes: '(max-width: 1024px) 70vw, 460px' },
@@ -148,8 +149,6 @@ export const IMAGES = {
   kinhMua: anh('kinh-mua', 'nen/kinh-mua', 1920, 1200, '', { widths: [960], sizes: '100vw' }),
 
   /** Khung hình đầu của cảnh kính vẽ bằng WebGL; máy không chạy được thì thấy ảnh này */
-  kinhMuaDem: anh('kinh-mua-dem', 'nen/kinh-mua-dem', 1600, 900, '', { widths: [960], sizes: '100vw' }),
-  kinhMuaDemDoc: anh('kinh-mua-dem-doc', 'nen/kinh-mua-dem-doc', 920, 1360, '', { widths: [], sizes: '100vw' }),
   kinhDauDem: anh('kinh-dau-dem', 'nen/kinh-dau-dem', 1200, 752, 'Hình minh họa: đèn xe loang thành quầng khi kính bám màng dầu', { widths: [960] }),
 
   /** Ảnh đã tách nền, dùng cho đầu trang, menu và thẻ sản phẩm */
@@ -187,10 +186,10 @@ export const IMAGES = {
   },
 
   products: {
-    gatMua: { gallery: [canhGatTren, aeroTren, aeroTay, aeroDe, aeroDau, aeroNgam, gatMuaMua] },
-    locGio: { gallery: [canhLocGio, locHaiMat, locXanh, locThan, locGiay, locTrang] },
-    tayOKinh: { gallery: [canhTayO, tokTach, tokThat, tokCauTao, tokThanhPhan, tokThongSo] },
-    vienSui: { gallery: [canhVienSui, suiTach, suiHopLo, suiCanCanh, suiTan, suiBot] },
+    gatMua: { gallery: [mauGat, aeroTren, aeroTay, aeroDe, aeroDau, aeroNgam, gatMuaMua] },
+    locGio: { gallery: [mauLoc, locHaiMat, locXanh, locThan, locGiay, locTrang] },
+    tayOKinh: { gallery: [mauTayO, tokTach, tokThat, tokCauTao, tokThanhPhan, tokThongSo] },
+    vienSui: { gallery: [mauVienSui, suiTach, suiHopLo, suiCanCanh, suiTan, suiBot] },
   },
 
   /**

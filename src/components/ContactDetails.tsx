@@ -84,12 +84,12 @@ export function ContactDetails({ position }: { position: string }) {
       {rows
         .filter((r) => r.show)
         .map((r) => (
-          <div key={r.nhan} className="grid grid-cols-[24px_minmax(0,1fr)] gap-4 py-6">
-            <r.icon className="mt-0.5 h-5 w-5 text-[var(--do)]" aria-hidden="true" />
-            <div>
-              <dt className="text-[15px] text-[var(--xam-chu)]">{r.nhan}</dt>
-              <dd className="mt-1 text-[17px] font-semibold leading-[1.6]">{r.noi_dung}</dd>
-            </div>
+          <div key={r.nhan} className="py-6">
+            <dt className="flex items-center gap-4 text-[15px] text-[var(--xam-chu)]">
+              <r.icon className="h-5 w-5 shrink-0 text-[var(--do)]" aria-hidden="true" />
+              {r.nhan}
+            </dt>
+            <dd className="mt-1 pl-9 text-[17px] font-semibold leading-[1.6]">{r.noi_dung}</dd>
           </div>
         ))}
     </dl>

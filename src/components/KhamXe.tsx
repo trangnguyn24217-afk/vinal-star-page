@@ -20,6 +20,7 @@ interface KhamXeProps {
   description?: ReactNode;
   /** Trang riêng thì đọc sẵn dấu hiệu từ đường dẫn, dùng cho link quảng cáo */
   docDuongDan?: boolean;
+  mang?: 'suong' | 'thep';
 }
 
 /**
@@ -32,6 +33,7 @@ export function KhamXe({
   title,
   description,
   docDuongDan = false,
+  mang = 'suong',
 }: KhamXeProps) {
   const { products } = useBrandHub();
   const [chon, setChon] = useState<DauHieuId[]>([]);
@@ -71,7 +73,7 @@ export function KhamXe({
     <section
       id="kham-xe"
       aria-labelledby="tieu-de-kham-xe"
-      className="cho-neo mang mang-suong nhip-lon"
+      className={`cho-neo mang mang-${mang} nhip-lon`}
     >
       <div className="khung">
         <h2 id="tieu-de-kham-xe">{title}</h2>
@@ -126,7 +128,7 @@ export function KhamXe({
               <Anh
                 image={IMAGES.viral.nhomSanPham}
                 sizes="(max-width: 1024px) 100vw, 660px"
-                className="aspect-[16/9] w-full object-cover lg:aspect-[16/11]"
+                className="aspect-[16/9] w-full object-cover"
               />
             ) : (
               <div className="mang mang-than p-5 md:p-8">

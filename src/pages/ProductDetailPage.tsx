@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+import { mauSanPham } from '../data/mau-san-pham';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight, Phone, X } from 'lucide-react';
@@ -430,7 +432,9 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
       )}
 
       {features.length > 0 && (
-        <section id="tinh-nang" className="cho-neo mang mang-do nhip" aria-label="Điểm nổi bật">
+        <section id="tinh-nang" style={{ background: mauSanPham(product.slug), ...({ '--xam-chu': '#161617' } as CSSProperties) }}
+          className="cho-neo mang nhip-lon"
+          aria-label="Điểm nổi bật">
           <div className="khung">
             <h2 className="max-w-[24em]">{product.cau_ngan}</h2>
             <RevealStagger className="mt-9 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
@@ -456,7 +460,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
       )}
 
       {product.cac_buoc && (
-        <section id="cach-dung" className="cho-neo mang mang-dam nhip" aria-label="Cách dùng">
+        <section id="cach-dung" className="cho-neo mang mang-thep nhip-lon" aria-label="Cách dùng">
           <div className="khung">
             <h2>{product.cac_buoc.tieu_de}</h2>
             <div className="mt-9 md:mt-12">

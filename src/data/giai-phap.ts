@@ -21,9 +21,9 @@ export const GIAI_PHAP: Record<string, GiaiPhap> = {
   'gat-mua-aeroglide': {
     canh: 'Mưa đổ xuống giữa đường về. Gạt mưa rít lên, để lại một vệt nước ngay tầm mắt.',
     so: '7 cỡ',
-    so_nghia: 'từ 14 đến 26 inch, chọn riêng cho từng bên',
+    so_nghia: 'từ 14 đến 26 inch',
     chu: 'Thanh thép đàn hồi 14 mm ôm theo độ cong của kính. Lưỡi cao su phủ Graphite Nano để hạn chế tiếng rít.',
-    anh: IMAGES.canh.gatTren,
+    anh: IMAGES.mau.gat,
   },
   'gat-mua-three-glide': {
     canh: 'Xe lên cao tốc, gió tạt ngược. Thanh gạt rung, nước lọt qua ngay giữa kính.',
@@ -37,7 +37,7 @@ export const GIAI_PHAP: Record<string, GiaiPhap> = {
     so: 'Hơn 30 cỡ',
     so_nghia: 'theo dòng xe và đời xe',
     chu: 'Giấy lọc F6 giữ bụi mịn, than hoạt tính giảm mùi. Phần lớn xe tự thay được tại nhà theo 4 bước.',
-    anh: IMAGES.canh.locGio,
+    anh: IMAGES.mau.loc,
   },
   'loc-gio-dieu-hoa-cao-cap': {
     canh: 'Bữa nướng đã xong. Mùi khói theo mọi người lên xe và ở lại đến sáng hôm sau.',
@@ -51,13 +51,13 @@ export const GIAI_PHAP: Record<string, GiaiPhap> = {
     so: '1 chai',
     so_nghia: 'có sẵn kem, tay cầm và đế chà',
     chu: 'Quầng sáng ấy thường là do màng dầu. Kem VN-TOK chứa Cerium Dioxide, làm sạch màng dầu, vết ố và cặn canxi ở mặt kính ngoài.',
-    anh: IMAGES.canh.tayO,
+    anh: IMAGES.mau.tayO,
   },
   'vien-sui-rua-kinh': {
     canh: 'Đường dài nhiều bụi. Bạn bấm phun nước mà không ra giọt nào.',
     so: '60 lít',
     so_nghia: 'nước rửa kính, pha từ một lọ 15 viên',
     chu: 'Thả 1 viên vào 4 lít nước sạch là dùng được, không phải chở theo can.',
-    anh: IMAGES.canh.vienSui,
+    anh: IMAGES.mau.vienSui,
   },
 };

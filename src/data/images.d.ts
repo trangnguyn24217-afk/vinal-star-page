@@ -23,10 +23,11 @@ export interface ImagesManifest {
     ImageEntry
   >;
   hero: ImageEntry;
-  canh: Record<'gatTren' | 'gatLuoi' | 'locGio' | 'tayO' | 'vienSui', ImageEntry>;
+  mau: Record<
+    'gat' | 'loc' | 'tayO' | 'vienSui' | 'caNha' | 'gatTach' | 'gatTachDoc',
+    ImageEntry
+  >;
   kinhMua: ImageEntry;
-  kinhMuaDem: ImageEntry;
-  kinhMuaDemDoc: ImageEntry;
   kinhDauDem: ImageEntry;
   tachNen: Record<
     'aeroLuoi' | 'aeroTren' | 'aeroThanh' | 'locHaiMat' | 'locXanh' | 'tokTach' | 'suiTach',

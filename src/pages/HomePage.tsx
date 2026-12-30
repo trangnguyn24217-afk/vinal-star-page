@@ -3,15 +3,13 @@ import { config } from '../config';
 import { IMAGES } from '../data/images';
 import { TRANG_CAU_CHUYEN } from '../data/trang-cau-chuyen';
 import { Anh } from '../components/Anh';
-import { ArticleCard } from '../components/ArticleCard';
-import { ColorTile } from '../components/ColorTile';
+import { BanVeCo } from '../components/BanVeCo';
 import { CustomerReviews } from '../components/CustomerReviews';
+import { HangChuyen } from '../components/HangChuyen';
 import { HomeHero } from '../components/HomeHero';
 import { KhamXe } from '../components/KhamXe';
 import { LienKet } from '../components/LienKet';
-import { LauKinh } from '../components/kinh/LauKinh';
-import { SolutionRow } from '../components/SolutionRow';
-import { StoryCard } from '../components/StoryCard';
+import { OSanPham } from '../components/OSanPham';
 import { trackEvent } from '../utils/tracking';
 
 interface HomePageProps {
@@ -23,6 +21,13 @@ const HOME_PRODUCTS = ['gat-mua-aeroglide', 'loc-gio-dieu-hoa', 'tay-o-kinh', 'v
 
 /** Câu chuyện mở đầu cho cả bộ sản phẩm. */
 const LEAD_STORY = 'mot-buoi-sang-o-gara';
+
+const TEN_NHOM: Record<string, string> = {
+  'gat-mua': 'Gạt mưa',
+  'loc-gio-dieu-hoa': 'Lọc gió điều hòa',
+  'tay-o-kinh': 'Tẩy ố kính',
+  'vien-sui-rua-kinh': 'Viên sủi rửa kính',
+};
 
 /** Ba chuyện đọc thêm. */
 const MORE_STORIES = [
@@ -39,8 +44,8 @@ const HOME_GUIDES = [
 ];
 
 /**
- * Trang chủ đi theo mạch: cảnh trên đường, khám xe, VINALSTAR là ai, từng sản phẩm gỡ từng chuyện,
- * tự tay lau kính và câu chuyện, việc tự làm được, rồi mới tới liên hệ.
+ * Trang chủ: một cú gạt mở đầu, bốn sản phẩm, bản vẽ chọn cỡ, khám xe, câu chuyện, việc tự làm
+ * và số điện thoại.
  */
 export function HomePage({ onNavigate }: HomePageProps) {
   const { products, knowledgeArticles } = useBrandHub();
@@ -58,136 +63,84 @@ export function HomePage({ onNavigate }: HomePageProps) {
     <div className="bg-[var(--trang)]">
       <HomeHero onNavigate={onNavigate} />
 
+      {/* BỐN MÓN: mỗi món một mảng màu lấy từ chính nó */}
+      <section aria-labelledby="san-pham-trang-chu">
+        <div className="khung flex flex-col justify-between gap-x-12 gap-y-4 py-14 md:flex-row md:items-end md:py-20">
+          <h2 id="san-pham-trang-chu" className="max-w-[14em]">
+            Bốn món nhỏ, ít ai nhắc bạn thay
+          </h2>
+          <p className="max-w-[46ch] text-[18px] leading-[1.6] text-[var(--xam-chu)]">
+            VINALSTAR là thương hiệu của {config.DOANH_NGHIEP.ten_cong_ty} tại Hà Nội, chuyên về những
+            món nhỏ này.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          {homeProducts.map((product) => (
+            <OSanPham key={product.slug} product={product} onNavigate={onNavigate} />
+          ))}
+        </div>
+      </section>
+
+      {homeProducts[0] && <BanVeCo product={homeProducts[0]} onNavigate={onNavigate} />}
+
       <KhamXe
         onNavigate={onNavigate}
         position="trang_chu"
         title="Xe bạn đang gặp chuyện gì?"
         description="Chọn một hoặc nhiều dòng. Bên mình chỉ việc nên làm trước, việc làm sau."
+        mang="thep"
       />
 
-      {/* VINALSTAR LÀ AI */}
-      <section aria-labelledby="vinalstar-la-ai" className="mang mang-thep nhip-lon">
-        <div className="khung grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-16">
-          <h2 id="vinalstar-la-ai" className="lg:col-span-5">
-            Bốn món nhỏ, ít ai nhắc bạn thay
-          </h2>
-          <div className="lg:col-span-7">
-            <p className="max-w-[58ch] text-[19px] leading-[1.7] md:text-[21px]">
-              Dầu máy và lốp xe có lịch nhắc. Lưỡi gạt, tấm lọc gió, mặt kính và bình nước rửa kính
-              thì không. VINALSTAR là thương hiệu của {config.DOANH_NGHIEP.ten_cong_ty} tại Hà Nội,
-              chuyên về bốn món ấy.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-x-8">
-              <LienKet href={leadPath} onNavigate={onNavigate}>
-                Chuyện {lead.tieu_de.charAt(0).toLowerCase()}
-                {lead.tieu_de.slice(1)}
-              </LienKet>
-              <LienKet href="/gioi-thieu" onNavigate={onNavigate}>
-                Về VINALSTAR
-              </LienKet>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SẢN PHẨM: mỗi hàng bắt đầu từ một cảnh trên xe */}
-      <section aria-labelledby="san-pham-trang-chu" className="mang mang-suong nhip-lon">
-        <div className="khung">
-          <h2 id="san-pham-trang-chu">Mỗi chuyện, một cách gỡ</h2>
-          <div className="mt-8 space-y-16 md:mt-12 md:space-y-[104px]">
-            {homeProducts.map((product, i) => (
-              <SolutionRow
-                key={product.slug}
-                product={product}
-                imageRight={i % 2 === 1}
-                position="home"
-                onNavigate={onNavigate}
-              />
-            ))}
-          </div>
-          <div className="mt-12 border-t border-[var(--xam-nhat)] pt-4 md:mt-20">
-            <LienKet href="/san-pham" onNavigate={onNavigate}>
-              Xem cả 6 sản phẩm và so sánh thông số
-            </LienKet>
-          </div>
-        </div>
-      </section>
-
       {/* CÂU CHUYỆN: một chuyện lớn, ba chuyện nhỏ */}
-      <section aria-labelledby="cau-chuyen-trang-chu" className="mang mang-than nhip-lon">
-        <div className="khung">
-          {/* Khách tự lau kính để thấy vì sao đèn bị loang */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="lg:col-span-4">
-              <h2>Đèn không chói hơn. Kính bẩn hơn.</h2>
-              <p className="mt-5 text-[19px] leading-[1.7] text-[var(--xam-chu)]">
-                Ban ngày bạn khó thấy màng dầu trên kính. Ban đêm, nó kéo mỗi ngọn đèn thành một
-                quầng sáng.
-              </p>
-              <LienKet
-                href="/cau-chuyen/quang-sang-tren-kinh-luc-chin-gio-toi"
-                onNavigate={onNavigate}
-                className="mt-4"
-              >
-                Đọc câu chuyện
+      <section aria-labelledby="cau-chuyen-trang-chu" className="mang mang-than">
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          <a
+            href={leadPath}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(leadPath);
+            }}
+            tabIndex={-1}
+            aria-hidden="true"
+            className="group block min-h-[260px] overflow-hidden lg:min-h-[620px]"
+          >
+            <Anh
+              image={IMAGES.kinhMua}
+              decorative
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="h-full w-full object-cover"
+            />
+          </a>
+          <div className="flex flex-col justify-between gap-10 px-5 py-12 md:px-10 lg:px-16 lg:py-16">
+            <h2 id="cau-chuyen-trang-chu" className="max-w-[9em]">
+              {lead.tieu_de}
+            </h2>
+            <div className="max-w-[46ch]">
+              <p className="text-[19px] leading-[1.6] text-[var(--xam-chu)]">{lead.mo_dau[0]}</p>
+              <LienKet href={leadPath} onNavigate={onNavigate} className="gach-chan mt-5">
+                Đọc tiếp câu chuyện
               </LienKet>
             </div>
-            <div className="lg:col-span-8">
-              <LauKinh position="trang_chu" />
-            </div>
           </div>
-
-          <div className="mt-16 grid grid-cols-1 gap-8 md:mt-24 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <a
-              href={leadPath}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(leadPath);
-              }}
-              tabIndex={-1}
-              aria-hidden="true"
-              className="group block aspect-[16/10] overflow-hidden lg:order-2 lg:col-span-7"
-            >
-              <Anh
-                image={IMAGES.kinhMua}
-                decorative
-                sizes="(max-width: 1024px) 100vw, 660px"
-                className="media-zoom-hover h-full w-full object-cover"
+        </div>
+        <div className="khung pb-16 pt-10 md:pb-24 md:pt-16">
+          {MORE_STORIES.map((slug) => {
+            const story = findStory(slug);
+            return (
+              <HangChuyen
+                key={slug}
+                href={`/cau-chuyen/${slug}`}
+                nhom={story.nhom}
+                tieuDe={story.tieu_de}
+                anh={story.anh_the ?? story.anh}
+                onNavigate={onNavigate}
               />
-            </a>
-            <div className="lg:col-span-5">
-              <h2 id="cau-chuyen-trang-chu">{lead.tieu_de}</h2>
-              <p className="mt-5 text-[19px] leading-[1.7] text-[var(--xam-chu)]">
-                {lead.mo_dau[0]}
-              </p>
-              <a
-                href={leadPath}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(leadPath);
-                }}
-                className="btn-primary mt-7 px-7 text-[17px]"
-              >
-                Đọc tiếp câu chuyện
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-14 flex flex-col justify-between gap-1 md:mt-20 md:flex-row md:items-end">
-            <h3 className="text-[22px] md:text-[26px]">Chuyện khác trên đường</h3>
+            );
+          })}
+          <div className="border-t border-[var(--xam-nhat)] pt-4">
             <LienKet href="/cau-chuyen" onNavigate={onNavigate}>
               Tất cả câu chuyện
             </LienKet>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-            {MORE_STORIES.map((slug) => (
-              <StoryCard
-                key={slug}
-                story={findStory(slug)}
-                onNavigate={onNavigate}
-                headingLevel="h3"
-              />
-            ))}
           </div>
         </div>
       </section>
@@ -199,20 +152,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <section aria-labelledby="tu-lam-tai-nha" className="mang mang-suong nhip-lon">
           <div className="khung">
             <h2 id="tu-lam-tai-nha">Việc bạn tự làm được</h2>
-            <p className="mt-4 max-w-[60ch] text-[18px] leading-[1.7]">
-              Đo cỡ gạt, thay lọc gió, tẩy ố kính: làm tại nhà, theo từng bước.
-            </p>
-            <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 md:mt-10 md:grid-cols-3">
+            <div className="mt-8 md:mt-12">
               {guides.map((article) => (
-                <ArticleCard
+                <HangChuyen
                   key={article.slug}
-                  article={article}
+                  href={`/kien-thuc/${article.slug}`}
+                  nhom={TEN_NHOM[article.san_pham] ?? 'Hướng dẫn'}
+                  tieuDe={article.tieu_de}
+                  anh={article.anh}
                   onNavigate={onNavigate}
-                  compact
                 />
               ))}
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-8">
+            <div className="flex flex-wrap gap-x-8 border-t border-[var(--xam-nhat)] pt-4">
               <LienKet href="/kien-thuc" onNavigate={onNavigate}>
                 Tất cả bài hướng dẫn
               </LienKet>
@@ -224,25 +176,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </section>
       )}
 
-      {/* HAI NHÓM KHÁCH, HAI LỐI ĐI */}
-      <section aria-label="Liên hệ và hợp tác" className="pb-16 md:pb-[104px]">
-        <div className="khung grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-          <ColorTile
-            mang="do"
-            title="Chưa chắc xe dùng cỡ nào?"
-            description="Đọc tên xe và đời xe, bên mình tra cỡ giúp bạn."
-            label={<span className="tabular-nums">Gọi {config.HOTLINE_DISPLAY}</span>}
-            href={`tel:${config.HOTLINE_RAW}`}
-            onClick={() => trackEvent('click_goi', { vi_tri: 'trang_chu' })}
-          />
-          <ColorTile
-            mang="chi"
-            title="Bạn có gara hoặc cửa hàng?"
-            description="Gửi thông tin để nhận tư vấn nhập hàng VINALSTAR."
-            label="Đăng ký làm đại lý"
-            href="/dai-ly"
-            onNavigate={onNavigate}
-          />
+      {/* LIÊN HỆ: một số điện thoại đủ lớn để bấm, một lối cho gara */}
+      <section aria-labelledby="lien-he-trang-chu" className="mang mang-do nhip-lon">
+        <div className="khung grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <h2 id="lien-he-trang-chu" className="!text-[22px] !font-normal !leading-[1.45] !tracking-normal md:!text-[26px]">
+              Chưa chắc xe dùng cỡ nào? Đọc tên xe và đời xe, bên mình tra giúp.
+            </h2>
+            <a
+              href={`tel:${config.HOTLINE_RAW}`}
+              onClick={() => trackEvent('click_goi', { vi_tri: 'trang_chu' })}
+              className="mt-3 inline-block whitespace-nowrap text-[clamp(44px,9.4vw,136px)] font-semibold leading-[1.1] tracking-[-0.045em] tabular-nums hover:underline hover:decoration-[0.05em] hover:underline-offset-[0.1em]"
+            >
+              {config.HOTLINE_DISPLAY}
+            </a>
+          </div>
+          <div className="lg:col-span-4 lg:pb-5">
+            <p className="text-[18px] leading-[1.6]">Bạn có gara hoặc cửa hàng?</p>
+            <LienKet href="/dai-ly" onNavigate={onNavigate} className="gach-chan">
+              Đăng ký làm đại lý
+            </LienKet>
+          </div>
         </div>
       </section>
     </div>

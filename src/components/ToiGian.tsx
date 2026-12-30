@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { config } from '../config';
 import { useBrandHub } from '../context/BrandHubContext';
+import { mauSanPham } from '../data/mau-san-pham';
 import type { Product } from '../data/products';
 import { getProductPath } from '../utils/catalogueLogic';
 import type { BreadcrumbItem } from '../utils/siteLogic';
@@ -309,7 +310,10 @@ export function ProductCutout({
   const image = useCutout ? product.anh_tach_nen : product.anh_dai_dien;
 
   return (
-    <span className="nen-studio relative block aspect-square overflow-hidden">
+    <span
+      style={{ background: mauSanPham(product.slug) }}
+      className="nen-studio relative block aspect-square overflow-hidden"
+    >
       <Anh
         image={image}
         sizes={sizes}
@@ -318,7 +322,7 @@ export function ProductCutout({
         }`}
       />
       {showNew && product.san_pham_moi && (
-        <span className="absolute left-4 top-4 text-[15px] font-semibold text-[var(--do)]">
+        <span className="absolute left-4 top-4 bg-white px-2 py-0.5 text-[15px] font-semibold text-[#161617]">
           Mới
         </span>
       )}
