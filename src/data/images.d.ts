@@ -17,6 +17,7 @@ export interface ImagesManifest {
   };
   viral: Record<
     | 'heroRainDrive'
+    | 'denDoiDien'
     | 'wiperAeroGlide'
     | 'cabinFilterF6'
     | 'glassPolishVnTok'

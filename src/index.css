@@ -88,13 +88,6 @@
   --dur-anh: 900ms;
 }
 
-/* Góc quét của lưỡi gạt ở màn mở đầu */
-@property --goc-gat {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 @theme {
   --font-display: "Be Vietnam Pro", system-ui, sans-serif;
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -344,13 +337,6 @@
     padding-block: clamp(36px, 4.6vw, 64px);
   }
 
-  .hero-title {
-    font-size: clamp(36px, 4.7vw, 64px);
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: -0.012em;
-  }
-
   /* Lưới có ảnh tràn sát mép trái màn hình, cột chữ vẫn thẳng hàng với khung */
   .luoi-tran {
     display: grid;
@@ -410,85 +396,74 @@
     }
   }
 
-  /* Trang chủ: ảnh mở đầu tràn sát mép trái màn hình, cột phải thẳng mép khung */
-  .san-khau {
-    --le: max(20px, env(safe-area-inset-left));
-    display: grid;
-    grid-template-columns: var(--le) minmax(0, 1fr) var(--le);
-    row-gap: 24px;
+  /* Trang chủ: cảnh mở đầu của câu chuyện, ảnh tràn màn hình, lời kể nằm trên phần taplo tối */
+  .mo-dau {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    min-height: 560px;
+    min-height: max(520px, calc(100vh - 150px));
+    min-height: max(520px, calc(100svh - 150px));
+    background: #0d0e10;
+    color: #fff;
   }
 
-  .san-khau-anh {
-    grid-column: 1 / -1;
+  .mo-dau-anh,
+  .mo-dau-toi {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 
-  .san-khau-ben {
-    grid-column: 2;
-  }
-
-  .san-khau-chu {
-    padding-inline: var(--le);
-    font-size: clamp(36px, 5.2vw, 76px);
-    line-height: 1.16;
-    letter-spacing: -0.02em;
-    text-shadow: 0 2px 24px rgba(8, 14, 20, 0.35);
-  }
-
-  .san-khau-chu > span {
-    animation: hienChu 0.9s var(--ease-chuan) 1.25s both;
-  }
-
-  .san-khau-chu > span + span {
-    animation-delay: 1.4s;
-  }
-
-  /* Ảnh mở đầu tiến lại rất chậm, chạy một lần rồi dừng */
-  .anh-troi {
+  .mo-dau-anh {
+    object-fit: cover;
+    object-position: 52% 50%;
     animation: anhTroi 14s cubic-bezier(0.2, 0.4, 0.3, 1) both;
   }
 
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .san-khau-ben {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: start;
+  .mo-dau-toi {
+    background: linear-gradient(to top, rgba(8, 9, 11, 0.94) 0%, rgba(8, 9, 11, 0.78) 34%, rgba(8, 9, 11, 0) 78%);
+  }
+
+  .mo-dau-chu {
+    position: relative;
+    width: 100%;
+    padding-top: 180px;
+    padding-bottom: 40px;
+  }
+
+  .mo-dau h1 {
+    color: #fff;
+    font-size: clamp(25px, 8vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  /* Ảnh trong câu chuyện tràn hết bề ngang điện thoại */
+  @media (max-width: 767px) {
+    .vuot-mep-dien-thoai {
+      margin-left: -20px;
+      margin-right: -20px;
     }
   }
 
   @media (max-width: 359px) {
-    .san-khau {
-      --le: 16px;
+    .vuot-mep-dien-thoai {
+      margin-left: -16px;
+      margin-right: -16px;
     }
   }
 
   @media (min-width: 768px) {
-    .san-khau {
-      --le: max(40px, env(safe-area-inset-left));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .san-khau {
-      --le: max(40px, calc((100% - 1168px) / 2));
-      grid-template-columns: minmax(40px, 1fr) minmax(0, 1168px) minmax(40px, 1fr);
+    .mo-dau-chu {
+      padding-bottom: 64px;
     }
 
-    .san-khau-anh {
-      grid-column: 1 / 3;
-      grid-row: 1;
-      margin-right: 400px;
-    }
-
-    .san-khau-ben {
-      grid-column: 2;
-      grid-row: 1;
-      margin-left: auto;
-      width: 368px;
-    }
-
-    .san-khau-chu {
-      padding-left: max(40px, calc((100vw - 1168px) / 2));
+    .mo-dau h1 {
+      font-size: clamp(40px, 4.9vw, 68px);
     }
   }
 
@@ -749,52 +724,6 @@
     filter: drop-shadow(0 34px 34px rgba(17, 24, 30, 0.28));
   }
 
-  /* ------------------------------------------------------------------
-   * MÀN MỞ ĐẦU: lưỡi AeroGlide quét một lượt, kính mưa trong lại
-   * ------------------------------------------------------------------ */
-  .kinh-mua {
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    pointer-events: none;
-    background-size: cover;
-    background-position: center;
-    -webkit-mask-image: conic-gradient(
-      from -96deg at 50% 116%,
-      transparent var(--goc-gat),
-      #000 calc(var(--goc-gat) + 0.25deg)
-    );
-    mask-image: conic-gradient(
-      from -96deg at 50% 116%,
-      transparent var(--goc-gat),
-      #000 calc(var(--goc-gat) + 0.25deg)
-    );
-    animation: gatKinh 1.7s cubic-bezier(0.62, 0.02, 0.24, 1) 0.45s both;
-  }
-
-  .luoi-gat {
-    position: absolute;
-    left: 50%;
-    bottom: -16%;
-    z-index: 21;
-    height: 118%;
-    width: 0;
-    pointer-events: none;
-    transform-origin: 50% 100%;
-    animation: quayLuoi 1.7s cubic-bezier(0.62, 0.02, 0.24, 1) 0.45s both;
-  }
-
-  .luoi-gat img {
-    position: absolute;
-    bottom: 6%;
-    left: 0;
-    height: 92%;
-    width: auto;
-    max-width: none;
-    transform: translateX(-50%) rotate(-21deg);
-    filter: drop-shadow(0 18px 22px rgba(8, 14, 20, 0.45));
-  }
-
   .thanh-cho {
     transform: scaleX(0);
     transform-origin: left center;
@@ -807,44 +736,11 @@
   }
 }
 
-@keyframes gatKinh {
-  from {
-    --goc-gat: 0deg;
-    visibility: visible;
-  }
-  to {
-    --goc-gat: 192deg;
-    visibility: hidden;
-  }
-}
-
-@keyframes quayLuoi {
-  from {
-    transform: rotate(-96deg);
-    visibility: visible;
-  }
-  to {
-    transform: rotate(96deg);
-    visibility: hidden;
-  }
-}
-
 /* index.html bật lớp này khi JavaScript không chạy được, để nội dung không bị ẩn */
 .hien-het [style*='opacity'] {
   opacity: 1 !important;
   transform: none !important;
   clip-path: none !important;
-}
-
-@keyframes hienChu {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @keyframes anhTroi {
@@ -882,15 +778,9 @@
     scroll-behavior: auto;
   }
 
-  .kinh-mua,
-  .luoi-gat {
-    display: none;
-  }
-
   .hotspot-ripple-ring,
   .thanh-cho,
-  .san-khau-chu > span,
-  .anh-troi {
+  .mo-dau-anh {
     animation: none !important;
   }
 

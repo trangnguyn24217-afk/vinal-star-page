@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
 import { config } from '../config';
 import { useBrandHub } from '../context/BrandHubContext';
 import { getArticlesByProduct } from '../data/articles';
+import { CAU_CHUYEN } from '../data/cau-chuyen';
 import type { Product } from '../data/products';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { Anh } from '../components/Anh';
@@ -14,6 +15,7 @@ import { CustomerReviews } from '../components/CustomerReviews';
 import { LienKet } from '../components/LienKet';
 import { RevealItem, RevealStagger } from '../components/MotionPrimitives';
 import { ProductHotspotExplorer } from '../components/ProductHotspotExplorer';
+import { ProductStory } from '../components/ProductStory';
 import { ProductTile } from '../components/ProductTile';
 import { ProductVideo } from '../components/ProductVideo';
 import { StepList } from '../components/StepList';
@@ -126,7 +128,10 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
   const chat = getMainChat();
   const position = `pdp_${product.slug}`;
 
+  const story = CAU_CHUYEN[product.slug];
+
   const sections = [
+    story && { id: 'cau-chuyen', label: 'Câu chuyện' },
     features.length > 0 && { id: 'tinh-nang', label: 'Điểm nổi bật' },
     { id: 'thong-so', label: 'Thông số' },
     product.phien_ban.length > 1 && { id: 'phien-ban', label: 'So sánh phiên bản' },
@@ -325,8 +330,10 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
         </div>
       </div>
 
+      {story && <ProductStory story={story} />}
+
       {features.length > 0 && (
-        <section id="tinh-nang" className="cho-neo nhip" aria-label="Điểm nổi bật">
+        <section id="tinh-nang" className="cho-neo nhip border-t border-[var(--xam-nhat)]" aria-label="Điểm nổi bật">
           <div className="khung">
             <h2 className="max-w-[24em]">{product.cau_ngan}</h2>
             <RevealStagger className="mt-9 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-3 md:gap-10">

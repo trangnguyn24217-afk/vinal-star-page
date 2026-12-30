@@ -83,6 +83,14 @@ const viralHeroRainDrive = anh(
   'Gạt mưa VINALSTAR quét trong kính lái giữa cơn mưa phố đêm hiện đại',
   { widths: [960], sizes: '100vw' }
 );
+const viralDenDoiDien = anh(
+  'viral-den-doi-dien',
+  'viral/den-doi-dien',
+  1200,
+  900,
+  'Đèn xe loang trên mặt kính đọng nước mưa buổi tối',
+  { widths: [960], sizes: '(max-width: 768px) 100vw, 55vw' }
+);
 const viralWiperAeroGlide = anhViral(
   'viral-wiper-aeroglide',
   'wiper-aeroglide.jpg',
@@ -146,6 +154,7 @@ export const IMAGES = {
   /** Bộ ảnh chiến dịch hiện đại, trực quan cho trang chủ & sản phẩm */
   viral: {
     heroRainDrive: viralHeroRainDrive,
+    denDoiDien: viralDenDoiDien,
     wiperAeroGlide: viralWiperAeroGlide,
     cabinFilterF6: viralCabinFilterF6,
     glassPolishVnTok: viralGlassPolishVnTok,
