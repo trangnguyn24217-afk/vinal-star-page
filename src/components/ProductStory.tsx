@@ -1,9 +1,18 @@
 import type { CauChuyen } from '../data/cau-chuyen';
 import { Anh } from './Anh';
+import { LienKet } from './LienKet';
 import { MaskImageReveal } from './MotionPrimitives';
 
 /** Câu chuyện sản phẩm: tình huống trên xe, vì sao xảy ra, sản phẩm giải quyết thế nào. */
-export function ProductStory({ story }: { story: CauChuyen }) {
+export function ProductStory({
+  story,
+  fullPath,
+  onNavigate,
+}: {
+  story: CauChuyen;
+  fullPath?: string;
+  onNavigate: (path: string) => void;
+}) {
   return (
     <section
       id="cau-chuyen"
@@ -39,6 +48,11 @@ export function ProductStory({ story }: { story: CauChuyen }) {
             <p className="mt-4 text-[16px] leading-[1.7] text-[var(--xam-chu)]">
               <span className="font-semibold text-[var(--den)]">Lưu ý:</span> {story.luu_y}
             </p>
+          )}
+          {fullPath && (
+            <LienKet href={fullPath} onNavigate={onNavigate} className="mt-4">
+              Đọc trọn câu chuyện
+            </LienKet>
           )}
         </div>
       </div>

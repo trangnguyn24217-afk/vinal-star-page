@@ -21,6 +21,8 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PolicyPage } from './pages/PolicyPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProductsOverviewPage } from './pages/ProductsOverviewPage';
+import { StoriesPage } from './pages/StoriesPage';
+import { StoryPage } from './pages/StoryPage';
 import { SupportWarrantyPage } from './pages/SupportWarrantyPage';
 import { TechnologyPage } from './pages/TechnologyPage';
 import { VehicleCompatibilityPage } from './pages/VehicleCompatibilityPage';
@@ -196,6 +198,18 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
 
             {resolvedRoute.page === 'technology' && (
               <TechnologyPage breadcrumbs={seo.breadcrumbs} onNavigate={navigate} />
+            )}
+
+            {resolvedRoute.page === 'stories' && (
+              <StoriesPage breadcrumbs={seo.breadcrumbs} onNavigate={navigate} />
+            )}
+
+            {resolvedRoute.page === 'story' && (
+              <StoryPage
+                story={resolvedRoute.story}
+                breadcrumbs={seo.breadcrumbs}
+                onNavigate={navigate}
+              />
             )}
 
             {resolvedRoute.page === 'products' && (

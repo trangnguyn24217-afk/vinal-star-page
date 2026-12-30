@@ -33,6 +33,7 @@ interface PrimaryDrawerItem {
 
 const PRIMARY_DRAWER_ITEMS: PrimaryDrawerItem[] = [
   { id: 'products', label: 'Sản phẩm & Dịch vụ', drawerKey: 'products' },
+  { id: 'real-stories', label: 'Câu chuyện', href: '/cau-chuyen' },
   { id: 'tech', label: 'Công nghệ vật liệu', href: '/cong-nghe' },
   { id: 'dealers', label: 'Điểm bán và đại lý', href: '/dai-ly' },
   { id: 'stories', label: 'Kiến thức chăm xe', href: '/kien-thuc' },
@@ -188,11 +189,12 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
 ];
 
-type TopTabId = 'products' | 'technology' | 'company';
+type TopTabId = 'products' | 'stories' | 'technology' | 'company';
 
-/** 3 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
+/** 4 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
 const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
   { id: 'products', label: 'Sản phẩm & Dịch vụ', href: '/san-pham', drawerKey: 'products' },
+  { id: 'stories', label: 'Câu chuyện', href: '/cau-chuyen' },
   { id: 'technology', label: 'Công nghệ', href: '/cong-nghe' },
   { id: 'company', label: 'Về công ty', href: '/gioi-thieu', drawerKey: 'company' },
 ];
@@ -203,6 +205,9 @@ function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
       currentPath === '/san-pham' ||
       currentPath.startsWith('/san-pham/')
     );
+  }
+  if (tab === 'stories') {
+    return currentPath.startsWith('/cau-chuyen');
   }
   if (tab === 'technology') {
     return currentPath === '/cong-nghe';

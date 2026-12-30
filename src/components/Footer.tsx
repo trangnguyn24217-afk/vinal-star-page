@@ -13,6 +13,7 @@ interface FooterProps {
 
 const BRAND_LINKS = [
   { label: 'Về VINALSTAR', href: '/gioi-thieu' },
+  { label: 'Câu chuyện', href: '/cau-chuyen' },
   { label: 'Công nghệ vật liệu', href: '/cong-nghe' },
   { label: 'Điểm bán và đại lý', href: '/dai-ly' },
   { label: 'Kiến thức chăm xe', href: '/kien-thuc' },

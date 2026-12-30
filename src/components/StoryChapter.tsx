@@ -1,4 +1,5 @@
 import type { Chuong } from '../data/cau-chuyen';
+import { getStoryPathByProduct } from '../data/trang-cau-chuyen';
 import { Anh } from './Anh';
 import { LienKet } from './LienKet';
 import { MaskImageReveal } from './MotionPrimitives';
@@ -13,6 +14,7 @@ interface StoryChapterProps {
 /** Một chương trong ngày: chuyện xảy ra, vì sao, món đồ giải quyết, rồi câu kết. */
 export function StoryChapter({ chapter, imageRight, onNavigate }: StoryChapterProps) {
   const { san_pham: product } = chapter;
+  const storyPath = getStoryPathByProduct(chapter.slug);
   return (
     <li className={`mang mang-${chapter.mang} pb-16 lg:py-24`}>
       <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
@@ -54,7 +56,7 @@ export function StoryChapter({ chapter, imageRight, onNavigate }: StoryChapterPr
                 {product.loi_giai}
               </p>
               <LienKet href={`/san-pham/${chapter.slug}`} onNavigate={onNavigate} className="mt-1">
-                Tìm hiểu thêm
+                Xem sản phẩm
               </LienKet>
             </div>
           </div>
@@ -62,6 +64,11 @@ export function StoryChapter({ chapter, imageRight, onNavigate }: StoryChapterPr
           <p className="mt-7 text-[19px] font-semibold leading-[1.6] md:text-[20px]">
             {chapter.ket}
           </p>
+          {storyPath && (
+            <LienKet href={storyPath} onNavigate={onNavigate} className="mt-2">
+              Đọc trọn câu chuyện
+            </LienKet>
+          )}
         </div>
       </div>
     </li>

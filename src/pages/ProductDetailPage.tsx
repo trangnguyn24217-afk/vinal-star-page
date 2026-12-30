@@ -5,6 +5,7 @@ import { config } from '../config';
 import { useBrandHub } from '../context/BrandHubContext';
 import { getArticlesByProduct } from '../data/articles';
 import { CAU_CHUYEN } from '../data/cau-chuyen';
+import { getStoryPathByProduct } from '../data/trang-cau-chuyen';
 import type { Product } from '../data/products';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { Anh } from '../components/Anh';
@@ -342,7 +343,13 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
         </div>
       </div>
 
-      {story && <ProductStory story={story} />}
+      {story && (
+        <ProductStory
+          story={story}
+          fullPath={getStoryPathByProduct(product.slug)}
+          onNavigate={onNavigate}
+        />
+      )}
 
       {features.length > 0 && (
         <section id="tinh-nang" className="cho-neo mang mang-do nhip" aria-label="Điểm nổi bật">

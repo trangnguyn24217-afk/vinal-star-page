@@ -428,6 +428,10 @@
   }
 
   @media print {
+    .vach-doc {
+      display: none;
+    }
+
     .mang {
       --den: #1c1c1e;
       --do: #b8161b;
@@ -499,6 +503,31 @@
     .luoi-tran > .o-ben.ba-hang {
       grid-row: 1 / span 3;
     }
+  }
+
+  /* Trang câu chuyện: ảnh đầu tràn sát mép trái, mép phải thẳng hàng với nội dung */
+  @media (min-width: 768px) {
+    .anh-dau-chuyen {
+      padding-right: 40px;
+    }
+  }
+
+  @media (min-width: 1248px) {
+    .anh-dau-chuyen {
+      padding-right: calc((100% - 1168px) / 2);
+    }
+  }
+
+  .vach-doc {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 45;
+    width: 100%;
+    height: 4px;
+    background: var(--do);
+    transform-origin: left center;
+    pointer-events: none;
   }
 
   /* Trang chủ: cảnh mở đầu của câu chuyện, ảnh tràn màn hình, lời kể nằm trên phần taplo tối */

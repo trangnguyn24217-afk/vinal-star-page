@@ -4,6 +4,7 @@ import { PRODUCTS, type Product } from '../data/products';
 import { ARTICLES, getArticleBySlug, type Article } from '../data/articles';
 import { INITIAL_BRAND_PRODUCTS, INITIAL_NEWS, findBrandProductBySlug } from '../data/brandHubStore';
 import { POLICY_DOCUMENTS, type PolicyDocument } from '../data/site-data';
+import { TRANG_CAU_CHUYEN, getStoryBySlug, type TrangCauChuyen } from '../data/trang-cau-chuyen';
 import { INITIAL_CAMPAIGNS, type CampaignLandingPage } from '../data/platformData';
 import {
   getProductBySlug,
@@ -16,6 +17,8 @@ export type ResolvedRoute =
   | { page: 'home'; statusCode: 200 }
   | { page: 'about'; statusCode: 200 }
   | { page: 'technology'; statusCode: 200 }
+  | { page: 'stories'; statusCode: 200 }
+  | { page: 'story'; story: TrangCauChuyen; statusCode: 200 }
   | { page: 'products'; statusCode: 200 }
   | { page: 'product-detail'; product: Product; statusCode: 200 }
   | { page: 'compatibility'; statusCode: 200 }
@@ -86,6 +89,7 @@ export function resolveRoute(
   if (path === '/') return { page: 'home', statusCode: 200 };
   if (path === '/gioi-thieu') return { page: 'about', statusCode: 200 };
   if (path === '/cong-nghe') return { page: 'technology', statusCode: 200 };
+  if (path === '/cau-chuyen') return { page: 'stories', statusCode: 200 };
   if (path === '/san-pham') return { page: 'products', statusCode: 200 };
   if (path === '/tra-cuu-xe') return { page: 'compatibility', statusCode: 200 };
   if (path === '/dai-ly') return { page: 'dealers', statusCode: 200 };
@@ -99,6 +103,11 @@ export function resolveRoute(
     const slug = path.slice('/chien-dich/'.length);
     const campaign = campaigns.find((c) => c.slug === slug);
     if (campaign) return { page: 'campaign', campaign, statusCode: 200 };
+  }
+
+  if (path.startsWith('/cau-chuyen/')) {
+    const story = getStoryBySlug(path.slice('/cau-chuyen/'.length));
+    if (story) return { page: 'story', story, statusCode: 200 };
   }
 
   if (path.startsWith('/san-pham/')) {
@@ -359,6 +368,12 @@ export function buildSitemapXml(
     { loc: `${origin}/chinh-sach/bao-mat`, changefreq: 'yearly', priority: '0.5' },
     { loc: `${origin}/chinh-sach/khieu-nai`, changefreq: 'yearly', priority: '0.5' },
     { loc: `${origin}/kien-thuc`, changefreq: 'weekly', priority: '0.7' },
+    { loc: `${origin}/cau-chuyen`, changefreq: 'monthly', priority: '0.8' },
+    ...TRANG_CAU_CHUYEN.map((s) => ({
+      loc: `${origin}/cau-chuyen/${s.slug}`,
+      changefreq: 'monthly',
+      priority: '0.8',
+    })),
     ...campaigns
       .filter((c) => c.active)
       .map((c) => ({
@@ -483,6 +498,43 @@ export function getRouteSeo(
         canonicalUrl: `${origin}/cong-nghe`,
         ogType: 'website',
         ogImage: resolveOgJpgUrl(origin, 'gat-mua'),
+        robots: 'index, follow',
+        breadcrumbs,
+        jsonLdBlocks: [buildBreadcrumbSchema(origin, breadcrumbs)],
+      });
+    }
+
+    case 'stories': {
+      const breadcrumbs: BreadcrumbItem[] = [
+        { label: 'Trang chủ', path: '/' },
+        { label: 'Câu chuyện', path: '/cau-chuyen' },
+      ];
+      return applyOverride({
+        title: 'Câu chuyện trên đường | VINALSTAR',
+        description:
+          'Mùi lạ trong xe, gạt mưa kêu rít, kính lóa ban đêm: những chuyện nhỏ ai lái xe cũng từng gặp, vì sao xảy ra và cách VINALSTAR giải quyết.',
+        canonicalUrl: `${origin}/cau-chuyen`,
+        ogType: 'website',
+        ogImage: defaultOgImage,
+        robots: 'index, follow',
+        breadcrumbs,
+        jsonLdBlocks: [buildBreadcrumbSchema(origin, breadcrumbs)],
+      });
+    }
+
+    case 'story': {
+      const { story } = resolved;
+      const breadcrumbs: BreadcrumbItem[] = [
+        { label: 'Trang chủ', path: '/' },
+        { label: 'Câu chuyện', path: '/cau-chuyen' },
+        { label: story.tieu_de, path: `/cau-chuyen/${story.slug}` },
+      ];
+      return applyOverride({
+        title: `${story.tieu_de} | Câu chuyện VINALSTAR`,
+        description: `${story.nhom}: ${story.tom_tat}`,
+        canonicalUrl: `${origin}/cau-chuyen/${story.slug}`,
+        ogType: 'website',
+        ogImage: defaultOgImage,
         robots: 'index, follow',
         breadcrumbs,
         jsonLdBlocks: [buildBreadcrumbSchema(origin, breadcrumbs)],
