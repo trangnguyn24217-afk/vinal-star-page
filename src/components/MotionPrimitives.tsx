@@ -164,34 +164,23 @@ export function MaskImageReveal({
 }: MaskImageRevealProps) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={VIEWPORT_ONCE}
-        transition={{ duration: MOTION_DURATION.reducedFade, ease: EASE_CURVE }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-
+  // Hai chế độ dùng chung một cấu trúc thẻ để HTML từ máy chủ luôn khớp với trình duyệt.
   return (
     <motion.div
-      initial={{ clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.4 }}
+      initial={
+        prefersReduced ? { opacity: 0 } : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.4 }
+      }
       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
       viewport={VIEWPORT_ONCE}
       transition={{
-        duration: MOTION_DURATION.imageMask,
-        delay,
+        duration: prefersReduced ? MOTION_DURATION.reducedFade : MOTION_DURATION.imageMask,
+        delay: prefersReduced ? 0 : delay,
         ease: EASE_CURVE,
       }}
       className={`overflow-hidden ${className}`}
     >
       <motion.div
-        initial={{ scale: 1.06 }}
+        initial={prefersReduced ? false : { scale: 1.06 }}
         whileInView={{ scale: 1 }}
         viewport={VIEWPORT_ONCE}
         transition={{

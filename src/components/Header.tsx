@@ -198,24 +198,29 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
 ];
 
-function isTopTabActive(
-  currentPath: string,
-  tab: 'products' | 'technology' | 'compatibility' | 'dealers' | 'company'
-): boolean {
+type TopTabId = 'products' | 'technology' | 'company';
+
+/** 3 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
+const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
+  { id: 'products', label: 'Sản phẩm', href: '/san-pham', drawerKey: 'products' },
+  { id: 'technology', label: 'Công nghệ', href: '/cong-nghe' },
+  { id: 'company', label: 'Về công ty', href: '/gioi-thieu', drawerKey: 'company' },
+];
+
+function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
   if (tab === 'products') {
-    return currentPath === '/san-pham' || currentPath.startsWith('/san-pham/');
+    return (
+      currentPath === '/san-pham' ||
+      currentPath.startsWith('/san-pham/') ||
+      currentPath === '/tra-cuu-xe'
+    );
   }
   if (tab === 'technology') {
     return currentPath === '/cong-nghe';
   }
-  if (tab === 'compatibility') {
-    return currentPath === '/tra-cuu-xe';
-  }
-  if (tab === 'dealers') {
-    return currentPath === '/dai-ly';
-  }
   return (
     currentPath === '/gioi-thieu' ||
+    currentPath === '/dai-ly' ||
     currentPath.startsWith('/kien-thuc') ||
     currentPath.startsWith('/tin-tuc') ||
     currentPath.startsWith('/chien-dich/') ||
@@ -322,125 +327,68 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             compact ? 'h-[64px]' : 'h-[70px] lg:h-[82px]'
           }`}
         >
-          {/* Cụm Trái: Logo + 3 Tab tối giản chuẩn Bosch */}
-          <div className="flex h-full items-center gap-10 xl:gap-14">
-            <a
-              href="/"
-              onClick={(e) => handleLinkClick(e, '/')}
-              className="flex shrink-0 items-center"
-              aria-label="VINALSTAR — Về trang chủ"
-            >
-              <img
-                src={IMAGES.brand.logo.src}
-                alt={IMAGES.brand.logo.alt}
-                width={IMAGES.brand.logo.width}
-                height={IMAGES.brand.logo.height}
-                decoding="async"
-                className={`w-auto object-contain transition-transform duration-[180ms] ${
-                  compact ? 'h-8' : 'h-8 lg:h-10'
-                }`}
-              />
-            </a>
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="flex shrink-0 items-center"
+            aria-label="VINALSTAR — Về trang chủ"
+          >
+            <img
+              src={IMAGES.brand.logo.src}
+              alt={IMAGES.brand.logo.alt}
+              width={IMAGES.brand.logo.width}
+              height={IMAGES.brand.logo.height}
+              decoding="async"
+              className={`w-auto object-contain transition-transform duration-[180ms] ${
+                compact ? 'h-8' : 'h-8 lg:h-10'
+              }`}
+            />
+          </a>
 
-            {/* 5 mục điều hướng chính 1 dòng sắc nét chuẩn Bosch Brand Hub */}
+          {/* Cụm phải: 3 mục chính, hotline, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
+          <div className="flex h-full items-center gap-2 sm:gap-4">
             <nav
               aria-label="Điều hướng chính VINALSTAR"
-              className="hidden h-full items-center gap-7 lg:flex xl:gap-9"
+              className="mr-3 hidden h-full items-center gap-8 lg:flex xl:mr-5 xl:gap-10"
             >
-              <button
-                type="button"
-                aria-expanded={drawerOpen && activeRoot === 'products'}
-                data-active={
-                  (drawerOpen && activeRoot === 'products') ||
-                  (!drawerOpen && isTopTabActive(currentPath, 'products'))
-                    ? 'true'
-                    : 'false'
-                }
-                onClick={() => openDrawerAt('products')}
-                className={`nav-link-underline inline-flex h-full items-center whitespace-nowrap text-[15.5px] font-normal tracking-[-0.005em] transition-colors duration-[180ms] ${
-                  (drawerOpen && activeRoot === 'products') ||
-                  (!drawerOpen && isTopTabActive(currentPath, 'products'))
-                    ? 'text-[var(--do)]'
-                    : 'text-[var(--den)] hover:text-[var(--do)]'
-                }`}
-              >
-                Sản phẩm
-              </button>
+              {TOP_TABS.map((tab) => {
+                const { drawerKey } = tab;
+                const isOpenHere = drawerOpen && drawerKey === activeRoot;
+                const isActive = isOpenHere || (!drawerOpen && isTopTabActive(currentPath, tab.id));
+                const className = `nav-link-underline inline-flex h-full items-center whitespace-nowrap text-[16px] transition-colors duration-[180ms] ${
+                  isActive ? 'text-[var(--do)]' : 'text-[var(--den)] hover:text-[var(--do)]'
+                }`;
 
-              <a
-                href="/cong-nghe"
-                onClick={(e) => handleLinkClick(e, '/cong-nghe')}
-                data-active={
-                  !drawerOpen && isTopTabActive(currentPath, 'technology') ? 'true' : 'false'
-                }
-                className={`nav-link-underline inline-flex h-full items-center whitespace-nowrap text-[15.5px] font-normal tracking-[-0.005em] transition-colors duration-[180ms] ${
-                  !drawerOpen && isTopTabActive(currentPath, 'technology')
-                    ? 'text-[var(--do)]'
-                    : 'text-[var(--den)] hover:text-[var(--do)]'
-                }`}
-              >
-                Công nghệ
-              </a>
-
-              <a
-                href="/tra-cuu-xe"
-                onClick={(e) => handleLinkClick(e, '/tra-cuu-xe')}
-                data-active={
-                  !drawerOpen && isTopTabActive(currentPath, 'compatibility') ? 'true' : 'false'
-                }
-                className={`nav-link-underline inline-flex h-full items-center whitespace-nowrap text-[15.5px] font-normal tracking-[-0.005em] transition-colors duration-[180ms] ${
-                  !drawerOpen && isTopTabActive(currentPath, 'compatibility')
-                    ? 'text-[var(--do)]'
-                    : 'text-[var(--den)] hover:text-[var(--do)]'
-                }`}
-              >
-                Tra cứu xe
-              </a>
-
-              <a
-                href="/dai-ly"
-                onClick={(e) => handleLinkClick(e, '/dai-ly')}
-                data-active={
-                  !drawerOpen && isTopTabActive(currentPath, 'dealers') ? 'true' : 'false'
-                }
-                className={`nav-link-underline inline-flex h-full items-center whitespace-nowrap text-[15.5px] font-normal tracking-[-0.005em] transition-colors duration-[180ms] ${
-                  !drawerOpen && isTopTabActive(currentPath, 'dealers')
-                    ? 'text-[var(--do)]'
-                    : 'text-[var(--den)] hover:text-[var(--do)]'
-                }`}
-              >
-                Đại lý
-              </a>
-
-              <button
-                type="button"
-                aria-expanded={drawerOpen && activeRoot === 'company'}
-                data-active={
-                  (drawerOpen && activeRoot === 'company') ||
-                  (!drawerOpen && isTopTabActive(currentPath, 'company'))
-                    ? 'true'
-                    : 'false'
-                }
-                onClick={() => openDrawerAt('company')}
-                className={`nav-link-underline inline-flex h-full items-center whitespace-nowrap text-[15.5px] font-normal tracking-[-0.005em] transition-colors duration-[180ms] ${
-                  (drawerOpen && activeRoot === 'company') ||
-                  (!drawerOpen && isTopTabActive(currentPath, 'company'))
-                    ? 'text-[var(--do)]'
-                    : 'text-[var(--den)] hover:text-[var(--do)]'
-                }`}
-              >
-                Về công ty
-              </button>
+                return drawerKey ? (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-expanded={isOpenHere}
+                    data-active={isActive}
+                    onClick={() => openDrawerAt(drawerKey)}
+                    className={className}
+                  >
+                    {tab.label}
+                  </button>
+                ) : (
+                  <a
+                    key={tab.id}
+                    href={tab.href}
+                    data-active={isActive}
+                    onClick={(e) => handleLinkClick(e, tab.href)}
+                    className={className}
+                  >
+                    {tab.label}
+                  </a>
+                );
+              })}
             </nav>
-          </div>
 
-          {/* Cụm Phải: Tìm kiếm + Hotline tinh gọn + Nút Menu toàn cảnh */}
-          <div className="flex items-center gap-2 sm:gap-4">
             <a
               href={`tel:${config.HOTLINE_RAW}`}
               onClick={() => trackEvent('click_goi', { vi_tri: 'header_hotline' })}
               aria-label={`Gọi Hotline ${config.HOTLINE_DISPLAY}`}
-              className="hidden items-center gap-1.5 text-[14.5px] font-normal text-[var(--xam-chu)] transition-colors duration-[180ms] hover:text-[var(--do)] md:inline-flex"
+              className="hidden items-center gap-1.5 text-[16px] text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)] md:inline-flex"
             >
               <Phone className="h-4 w-4 text-[var(--do)]" strokeWidth={1.75} aria-hidden="true" />
               <span className="tabular-nums">{config.HOTLINE_DISPLAY}</span>

@@ -75,12 +75,13 @@ const anhViral = (slotId, file, width, height, alt) => ({
   fit: 'cover',
 });
 
-const viralHeroRainDrive = anhViral(
+const viralHeroRainDrive = anh(
   'viral-hero-rain-drive',
-  'hero-rain-drive.jpg',
-  1600,
-  900,
-  'Gạt mưa VINALSTAR quét trong kính lái giữa cơn mưa phố đêm hiện đại'
+  'viral/hero-rain-drive',
+  1376,
+  768,
+  'Gạt mưa VINALSTAR quét trong kính lái giữa cơn mưa phố đêm hiện đại',
+  { widths: [960], sizes: '100vw' }
 );
 const viralWiperAeroGlide = anhViral(
   'viral-wiper-aeroglide',

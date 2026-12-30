@@ -8,6 +8,7 @@ import { trackEvent } from '../utils/tracking';
 import { Anh } from '../components/Anh';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ContactBand } from '../components/ContactBand';
+import { DigitalStorySection } from '../components/DigitalStorySection';
 import {
   MaskImageReveal,
   RevealBlock,
@@ -283,6 +284,9 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
           </RevealBlock>
         </div>
       </section>
+
+      {/* Hệ sinh thái số AI & App VINALSTAR */}
+      <DigitalStorySection onNavigate={onNavigate} />
 
       {/* 5. Brand Media Center (Trung tâm Tư liệu Thương hiệu) */}
       <section

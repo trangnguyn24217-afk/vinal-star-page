@@ -199,6 +199,11 @@
     padding-block: clamp(40px, 4.6vw, 66px);
   }
 
+  /* Khoảng thở rộng giữa các phần trên trang chủ */
+  .nhip-rong {
+    padding-block: clamp(36px, 4.6vw, 64px);
+  }
+
   .hero-title {
     font-size: clamp(36px, 4.7vw, 64px);
     line-height: 1.2;
@@ -262,6 +267,82 @@
     /* Trang sản phẩm: cột chữ cao bằng cả ảnh lớn và hàng ảnh nhỏ */
     .luoi-tran > .o-ben.ba-hang {
       grid-row: 1 / span 3;
+    }
+  }
+
+  /* Trang chủ: ảnh mở đầu tràn sát mép trái màn hình, cột phải thẳng mép khung */
+  .san-khau {
+    --le: 20px;
+    display: grid;
+    grid-template-columns: var(--le) minmax(0, 1fr) var(--le);
+    row-gap: 24px;
+  }
+
+  .san-khau-anh {
+    grid-column: 1 / -1;
+  }
+
+  .san-khau-ben {
+    grid-column: 2;
+  }
+
+  .san-khau-chu {
+    padding-inline: var(--le);
+    font-size: clamp(36px, 5.2vw, 76px);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 24px rgba(8, 14, 20, 0.35);
+  }
+
+  .san-khau-chu > span {
+    animation: hienChu 0.9s var(--ease-chuan) 1.25s both;
+  }
+
+  .san-khau-chu > span + span {
+    animation-delay: 1.4s;
+  }
+
+  /* Ảnh mở đầu tiến lại rất chậm, chạy một lần rồi dừng */
+  .anh-troi {
+    animation: anhTroi 14s cubic-bezier(0.2, 0.4, 0.3, 1) both;
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .san-khau-ben {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .san-khau {
+      --le: 40px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .san-khau {
+      --le: max(40px, calc((100% - 1168px) / 2));
+      grid-template-columns: minmax(40px, 1fr) minmax(0, 1168px) minmax(40px, 1fr);
+    }
+
+    .san-khau-anh {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      margin-right: 400px;
+    }
+
+    .san-khau-ben {
+      grid-column: 2;
+      grid-row: 1;
+      margin-left: auto;
+      width: 368px;
+    }
+
+    .san-khau-chu {
+      padding-left: max(40px, calc((100vw - 1168px) / 2));
     }
   }
 
@@ -602,6 +683,26 @@
   }
 }
 
+@keyframes hienChu {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes anhTroi {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @keyframes chayThanh {
   to {
     transform: scaleX(1);
@@ -634,7 +735,9 @@
   }
 
   .hotspot-ripple-ring,
-  .thanh-cho {
+  .thanh-cho,
+  .san-khau-chu > span,
+  .anh-troi {
     animation: none !important;
   }
 
