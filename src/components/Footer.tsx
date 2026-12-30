@@ -98,7 +98,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {[
-            { title: 'Sản phẩm', links: productLinks, className: 'lg:col-span-3' },
+            { title: 'Sản phẩm & Dịch vụ', links: productLinks, className: 'lg:col-span-3' },
             { title: 'Thương hiệu', links: BRAND_LINKS, className: 'lg:col-span-3' },
             { title: 'Hỗ trợ', links: SUPPORT_LINKS, className: 'lg:col-span-2' },
           ].map((group) => (

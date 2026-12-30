@@ -32,7 +32,7 @@ interface PrimaryDrawerItem {
 }
 
 const PRIMARY_DRAWER_ITEMS: PrimaryDrawerItem[] = [
-  { id: 'products', label: 'Sản phẩm', drawerKey: 'products' },
+  { id: 'products', label: 'Sản phẩm & Dịch vụ', drawerKey: 'products' },
   { id: 'tech', label: 'Công nghệ vật liệu', href: '/cong-nghe' },
   { id: 'dealers', label: 'Điểm bán và đại lý', href: '/dai-ly' },
   { id: 'stories', label: 'Kiến thức chăm xe', href: '/kien-thuc' },
@@ -192,7 +192,7 @@ type TopTabId = 'products' | 'technology' | 'company';
 
 /** 3 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
 const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
-  { id: 'products', label: 'Sản phẩm', href: '/san-pham', drawerKey: 'products' },
+  { id: 'products', label: 'Sản phẩm & Dịch vụ', href: '/san-pham', drawerKey: 'products' },
   { id: 'technology', label: 'Công nghệ', href: '/cong-nghe' },
   { id: 'company', label: 'Về công ty', href: '/gioi-thieu', drawerKey: 'company' },
 ];
@@ -491,7 +491,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               {/* Cột 2: Tổng quan & Nhóm giải pháp của nhánh đang chọn */}
               <div className="col-span-4">
                 <p className="border-b border-[var(--xam-nhat)] pb-4 text-[13.5px] font-bold text-[var(--den)]">
-                  {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
+                  {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}
                 </p>
 
                 <ul>
@@ -667,7 +667,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     <span>Quay lại menu chính</span>
                   </button>
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
-                    {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
+                    {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}
                   </p>
                   <ul className="divide-y divide-[var(--xam-nhat)] border-b border-[var(--xam-nhat)]">
                     <li>
@@ -727,7 +727,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>
-                      {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
+                      {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}
                     </span>
                   </button>
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
