@@ -179,6 +179,7 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--trang)] text-[var(--den)]">
+      <div aria-hidden="true" className="vach-thuong-hieu" />
       <Header currentPath={locationState.pathname} onNavigate={navigate} />
 
       <main id="noi-dung-chinh" className="flex-1">

@@ -10,7 +10,6 @@ import type { Product } from '../data/products';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { Anh } from '../components/Anh';
 import { ArticleCard } from '../components/ArticleCard';
-import { Breadcrumb } from '../components/Breadcrumb';
 import { ContactBand } from '../components/ContactBand';
 import { CustomerReviews } from '../components/CustomerReviews';
 import { LienKet } from '../components/LienKet';
@@ -27,6 +26,7 @@ import {
   JumpLinks,
   MoreList,
   SpecRows,
+  SubBar,
   cutoutFit,
   keepCodesTogether,
 } from '../components/ToiGian';
@@ -151,9 +151,9 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
   return (
     <div className="bg-[var(--trang)]">
       {/* Ảnh, tên, mô tả ngắn và nút mua */}
-      <section className="mang mang-than pb-12 pt-6 md:pb-20 md:pt-8">
+      <section className="mang mang-suong pb-12 md:pb-16">
+        <SubBar breadcrumbs={breadcrumbs} onNavigate={onNavigate} />
         <div className="khung">
-          <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
           <div className="mt-6 grid grid-cols-1 gap-8 md:mt-8 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
               <div
@@ -322,7 +322,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
       </section>
 
       {/* Thanh mục dính trên đầu khi cuộn */}
-      <div className="thanh-dinh mang mang-dam">
+      <div className="thanh-dinh">
         <div className="khung flex items-center justify-between gap-6">
           <JumpLinks
             label={`Các phần trong trang ${product.ten_nhom}`}
@@ -373,7 +373,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
           <SpecRows rows={specs.map((r) => ({ label: r.nhan, value: r.gia_tri }))} />
         </InfoRow>
         {product.cong_nghe_tom_tat && (
-          <InfoRow mang="chi" title="Vật liệu và cấu trúc">
+          <InfoRow mang="thep" title="Vật liệu và cấu trúc">
             <p className="max-w-[68ch] text-[17px] leading-[1.7]">{product.cong_nghe_tom_tat}</p>
             <LienKet href="/cong-nghe" onNavigate={onNavigate} className="mt-2">
               Tìm hiểu các vật liệu VINALSTAR
@@ -381,7 +381,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
           </InfoRow>
         )}
         {product.tuong_thich_ghi_chu && (
-          <InfoRow mang="thep" title="Phạm vi sử dụng">
+          <InfoRow mang="suong" title="Phạm vi sử dụng">
             <p className="max-w-[68ch] text-[17px] leading-[1.7]">{product.tuong_thich_ghi_chu}</p>
             <LienKet href="/ho-tro" onNavigate={onNavigate} className="mt-2">
               Hỗ trợ lắp đặt và bảo hành
@@ -479,7 +479,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
           </InfoRow>
         )}
         {product.hoi_dap.length > 0 && (
-          <InfoRow mang="chi" id="hoi-dap" title="Câu hỏi thường gặp">
+          <InfoRow mang="thep" id="hoi-dap" title="Câu hỏi thường gặp">
             <MoreList items={product.hoi_dap.map((q) => ({ title: q.hoi, content: q.dap }))} />
           </InfoRow>
         )}
@@ -489,7 +489,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
       <CustomerReviews productSlug={articleLookupSlug} />
 
       {relatedArticles.length > 0 && (
-        <section aria-labelledby="bai-huong-dan" className="mang mang-thep nhip">
+        <section aria-labelledby="bai-huong-dan" className="mang mang-suong nhip">
           <div className="khung">
             <h2 id="bai-huong-dan">Hướng dẫn liên quan</h2>
             <div className="mt-9 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -501,7 +501,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
         </section>
       )}
 
-      <section aria-labelledby="san-pham-khac" className="mang mang-suong nhip">
+      <section aria-labelledby="san-pham-khac" className="mang mang-thep nhip">
         <div className="khung">
           <h2 id="san-pham-khac">Sản phẩm khác</h2>
           <div className="mt-9 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

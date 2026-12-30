@@ -30,7 +30,7 @@ export function ProductHotspotExplorer({
   if (!hotspots.length) return null;
 
   return (
-    <section aria-labelledby="cau-tao" className="mang mang-thep nhip">
+    <section aria-labelledby="cau-tao" className="mang mang-suong nhip">
       <div className="khung">
         <SectionHeading id="cau-tao" title="Cấu tạo" />
 

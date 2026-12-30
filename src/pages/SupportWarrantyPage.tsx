@@ -89,7 +89,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="do"
+        kicker="Chúng tôi có thể giúp gì cho bạn?"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Hỗ trợ và bảo hành"
@@ -105,7 +105,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
         </a>
       </PageIntro>
 
-      <div className="thanh-dinh mang mang-than">
+      <div className="thanh-dinh">
         <div className="khung">
           <JumpLinks
             label="Các phần trong trang hỗ trợ"
@@ -142,7 +142,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
           />
         </InfoRow>
 
-        <InfoRow mang="chi" id="tro-ly-bao-hanh" title="Bảo hành và đổi trả">
+        <InfoRow mang="thep" id="tro-ly-bao-hanh" title="Bảo hành và đổi trả">
           <MoreList
             items={WARRANTY_CASES.map((c, i) => ({
               title: c.title,
@@ -163,7 +163,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
           />
         </InfoRow>
 
-        <InfoRow mang="thep" id="chinh-sach-ho-tro" title="Chính sách">
+        <InfoRow mang="suong" id="chinh-sach-ho-tro" title="Chính sách">
           <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {POLICIES.map((p) => (
               <LienKet key={p.href} href={p.href} onNavigate={onNavigate}>

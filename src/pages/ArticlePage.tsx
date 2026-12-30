@@ -2,7 +2,7 @@ import { TriangleAlert } from 'lucide-react';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { Anh } from '../components/Anh';
 import { ArticleCard } from '../components/ArticleCard';
-import { Breadcrumb } from '../components/Breadcrumb';
+import { SubBar } from '../components/ToiGian';
 import { LienKet } from '../components/LienKet';
 import { SectionHeading } from '../components/MotionPrimitives';
 import { useBrandHub } from '../context/BrandHubContext';
@@ -40,7 +40,7 @@ function Block({ block }: { block: ArticleBlock }) {
       );
     case 'luuy':
       return (
-        <p className="flex gap-3.5 border-t-2 border-[var(--do)] giay p-5 md:p-6">
+        <p className="flex gap-3.5 border-t-2 border-[var(--do)] mang mang-thep p-5 md:p-6">
           <TriangleAlert className="mt-1 h-5 w-5 shrink-0 text-[var(--do)]" aria-hidden="true" />
           <span>{block.chu}</span>
         </p>
@@ -64,9 +64,9 @@ export function ArticlePage({ article, breadcrumbs, onNavigate }: ArticlePagePro
   return (
     <div className="bg-[var(--trang)]">
       <article>
-        <header className="mang mang-dam">
-          <div className="khung pb-14 pt-6 md:pb-20 md:pt-8">
-            <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
+        <header className="mang mang-suong">
+          <SubBar breadcrumbs={breadcrumbs} onNavigate={onNavigate} />
+          <div className="khung pb-2">
             <h1 className="mt-8 max-w-[22em] text-[clamp(30px,3.7vw,48px)] md:mt-12">
               {article.tieu_de}
             </h1>
@@ -149,7 +149,7 @@ export function ArticlePage({ article, breadcrumbs, onNavigate }: ArticlePagePro
         </div>
       </article>
 
-      <section aria-labelledby="bai-khac" className="mang mang-chi nhip">
+      <section aria-labelledby="bai-khac" className="mang mang-thep nhip">
         <div className="khung">
           <SectionHeading id="bai-khac" title="Đọc thêm" />
           <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-9 md:grid-cols-3">

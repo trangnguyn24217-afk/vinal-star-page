@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ExternalLink, Menu, Phone, Search, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Menu, Search, X } from 'lucide-react';
 import { config } from '../config';
 import { IMAGES } from '../data/images';
 import { EASE_CURVE, MOTION_DURATION, isHeaderCompact } from '../utils/motionLogic';
@@ -189,31 +189,25 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
 ];
 
-type TopTabId = 'products' | 'stories' | 'technology' | 'company';
+type TopTabId = 'products' | 'stories' | 'company';
 
-/** 4 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
+/** 3 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
 const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
   { id: 'products', label: 'Sản phẩm & Dịch vụ', href: '/san-pham', drawerKey: 'products' },
   { id: 'stories', label: 'Câu chuyện', href: '/cau-chuyen' },
-  { id: 'technology', label: 'Công nghệ', href: '/cong-nghe' },
   { id: 'company', label: 'Về công ty', href: '/gioi-thieu', drawerKey: 'company' },
 ];
 
 function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
   if (tab === 'products') {
-    return (
-      currentPath === '/san-pham' ||
-      currentPath.startsWith('/san-pham/')
-    );
+    return currentPath === '/san-pham' || currentPath.startsWith('/san-pham/');
   }
   if (tab === 'stories') {
     return currentPath.startsWith('/cau-chuyen');
   }
-  if (tab === 'technology') {
-    return currentPath === '/cong-nghe';
-  }
   return (
     currentPath === '/gioi-thieu' ||
+    currentPath === '/cong-nghe' ||
     currentPath === '/dai-ly' ||
     currentPath.startsWith('/kien-thuc') ||
     currentPath.startsWith('/tin-tuc') ||
@@ -311,14 +305,14 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 border-b border-[var(--xam-nhat)] bg-[var(--trang)] transition-shadow duration-[200ms] ${
-        compact ? 'shadow-[0_4px_18px_rgba(32,33,36,0.05)]' : ''
+      className={`sticky top-0 z-40 bg-[var(--trang)] transition-shadow duration-[200ms] ${
+        compact ? 'shadow-[0_2px_10px_rgba(32,33,36,0.14)]' : ''
       }`}
     >
       <div className="khung">
         <div
           className={`flex items-center justify-between gap-6 transition-[height] duration-[180ms] ${
-            compact ? 'h-[64px]' : 'h-[70px] lg:h-[82px]'
+            compact ? 'h-[64px]' : 'h-[70px] lg:h-[92px]'
           }`}
         >
           <a
@@ -339,11 +333,11 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             />
           </a>
 
-          {/* Cụm phải: 3 mục chính, hotline, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
+          {/* Cụm phải: 3 mục chính, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
           <div className="flex h-full items-center gap-2 sm:gap-4">
             <nav
               aria-label="Điều hướng chính VINALSTAR"
-              className="mr-3 hidden h-full items-center gap-8 lg:flex xl:mr-5 xl:gap-10"
+              className={`mr-3 hidden h-full items-center gap-9 lg:flex ${drawerOpen ? 'lg:hidden' : ''}`}
             >
               {TOP_TABS.map((tab) => {
                 const { drawerKey } = tab;
@@ -379,23 +373,13 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             </nav>
 
             <a
-              href={`tel:${config.HOTLINE_RAW}`}
-              onClick={() => trackEvent('click_goi', { vi_tri: 'header_hotline' })}
-              aria-label={`Gọi Hotline ${config.HOTLINE_DISPLAY}`}
-              className="hidden min-h-[44px] items-center gap-1.5 text-[16px] text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)] md:inline-flex"
-            >
-              <Phone className="h-4 w-4 text-[var(--do)]" strokeWidth={1.75} aria-hidden="true" />
-              <span className="tabular-nums">{config.HOTLINE_DISPLAY}</span>
-            </a>
-
-            <a
               href="/san-pham"
               onClick={(e) => handleLinkClick(e, '/san-pham')}
               aria-label="Tìm kiếm sản phẩm"
               title="Tìm kiếm"
-              className="inline-flex h-10 w-10 items-center justify-center text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
+              className="inline-flex h-11 w-11 items-center justify-center text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
             >
-              <Search className="h-[19px] w-[19px]" strokeWidth={1.65} aria-hidden="true" />
+              <Search className="h-[22px] w-[22px]" strokeWidth={1.4} aria-hidden="true" />
             </a>
 
             <button
@@ -403,18 +387,12 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               onClick={toggleFullMenu}
               aria-expanded={drawerOpen}
               aria-label={drawerOpen ? 'Đóng danh mục điều hướng' : 'Mở danh mục điều hướng'}
-              className="inline-flex h-10 items-center gap-2 px-2 text-[15px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
             >
               {drawerOpen ? (
-                <>
-                  <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="hidden sm:inline">Đóng</span>
-                </>
+                <X className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />
               ) : (
-                <>
-                  <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="hidden sm:inline">Menu</span>
-                </>
+                <Menu className="h-6 w-6" strokeWidth={1.4} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -430,13 +408,13 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: MOTION_DURATION.hover, ease: EASE_CURVE }}
-            className="absolute inset-x-0 top-full z-50 border-b border-[#dcdfe3] bg-[var(--trang)] shadow-[0_28px_56px_rgba(32,33,36,0.10)]"
+            className="absolute inset-x-0 top-full z-50 bg-[var(--trang)] shadow-[0_28px_56px_rgba(32,33,36,0.10)]"
           >
             {/* DESKTOP 3-COLUMN DRILL-DOWN */}
-            <div className="khung hidden py-10 lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16">
+            <div className="cao-day hidden w-full max-w-[1420px] overflow-y-auto px-8 pb-10 pt-2 lg:grid lg:grid-cols-12 lg:gap-16">
               {/* Cột 1: Mục lục chính bên trái */}
               <div className="col-span-4">
-                <ul className="border-t border-[var(--xam-nhat)]">
+                <ul>
                   {PRIMARY_DRAWER_ITEMS.map((item) => {
                     const isActiveBranch = item.drawerKey && item.drawerKey === activeRoot;
                     if (item.drawerKey) {
@@ -457,7 +435,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                                 targetRoot === 'products' ? 'gat-mua' : 'chinh-sach'
                               );
                             }}
-                            className={`flex min-h-[56px] w-full items-center justify-between text-left text-[17px] font-normal transition-colors duration-[180ms] ${
+                            className={`flex min-h-[72px] w-full items-center justify-between text-left text-[20px] font-normal transition-colors duration-[180ms] ${
                               isActiveBranch
                                 ? 'border-b-[2px] border-[var(--do)] text-[var(--do)]'
                                 : 'border-b border-[var(--xam-nhat)] text-[var(--den)] hover:text-[var(--do)]'
@@ -479,7 +457,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                         <a
                           href={item.href!}
                           onClick={(e) => handleLinkClick(e, item.href!)}
-                          className={`flex min-h-[56px] items-center border-b border-[var(--xam-nhat)] text-[17px] font-normal transition-colors duration-[180ms] ${
+                          className={`flex min-h-[72px] items-center border-b border-[var(--xam-nhat)] text-[20px] font-normal transition-colors duration-[180ms] ${
                             currentPath === item.href
                               ? 'text-[var(--do)]'
                               : 'text-[var(--den)] hover:text-[var(--do)]'
@@ -495,7 +473,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
               {/* Cột 2: Tổng quan & Nhóm giải pháp của nhánh đang chọn */}
               <div className="col-span-4">
-                <p className="border-b border-[var(--xam-nhat)] pb-4 text-[13.5px] font-bold text-[var(--den)]">
+                <p className="flex min-h-[72px] items-center border-b border-[var(--xam-nhat)] text-[15px] font-bold text-[var(--den)]">
                   {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}
                 </p>
 
@@ -504,12 +482,9 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     <a
                       href={activeRoot === 'products' ? '/san-pham' : '/gioi-thieu'}
                       onClick={(e) =>
-                        handleLinkClick(
-                          e,
-                          activeRoot === 'products' ? '/san-pham' : '/gioi-thieu'
-                        )
+                        handleLinkClick(e, activeRoot === 'products' ? '/san-pham' : '/gioi-thieu')
                       }
-                      className="flex min-h-[56px] items-center border-b border-[var(--xam-nhat)] text-[16.5px] font-normal text-[var(--do)] transition-colors duration-[180ms] hover:text-[var(--do-dam)]"
+                      className="flex min-h-[64px] items-center border-b border-[var(--xam-nhat)] text-[17px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
                     >
                       Tổng quan
                     </a>
@@ -527,7 +502,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                             onMouseEnter={() => setActiveSubGroupId(sub.id)}
                             onFocus={() => setActiveSubGroupId(sub.id)}
                             onClick={() => setActiveSubGroupId(sub.id)}
-                            className={`flex min-h-[56px] w-full items-center justify-between text-left text-[16.5px] font-normal transition-colors duration-[180ms] ${
+                            className={`flex min-h-[64px] w-full items-center justify-between text-left text-[17px] font-normal transition-colors duration-[180ms] ${
                               isSubActive
                                 ? 'border-b-[2px] border-[var(--do)] text-[var(--do)]'
                                 : 'border-b border-[var(--xam-nhat)] text-[var(--den)] hover:text-[var(--do)]'
@@ -549,7 +524,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                         <a
                           href={sub.href!}
                           onClick={(e) => handleLinkClick(e, sub.href!)}
-                          className="flex min-h-[56px] items-center border-b border-[var(--xam-nhat)] text-[16.5px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
+                          className="flex min-h-[64px] items-center border-b border-[var(--xam-nhat)] text-[17px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
                         >
                           {sub.label}
                         </a>
@@ -563,7 +538,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               <div className="col-span-4">
                 {activeSubGroup && activeSubGroup.children && (
                   <div>
-                    <p className="border-b border-[var(--xam-nhat)] pb-4 text-[13.5px] font-bold text-[var(--den)]">
+                    <p className="flex min-h-[72px] items-center border-b border-[var(--xam-nhat)] text-[15px] font-bold text-[var(--den)]">
                       {activeSubGroup.label}
                     </p>
                     <ul>
@@ -731,9 +706,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     className="flex min-h-[48px] items-center gap-1.5 text-[14.5px] font-semibold text-[var(--xam-chu)]"
                   >
                     <ChevronLeft className="h-4 w-4" />
-                    <span>
-                      {activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}
-                    </span>
+                    <span>{activeRoot === 'products' ? 'Sản phẩm & Dịch vụ' : 'Về công ty'}</span>
                   </button>
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
                     {activeSubGroup.label}

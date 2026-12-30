@@ -25,13 +25,13 @@ export function NewsPage({ breadcrumbs, onNavigate }: NewsPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="dam"
+        kicker="VINALSTAR"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Tin tức VINALSTAR"
         description="Thông báo về sản phẩm mới, thông số kỹ thuật và hoạt động của thương hiệu."
       />
-      <section className="mang mang-thep pb-20 pt-10 md:pb-28 md:pt-14" aria-label="Danh sách tin">
+      <section className="mang mang-suong pb-12 md:pb-16" aria-label="Danh sách tin">
         <div className="khung">
           {tags.length > 1 && (
             <TextTabs

@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { config } from '../config';
 import { useBrandHub } from '../context/BrandHubContext';
 import type { Product } from '../data/products';
 import { getProductPath } from '../utils/catalogueLogic';
 import type { BreadcrumbItem } from '../utils/siteLogic';
+import { trackEvent } from '../utils/tracking';
 import { Anh } from './Anh';
 import { Breadcrumb } from './Breadcrumb';
 
@@ -12,32 +15,57 @@ export type Mang = 'do' | 'dam' | 'than' | 'chi' | 'thep' | 'suong';
 
 /* Bộ khung dùng chung cho mọi trang con: đầu trang, hàng thông tin, bảng thông số, mục mở ra. */
 
+/** Hàng nhỏ dưới thanh đầu trang: đường dẫn bên trái, hotline bên phải. */
+export function SubBar({
+  breadcrumbs,
+  onNavigate,
+}: {
+  breadcrumbs?: BreadcrumbItem[];
+  onNavigate: (path: string) => void;
+}) {
+  return (
+    <div className="khung flex min-h-[44px] items-start justify-between gap-6 pt-4 md:pt-5">
+      <div className="min-w-0">
+        {breadcrumbs && <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />}
+      </div>
+      <a
+        href={`tel:${config.HOTLINE_RAW}`}
+        onClick={() => trackEvent('click_goi', { vi_tri: 'dau_trang' })}
+        className="hidden min-h-[40px] shrink-0 items-center text-[16px] font-bold tabular-nums hover:text-[var(--do)] md:inline-flex"
+      >
+        Hotline {config.HOTLINE_DISPLAY}
+      </a>
+    </div>
+  );
+}
+
 interface PageIntroProps {
   breadcrumbs: BreadcrumbItem[];
   onNavigate: (path: string) => void;
+  /** Dòng nhỏ phía trên tiêu đề */
+  kicker?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
-  /** Màu nền của phần mở đầu */
-  mang?: Mang;
 }
 
-/** Phần mở đầu của trang con: đường dẫn, tiêu đề, một đoạn giới thiệu. */
+/** Phần mở đầu của trang con: đường dẫn, dòng dẫn nhỏ, tiêu đề lớn, một đoạn giới thiệu. */
 export function PageIntro({
   breadcrumbs,
   onNavigate,
+  kicker,
   title,
   description,
   children,
-  mang = 'do',
 }: PageIntroProps) {
   return (
-    <header className={`mang mang-${mang}`}>
-      <div className="khung pb-14 pt-6 md:pb-20 md:pt-8">
-        <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
-        <h1 className="mt-8 max-w-[18em] md:mt-12">{title}</h1>
+    <header>
+      <SubBar breadcrumbs={breadcrumbs} onNavigate={onNavigate} />
+      <div className="khung pb-9 pt-7 md:pb-14 md:pt-12">
+        {kicker && <p className="mb-2 text-[17px]">{kicker}</p>}
+        <h1 className="max-w-[17em]">{title}</h1>
         {description && (
-          <p className="mt-5 max-w-[62ch] text-[18px] leading-[1.7] text-[var(--xam-chu)]">
+          <p className="mt-5 max-w-[66ch] text-[18px] leading-[1.65] md:mt-6 md:text-[20px]">
             {description}
           </p>
         )}
@@ -58,7 +86,7 @@ interface InfoRowProps {
   mang?: Mang;
 }
 
-/** Một mục thông tin: mảng nền tràn màn hình, tên mục bên trái, nội dung bên phải. */
+/** Một mục thông tin: tiêu đề lớn ở trên, nội dung bên dưới. */
 export function InfoRow({
   id,
   title,
@@ -68,12 +96,10 @@ export function InfoRow({
   mang = 'suong',
 }: InfoRowProps) {
   return (
-    <section id={id} className={`hang-thong-tin mang mang-${mang} py-12 md:py-[72px] ${className}`}>
-      <div className="khung grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
-        <Heading className="text-[25px] leading-[1.3] md:text-[30px] lg:col-span-4">
-          {title}
-        </Heading>
-        <div className="min-w-0 lg:col-span-8">{children}</div>
+    <section id={id} className={`hang-thong-tin mang mang-${mang} nhip ${className}`}>
+      <div className="khung">
+        <Heading>{title}</Heading>
+        <div className="mt-6 md:mt-8">{children}</div>
       </div>
     </section>
   );
@@ -137,14 +163,14 @@ export interface MoreItem {
 export function MoreList({ items, className = '' }: { items: MoreItem[]; className?: string }) {
   return (
     <div
-      className={`divide-y [.hang-thong-tin_&]:border-t-0 lg:[.hang-thong-tin_&]:-mt-3.5 divide-[var(--xam-nhat)] border-y border-[var(--xam-nhat)] ${className}`}
+      className={`divide-y divide-[var(--xam-input)] border-y border-[var(--xam-input)] ${className}`}
     >
       {items.map((item) => (
         <details key={item.title} open={item.open} className="group">
           <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-semibold leading-[1.45] transition-colors duration-[180ms] hover:text-[var(--do)] [&::-webkit-details-marker]:hidden">
             <span>{item.title}</span>
-            <Plus
-              className="h-5 w-5 shrink-0 text-[var(--do)] transition-transform duration-[250ms] group-open:rotate-45"
+            <ChevronDown
+              className="h-5 w-5 shrink-0 transition-transform duration-[250ms] group-open:rotate-180"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -181,18 +207,44 @@ interface JumpLinksProps {
 
 /** Hàng liên kết nhảy nhanh. Trên điện thoại thì vuốt ngang. */
 export function JumpLinks({ label, items, className = '' }: JumpLinksProps) {
+  const [activeId, setActiveId] = useState('');
+  const ids = items.map((item) => item.id).join(' ');
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    // Mục nào đang nằm ngang phần trên màn hình thì ô của mục đó sáng lên.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const { id } = entry.target;
+          if (entry.isIntersecting) setActiveId(id);
+          else setActiveId((current) => (current === id ? '' : current));
+        }
+      },
+      { rootMargin: '-160px 0px -78% 0px' }
+    );
+    for (const id of ids.split(' ')) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [ids]);
+
   return (
     <nav aria-label={label} className={`thanh-muc vuot-mep overflow-x-auto ${className}`}>
-      <ul className="flex gap-7 whitespace-nowrap">
+      <ul className="flex whitespace-nowrap">
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
+              aria-current={item.id === activeId ? 'location' : undefined}
               onClick={(e) => {
                 e.preventDefault();
                 scrollToId(item.id);
               }}
-              className="nav-link-underline inline-flex min-h-[52px] items-center text-[16px] text-[var(--xam-chu)] transition-colors duration-[180ms] hover:text-[var(--den)]"
+              className={`inline-flex min-h-[60px] items-center px-4 text-[16px] transition-colors duration-[180ms] hover:text-[var(--do)] ${
+                item.id === activeId ? 'bg-[#eeeff1] text-[var(--do)]' : ''
+              }`}
             >
               {item.label}
             </a>
@@ -227,10 +279,10 @@ export function TextTabs({ label, items, value, onChange }: TextTabsProps) {
             aria-selected={item.key === value}
             data-active={item.key === value}
             onClick={() => onChange(item.key)}
-            className={`nav-link-underline min-h-[52px] text-[16px] transition-colors duration-[180ms] ${
+            className={`min-h-[60px] px-4 text-[16px] transition-colors duration-[180ms] ${
               item.key === value
-                ? 'font-semibold text-[var(--den)]'
-                : 'text-[var(--xam-chu)] hover:text-[var(--den)]'
+                ? 'bg-[#eeeff1] text-[var(--do)]'
+                : 'text-[var(--den)] hover:text-[var(--do)]'
             }`}
           >
             {item.label}

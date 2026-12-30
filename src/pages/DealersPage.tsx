@@ -86,7 +86,7 @@ export function DealersPage({ breadcrumbs, onNavigate }: DealersPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="dam"
+        kicker="Về công ty"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Điểm bán và hợp tác đại lý"
@@ -235,7 +235,7 @@ export function DealersPage({ breadcrumbs, onNavigate }: DealersPageProps) {
       </section>
 
       <div>
-        <InfoRow mang="than" title="Quyền lợi khi làm đại lý">
+        <InfoRow mang="thep" title="Quyền lợi khi làm đại lý">
           <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
             {B2B_BENEFITS.map((b) => (
               <div key={b.title}>

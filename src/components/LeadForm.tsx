@@ -176,7 +176,7 @@ export function LeadForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="giay space-y-6 p-5 sm:p-7 md:p-9">
+    <form onSubmit={handleSubmit} noValidate className="giay max-w-[880px] space-y-6 p-5 sm:p-7 md:p-9">
       <div className="sr-only" aria-hidden="true">
         <label htmlFor={`${idPrefix}-website`}>Không điền vào ô này</label>
         <input

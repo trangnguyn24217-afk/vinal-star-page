@@ -36,7 +36,7 @@ export function CampaignLandingPage({
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="dam"
+        kicker="Kiến thức chăm xe"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title={campaign.title}
@@ -95,7 +95,7 @@ export function CampaignLandingPage({
       )}
 
       {featuredArticles.length > 0 && (
-        <section aria-labelledby="tai-lieu-chien-dich" className="mang mang-chi nhip">
+        <section aria-labelledby="tai-lieu-chien-dich" className="mang mang-suong nhip">
           <div className="khung">
             <h2 id="tai-lieu-chien-dich">Hướng dẫn tự làm</h2>
             <div className="mt-9 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">

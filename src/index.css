@@ -141,15 +141,15 @@
   }
 
   h1 {
-    font-size: clamp(32px, 3.9vw, 54px);
+    font-size: clamp(34px, 4.7vw, 64px);
     line-height: 1.2;
     font-weight: 700;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.008em;
   }
 
   h2 {
-    font-size: clamp(26px, 2.6vw, 36px);
-    line-height: 1.25;
+    font-size: clamp(27px, 2.95vw, 40px);
+    line-height: 1.3;
     font-weight: 700;
     letter-spacing: -0.008em;
   }
@@ -279,8 +279,15 @@
     max-height: calc(100dvh - 126px);
   }
 
+  /* Bảng menu máy tính trải kín phần màn hình còn lại */
+  .cao-day {
+    height: calc(100vh - 92px);
+  }
+
   /* Thanh mục dính dưới thanh đầu trang; điện thoại nằm ngang thì thả ra cho rộng chỗ đọc */
   .thanh-dinh {
+    background: var(--trang);
+    box-shadow: 0 1px 0 var(--xam-nhat), 0 -1px 0 var(--xam-nhat);
     position: sticky;
     top: 64px;
     z-index: 30;
@@ -294,7 +301,7 @@
 
   /* Khoảng thở giữa các phần */
   .nhip {
-    padding-block: clamp(48px, 6vw, 88px);
+    padding-block: clamp(36px, 4.7vw, 64px);
   }
 
   /* Nhảy tới một phần thì chừa chỗ cho thanh đầu trang và thanh mục */
@@ -343,7 +350,7 @@
    * Mỗi mảng đổi luôn màu chữ, đường kẻ, liên kết và nút bên trong.
    *   mang-do    đỏ cánh chim      mang-dam   đỏ đậm
    *   mang-than  đen graphite      mang-chi   xám chì
-   *   mang-thep  thép              mang-suong thép sáng
+   *   mang-thep  xám thép nhạt     mang-suong trắng
    * ------------------------------------------------------------------ */
   .mang {
     color: var(--den);
@@ -389,20 +396,15 @@
   }
 
   .mang-thep {
-    --do: #7e0c10;
-    --do-dam: #4f0609;
-    --xam-chu: #2f2f32;
-    --xam: #3a3a3d;
-    --xam-nhat: #8e8f94;
-    background: linear-gradient(120deg, #cbccd0 0%, #b4b4b7 55%, #a9aaae 100%);
-  }
-
-  .mang-suong {
     --do: #a81318;
     --xam-chu: #434347;
     --xam: #55555a;
-    --xam-nhat: #bfc0c4;
-    background: #e1e2e5;
+    --xam-nhat: #c6c8cc;
+    background: #eeeff1;
+  }
+
+  .mang-suong {
+    background: var(--trang);
   }
 
   /* Ô nhập, khung ảnh và thẻ nền sáng nằm trong mảng màu thì trở về chữ đậm trên nền sáng */
@@ -441,11 +443,6 @@
     }
   }
 
-  /* Khoảng thở rộng giữa các phần trên trang chủ */
-  .nhip-rong {
-    padding-block: clamp(36px, 4.6vw, 64px);
-  }
-
   /* Lưới có ảnh tràn sát mép trái màn hình, cột chữ vẫn thẳng hàng với khung */
   .luoi-tran {
     display: grid;
@@ -470,7 +467,7 @@
 
   @media (min-width: 1024px) {
     .luoi-tran {
-      grid-template-columns: minmax(40px, 1fr) minmax(0, 740px) minmax(0, 392px) minmax(40px, 1fr);
+      grid-template-columns: minmax(40px, 1fr) minmax(0, 776px) minmax(0, 392px) minmax(40px, 1fr);
       grid-template-rows: auto auto 1fr;
       column-gap: 0;
       row-gap: 12px;
@@ -530,75 +527,85 @@
     pointer-events: none;
   }
 
-  /* Trang chủ: cảnh mở đầu của câu chuyện, ảnh tràn màn hình, lời kể nằm trên phần taplo tối */
-  .mo-dau {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    min-height: 560px;
-    min-height: max(520px, calc(100vh - 150px));
-    min-height: max(520px, calc(100svh - 150px));
-    background: #0d0e10;
-    color: #fff;
+  /* Trang chủ: ảnh mở đầu và lời dẫn đặt thẳng trên ảnh */
+  .anh-mo-dau {
+    aspect-ratio: 4 / 3;
   }
 
-  .mo-dau-anh,
-  .mo-dau-toi {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .chu-tren-anh {
     width: 100%;
-    height: 100%;
+    padding: 0 20px 22px;
+    text-shadow: 0 2px 24px rgba(8, 10, 12, 0.45);
   }
 
-  .mo-dau-anh {
-    object-fit: cover;
-    object-position: 52% 50%;
-    animation: anhTroi 14s cubic-bezier(0.2, 0.4, 0.3, 1) both;
+  .chu-nho {
+    font-size: clamp(20px, 5.2vw, 30px);
+    line-height: 1.3;
   }
 
-  .mo-dau-toi {
-    background: linear-gradient(to top, rgba(8, 9, 11, 0.94) 0%, rgba(8, 9, 11, 0.78) 34%, rgba(8, 9, 11, 0) 78%);
+  .chu-lon {
+    font-size: clamp(46px, 13.6vw, 84px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
 
-  .mo-dau-chu {
-    position: relative;
-    width: 100%;
-    padding-top: 180px;
-    padding-bottom: 40px;
-  }
-
-  .mo-dau h1 {
-    color: #fff;
-    font-size: clamp(25px, 8vw, 38px);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-
-  /* Ảnh trong câu chuyện tràn hết bề ngang điện thoại */
-  @media (max-width: 767px) {
-    .vuot-mep-dien-thoai {
-      margin-left: -20px;
-      margin-right: -20px;
-    }
-  }
-
-  @media (max-width: 359px) {
-    .vuot-mep-dien-thoai {
-      margin-left: -16px;
-      margin-right: -16px;
+  @media (min-width: 640px) {
+    .anh-mo-dau {
+      aspect-ratio: 16 / 9;
     }
   }
 
   @media (min-width: 768px) {
-    .mo-dau-chu {
-      padding-bottom: 64px;
+    .chu-tren-anh {
+      padding: 0 40px 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .chu-tren-anh {
+      padding: 0 32px 40px max(40px, calc((100vw - 1104px) / 2));
     }
 
-    .mo-dau h1 {
-      font-size: clamp(40px, 4.9vw, 68px);
+    .chu-nho {
+      font-size: clamp(28px, 2.9vw, 44px);
     }
+
+    .chu-lon {
+      font-size: clamp(80px, 8.6vw, 132px);
+    }
+  }
+
+  /* Ô màu lớn */
+  .o-mau {
+    min-height: 220px;
+    transition: filter 180ms var(--ease-chuan);
+  }
+
+  .o-mau:hover {
+    filter: brightness(0.92);
+  }
+
+  @media (min-width: 768px) {
+    .o-mau {
+      min-height: 300px;
+    }
+  }
+
+  /* Vạch màu trên cùng, chuyển từ đỏ sang thép rồi đen như cánh chim trong logo */
+  .vach-thuong-hieu {
+    height: 6px;
+    background: linear-gradient(
+      90deg,
+      #7e0c10 0%,
+      #b8161b 24%,
+      #d8332f 38%,
+      #ef6c66 46%,
+      #8d8d90 47%,
+      #d9dadc 62%,
+      #b4b4b7 74%,
+      #4c4c4f 75%,
+      #1c1c1e 100%
+    );
   }
 
   /* Liên kết chữ có mũi tên */
@@ -696,7 +703,7 @@
 
   /* Nút chính góc vuông sắc nét */
   .btn-primary {
-    font-weight: 600;
+    font-weight: 400;
     position: relative;
     display: inline-flex;
     min-height: 48px;
@@ -877,15 +884,6 @@
   clip-path: none !important;
 }
 
-@keyframes anhTroi {
-  from {
-    transform: scale(1.07);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
 @keyframes chayThanh {
   to {
     transform: scaleX(1);
@@ -914,10 +912,6 @@
 
   .hotspot-ripple-ring,
   .thanh-cho,
-  .mo-dau-anh {
-    animation: none !important;
-  }
-
   .hotspot-ripple-ring {
     opacity: 0 !important;
   }

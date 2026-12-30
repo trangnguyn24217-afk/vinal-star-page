@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { config } from '../config';
-import { useBrandHub } from '../context/BrandHubContext';
 import { isPlaceholderValue } from '../utils/catalogueLogic';
 import { buildUtmUrl, getReadyChannels } from '../utils/siteLogic';
 import { trackEvent } from '../utils/tracking';
@@ -11,26 +10,24 @@ interface FooterProps {
   onNavigate: (path: string) => void;
 }
 
-const BRAND_LINKS = [
-  { label: 'Về VINALSTAR', href: '/gioi-thieu' },
+const FOOTER_LINKS = [
+  { label: 'Sản phẩm & Dịch vụ', href: '/san-pham' },
   { label: 'Câu chuyện', href: '/cau-chuyen' },
-  { label: 'Công nghệ vật liệu', href: '/cong-nghe' },
+  { label: 'Về VINALSTAR', href: '/gioi-thieu' },
+  { label: 'Hỗ trợ và bảo hành', href: '/ho-tro' },
   { label: 'Điểm bán và đại lý', href: '/dai-ly' },
-  { label: 'Kiến thức chăm xe', href: '/kien-thuc' },
-  { label: 'Tin tức', href: '/tin-tuc' },
+  { label: 'Liên hệ', href: '/lien-he' },
 ];
 
-const SUPPORT_LINKS = [
-  { label: 'Hỗ trợ và bảo hành', href: '/ho-tro' },
-  { label: 'Liên hệ', href: '/lien-he' },
+const LEGAL_LINKS = [
   { label: 'Chính sách bảo hành', href: '/chinh-sach/bao-hanh' },
-  { label: 'Chính sách đổi trả', href: '/chinh-sach/doi-tra' },
-  { label: 'Chính sách vận chuyển', href: '/chinh-sach/van-chuyen' },
+  { label: 'Đổi trả', href: '/chinh-sach/doi-tra' },
+  { label: 'Vận chuyển', href: '/chinh-sach/van-chuyen' },
   { label: 'Tiếp nhận khiếu nại', href: '/chinh-sach/khieu-nai' },
+  { label: 'Chính sách bảo mật', href: '/chinh-sach/bao-mat' },
 ];
 
 export function Footer({ onNavigate }: FooterProps) {
-  const { products } = useBrandHub();
   const dn = config.DOANH_NGHIEP;
   const channels = getReadyChannels().filter((c) => c.loai === 'online');
 
@@ -46,10 +43,6 @@ export function Footer({ onNavigate }: FooterProps) {
       {children}
     </a>
   );
-
-  const productLinks = products
-    .slice(0, 6)
-    .map((p) => ({ label: p.ten_nhom, href: `/san-pham/${p.slug}` }));
 
   return (
     <footer className="chan-trang relative surface-dark bg-[var(--nen-toi)] text-[var(--nen-nga)] [--den:#f3f3f4] [--do:#f3f3f4] [--do-dam:#ffffff] [--xam-chu:#c7c9cc]">
@@ -72,54 +65,51 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 text-[16px] md:mt-10 lg:grid-cols-12 lg:gap-x-8">
-          <div className="col-span-2 max-w-[520px] leading-[1.7] text-[#d5d7da] lg:col-span-4">
-            <p className="font-bold text-white">{dn.ten_cong_ty}</p>
-            <p className="mt-1.5 max-w-[42ch]">{dn.dia_chi}</p>
-            <MapsLink position="footer" />
-            <p className="mt-2">
-              Hotline:{' '}
-              <a
-                href={`tel:${config.HOTLINE_RAW}`}
-                onClick={() => trackEvent('click_goi', { vi_tri: 'footer' })}
-                className="font-bold tabular-nums text-white hover:underline hover:underline-offset-4"
-              >
-                {config.HOTLINE_DISPLAY}
-              </a>
-            </p>
-            {!isPlaceholderValue(dn.email) && (
-              <p>
-                Email:{' '}
-                <a href={`mailto:${dn.email}`} className="text-white hover:underline">
-                  {dn.email}
-                </a>
-              </p>
-            )}
-            {!isPlaceholderValue(dn.ma_so_thue) && <p>Mã số thuế: {dn.ma_so_thue}</p>}
-          </div>
+        <nav aria-label="Liên kết chính" className="mt-7">
+          <ul className="flex flex-wrap gap-x-8 text-[16px]">
+            {FOOTER_LINKS.map((link) => (
+              <li key={link.href}>{renderLink(link.href, link.label)}</li>
+            ))}
+          </ul>
+        </nav>
 
-          {[
-            { title: 'Sản phẩm & Dịch vụ', links: productLinks, className: 'lg:col-span-3' },
-            { title: 'Thương hiệu', links: BRAND_LINKS, className: 'lg:col-span-3' },
-            { title: 'Hỗ trợ', links: SUPPORT_LINKS, className: 'lg:col-span-2' },
-          ].map((group) => (
-            <nav key={group.title} aria-label={group.title} className={group.className}>
-              <p className="font-bold text-white">{group.title}</p>
-              <ul className="mt-1.5 text-[15.5px]">
-                {group.links.map((link) => (
-                  <li key={link.href}>{renderLink(link.href, link.label)}</li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+        <div className="mt-6 flex flex-col gap-x-10 gap-y-1 text-[15.5px] leading-[1.7] text-[#d5d7da] lg:flex-row lg:items-center">
+          <p>
+            <span className="font-bold text-white">{dn.ten_cong_ty}</span>, {dn.dia_chi}
+          </p>
+          <MapsLink position="footer" />
         </div>
+        <p className="text-[15.5px] leading-[1.7] text-[#d5d7da]">
+          Hotline:{' '}
+          <a
+            href={`tel:${config.HOTLINE_RAW}`}
+            onClick={() => trackEvent('click_goi', { vi_tri: 'footer' })}
+            className="inline-flex min-h-[40px] items-center font-bold tabular-nums text-white hover:underline hover:underline-offset-4"
+          >
+            {config.HOTLINE_DISPLAY}
+          </a>
+          {!isPlaceholderValue(dn.email) && (
+            <>
+              {' '}
+              Email:{' '}
+              <a href={`mailto:${dn.email}`} className="text-white hover:underline">
+                {dn.email}
+              </a>
+            </>
+          )}
+          {!isPlaceholderValue(dn.ma_so_thue) && <> Mã số thuế: {dn.ma_so_thue}</>}
+        </p>
 
-        <div className="mt-10 flex flex-col gap-x-8 gap-y-1 border-t border-white/30 py-7 text-[14.5px] text-[#c7c9cc] md:flex-row md:items-center">
+        <div className="mt-8 flex flex-col gap-x-7 border-t border-white/40 py-6 text-[14.5px] text-[#c7c9cc] lg:flex-row lg:flex-wrap lg:items-center">
           <p>
             © {new Date().getFullYear()} {dn.ten_cong_ty} ({dn.ten_thuong_mai})
           </p>
-          {renderLink('/chinh-sach/bao-mat', 'Chính sách bảo mật')}
-          <span className="md:ml-auto">{renderLink('/admin', 'Quản trị hệ thống')}</span>
+          <div className="flex flex-wrap gap-x-7">
+            {LEGAL_LINKS.map((link) => (
+              <span key={link.href}>{renderLink(link.href, link.label)}</span>
+            ))}
+          </div>
+          <span className="lg:ml-auto">{renderLink('/admin', 'Quản trị hệ thống')}</span>
         </div>
       </div>
     </footer>

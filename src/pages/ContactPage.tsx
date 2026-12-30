@@ -70,7 +70,7 @@ export function ContactPage({ breadcrumbs, onNavigate }: ContactPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="do"
+        kicker="Chúng tôi có thể giúp bạn bằng cách nào?"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Liên hệ"
@@ -108,7 +108,7 @@ export function ContactPage({ breadcrumbs, onNavigate }: ContactPageProps) {
       </section>
 
       {mapUrl && (
-        <section aria-label="Bản đồ trụ sở VINAL AUTO" className="mang mang-than nhip">
+        <section aria-label="Bản đồ trụ sở VINAL AUTO" className="mang mang-thep nhip">
           <div className="khung">
             <h2 id="ban-do-tru-so">Trụ sở tại Hà Nội</h2>
             <iframe
@@ -124,7 +124,7 @@ export function ContactPage({ breadcrumbs, onNavigate }: ContactPageProps) {
       )}
 
       {hasOnline && (
-        <section aria-labelledby="kenh" className="mang mang-thep nhip">
+        <section aria-labelledby="kenh" className="mang mang-suong nhip">
           <div className="khung">
             <h2 id="kenh">Kênh chính hãng</h2>
             <div className="mt-8">

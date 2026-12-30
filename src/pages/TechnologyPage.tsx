@@ -48,7 +48,7 @@ const PRINCIPLES = [
 ];
 
 /** Màu nền lần lượt của sáu vật liệu. */
-const TECH_MANG: Mang[] = ['suong', 'chi', 'thep', 'dam', 'suong', 'than'];
+const TECH_MANG: Mang[] = ['suong', 'thep', 'suong', 'thep', 'suong', 'thep'];
 
 export function TechnologyPage({ breadcrumbs, onNavigate }: TechnologyPageProps) {
   const { technologies, products } = useBrandHub();
@@ -56,14 +56,14 @@ export function TechnologyPage({ breadcrumbs, onNavigate }: TechnologyPageProps)
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="do"
+        kicker="Về công ty"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Sáu vật liệu cho tầm nhìn và không khí khoang lái"
         description="Mỗi vật liệu có phần giải thích, thông số, sản phẩm đang dùng và những lưu ý an toàn khi sử dụng."
       />
 
-      <div className="thanh-dinh mang mang-than">
+      <div className="thanh-dinh">
         <div className="khung">
           <JumpLinks
             label="Sáu vật liệu"
@@ -174,7 +174,7 @@ export function TechnologyPage({ breadcrumbs, onNavigate }: TechnologyPageProps)
           );
         })}
 
-        <InfoRow mang="thep" title="Nguyên tắc công bố thông số">
+        <InfoRow mang="suong" title="Nguyên tắc công bố thông số">
           <div className="space-y-7">
             {PRINCIPLES.map((item) => (
               <div key={item.title}>
@@ -186,7 +186,7 @@ export function TechnologyPage({ breadcrumbs, onNavigate }: TechnologyPageProps)
             ))}
           </div>
         </InfoRow>
-        <InfoRow mang="suong" title="Tài liệu hướng dẫn">
+        <InfoRow mang="thep" title="Tài liệu hướng dẫn">
           <p className="max-w-[68ch] text-[17px] leading-[1.7]">
             Quy trình kiểm tra và thay lọc gió điều hòa VINALSTAR, dành cho chủ xe và kỹ thuật viên.
           </p>

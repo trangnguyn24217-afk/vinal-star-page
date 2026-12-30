@@ -1,3 +1,4 @@
+import { MapPin, Package, Ruler, Wind } from 'lucide-react';
 import { config } from '../config';
 import { useBrandHub } from '../context/BrandHubContext';
 import { IMAGES } from '../data/images';
@@ -9,7 +10,14 @@ import { ContactBand } from '../components/ContactBand';
 import { DigitalStorySection } from '../components/DigitalStorySection';
 import { LienKet } from '../components/LienKet';
 import { MaskImageReveal } from '../components/MotionPrimitives';
-import { DownloadLink, InfoRow, PageIntro, ProductStrip, SpecRows } from '../components/ToiGian';
+import {
+  DownloadLink,
+  InfoRow,
+  JumpLinks,
+  PageIntro,
+  ProductStrip,
+  SpecRows,
+} from '../components/ToiGian';
 
 interface AboutPageProps {
   breadcrumbs: BreadcrumbItem[];
@@ -33,6 +41,14 @@ const BRAND_VALUES = [
     title: 'Đồng hành cùng chủ xe và gara',
     body: 'Cung cấp tài liệu hướng dẫn tự thao tác, chính sách hậu mãi rõ ràng và chương trình hỗ trợ đối tác đại lý toàn quốc.',
   },
+];
+
+/** Số liệu lấy từ danh mục sản phẩm và địa chỉ công ty đang có trên web. */
+const FACTS = [
+  { icon: Package, value: '6 sản phẩm', label: 'trong 4 dòng hàng' },
+  { icon: Ruler, value: '7 cỡ gạt mưa', label: 'từ 14 đến 26 inch' },
+  { icon: Wind, value: 'Hơn 30 cỡ', label: 'lọc gió điều hòa' },
+  { icon: MapPin, value: 'Hà Nội', label: 'trụ sở và kho phân phối' },
 ];
 
 export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
@@ -79,15 +95,29 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
     },
   ];
 
+  const sections = [
+    { id: 'ho-so', label: 'Thông tin và số liệu' },
+    { id: 'su-menh-tam-nhin', label: 'Sứ mệnh và tầm nhìn' },
+    { id: 'gia-tri-cot-loi', label: 'Giá trị cốt lõi' },
+    { id: 'dong-san-pham', label: 'Sản phẩm' },
+    { id: 'media-center', label: 'Logo và ảnh' },
+  ];
+
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="dam"
+        kicker="Kính trong. Xe thoáng."
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Bắt đầu từ những chi tiết thầm lặng giữ bình yên cho mỗi chuyến đi"
         description="Trên một chiếc ô tô, có những bộ phận nhỏ đến mức người cầm lái gần như quên mất trong những ngày nắng đẹp, nhưng lại là điểm tựa an toàn đầu tiên khi cơn mưa rào đổ xuống hay khi xe đi qua những tuyến phố bụi mù."
       />
+
+      <div className="thanh-dinh">
+        <div className="khung">
+          <JumpLinks label="Các phần trong trang giới thiệu" items={sections} />
+        </div>
+      </div>
 
       <MaskImageReveal>
         <Anh
@@ -109,6 +139,21 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
               ? dn.cau_chuyen_cong_ty
               : `${dn.gioi_thieu_ngan} Đặt trụ sở tại Hà Nội, ${dn.ten_cong_ty} trực tiếp kiểm soát danh mục quy cách, tài liệu kỹ thuật và cung cấp sản phẩm chính hãng VINALSTAR tới người dùng và hệ thống đối tác trên toàn quốc.`}
           </p>
+          <ul className="mb-10 grid grid-cols-2 gap-4 md:gap-8 lg:grid-cols-4">
+            {FACTS.map((fact) => (
+              <li key={fact.label} className="mang mang-thep p-5 md:p-7">
+                <fact.icon
+                  className="h-9 w-9 md:h-11 md:w-11"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+                <p className="mt-6 text-[20px] font-bold leading-[1.35] md:mt-9 md:text-[22px]">
+                  {fact.value}
+                </p>
+                <p className="mt-1 text-[16px] leading-[1.5]">{fact.label}</p>
+              </li>
+            ))}
+          </ul>
           <SpecRows rows={profile.map((r) => ({ label: r.nhan, value: r.gia_tri }))} />
           {real(dn.cau_cam_ket) && (
             <p className="mt-6 text-[18px] font-semibold leading-[1.6]">{dn.cau_cam_ket}</p>
@@ -119,12 +164,12 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
           <TextBlocks items={direction} oneColumn />
         </InfoRow>
 
-        <InfoRow mang="chi" id="gia-tri-cot-loi" title="Bốn giá trị cốt lõi">
+        <InfoRow mang="suong" id="gia-tri-cot-loi" title="Bốn giá trị cốt lõi">
           <TextBlocks items={BRAND_VALUES} />
         </InfoRow>
 
         {commitments.length > 0 && (
-          <InfoRow mang="suong" title="Cam kết chất lượng">
+          <InfoRow mang="thep" title="Cam kết chất lượng">
             <TextBlocks items={commitments.map((c) => ({ title: c.tieu_de, body: c.noi_dung }))} />
           </InfoRow>
         )}

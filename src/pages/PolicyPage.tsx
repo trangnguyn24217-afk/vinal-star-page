@@ -1,7 +1,7 @@
 import { Phone } from 'lucide-react';
 import { config } from '../config';
 import type { PolicyDocument } from '../data/site-data';
-import { Breadcrumb } from '../components/Breadcrumb';
+import { SubBar } from '../components/ToiGian';
 import { RevealBlock } from '../components/MotionPrimitives';
 import type { BreadcrumbItem } from '../utils/siteLogic';
 
@@ -14,10 +14,9 @@ interface PolicyPageProps {
 export function PolicyPage({ policy, breadcrumbs, onNavigate }: PolicyPageProps) {
   return (
     <div className="bg-[var(--trang)]">
-      <header className="mang mang-dam">
-        <div className="khung pb-14 pt-6 md:pb-20 md:pt-8">
-          <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
-
+      <header className="mang mang-suong">
+        <SubBar breadcrumbs={breadcrumbs} onNavigate={onNavigate} />
+        <div className="khung pb-2">
           <div className="mt-8 max-w-[760px] md:mt-12">
             <h1 className="text-[var(--den)]">{policy.title}</h1>
             <p className="mt-5 text-[16px] leading-[1.7] text-[var(--xam-chu)]">{policy.summary}</p>

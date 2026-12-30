@@ -63,7 +63,7 @@ export function ArticlesPage({ breadcrumbs, onNavigate }: ArticlesPageProps) {
   return (
     <div className="bg-[var(--trang)]">
       <PageIntro
-        mang="chi"
+        kicker="VINALSTAR"
         breadcrumbs={breadcrumbs}
         onNavigate={onNavigate}
         title="Kiến thức chăm xe"
@@ -81,7 +81,7 @@ export function ArticlesPage({ breadcrumbs, onNavigate }: ArticlesPageProps) {
       </PageIntro>
 
       <section
-        className="mang mang-suong pb-20 pt-10 md:pb-28 md:pt-14"
+        className="mang mang-suong pb-12 md:pb-16"
         aria-label="Danh sách bài viết"
       >
         <div className="khung">

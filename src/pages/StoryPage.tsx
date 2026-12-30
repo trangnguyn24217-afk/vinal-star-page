@@ -1,11 +1,10 @@
 import { motion, useScroll } from 'framer-motion';
 import { useRef } from 'react';
 import { Anh } from '../components/Anh';
-import { Breadcrumb } from '../components/Breadcrumb';
 import { LienKet } from '../components/LienKet';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { StoryCard } from '../components/StoryCard';
-import { cutoutFit, keepCodesTogether } from '../components/ToiGian';
+import { SubBar, cutoutFit, keepCodesTogether } from '../components/ToiGian';
 import { useBrandHub } from '../context/BrandHubContext';
 import { TRANG_CAU_CHUYEN, type TrangCauChuyen } from '../data/trang-cau-chuyen';
 import { getProductPath } from '../utils/catalogueLogic';
@@ -34,12 +33,11 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
       <motion.div aria-hidden="true" className="vach-doc" style={{ scaleX: scrollYProgress }} />
 
       <article ref={readRef}>
-        <header className={`mang mang-${story.mang}`}>
-          <div className="khung pt-6 md:pt-8">
-            <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
-            <h1 className="mt-8 max-w-[16em] md:mt-12 md:text-[clamp(40px,4.9vw,68px)]">
-              {story.tieu_de}
-            </h1>
+        <header>
+          <SubBar breadcrumbs={breadcrumbs} onNavigate={onNavigate} />
+          <div className="khung pt-7 md:pt-12">
+            <p className="mb-2 text-[17px]">{story.nhom}</p>
+            <h1 className="max-w-[17em]">{story.tieu_de}</h1>
             <p className="mt-5 max-w-[52ch] text-[19px] leading-[1.65] text-[var(--xam-chu)] md:text-[21px]">
               {story.tom_tat}
             </p>
@@ -68,9 +66,7 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
         <section aria-labelledby="nguyen-do" className="mang mang-thep nhip">
           <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-6">
-              <h2 id="nguyen-do" className="md:text-[clamp(30px,3vw,42px)]">
-                {story.nguyen_do.tieu_de}
-              </h2>
+              <h2 id="nguyen-do">{story.nguyen_do.tieu_de}</h2>
               <div className="mt-5 max-w-[60ch] space-y-5 text-[18px] leading-[1.75]">
                 {story.nguyen_do.chu.map((p) => (
                   <p key={p}>{p}</p>
@@ -85,9 +81,9 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
           </div>
         </section>
 
-        <section aria-labelledby="giai-phap" className="mang mang-chi nhip">
+        <section aria-labelledby="giai-phap" className="mang mang-suong nhip">
           <div className="khung">
-            <h2 id="giai-phap" className="max-w-[18em] md:text-[clamp(30px,3vw,42px)]">
+            <h2 id="giai-phap" className="max-w-[18em]">
               {story.giai_phap.tieu_de}
             </h2>
             {withImages ? (
@@ -136,7 +132,7 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
           </div>
         </section>
 
-        <section aria-labelledby="tu-lam" className="mang mang-suong nhip">
+        <section aria-labelledby="tu-lam" className="mang mang-thep nhip">
           <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-16">
             <div className={story.tu_lam.anh ? 'lg:col-span-7' : 'lg:col-span-9'}>
               <h2 id="tu-lam">{story.tu_lam.tieu_de}</h2>
@@ -221,7 +217,7 @@ export function StoryPage({ story, breadcrumbs, onNavigate }: StoryPageProps) {
         </section>
       </article>
 
-      <section aria-labelledby="chuyen-khac" className="mang mang-thep nhip">
+      <section aria-labelledby="chuyen-khac" className="mang mang-suong nhip">
         <div className="khung">
           <div className="flex flex-col justify-between gap-2 md:flex-row md:items-end">
             <h2 id="chuyen-khac">Chuyện khác trên đường</h2>
