@@ -42,7 +42,7 @@ export function ContactDetails({ position }: { position: string }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('click_nhan_tin', { vi_tri: position, kenh: c.ten })}
-              className="underline underline-offset-4 hover:text-[var(--do)]"
+              className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[var(--do)]"
             >
               {c.ten}
             </a>

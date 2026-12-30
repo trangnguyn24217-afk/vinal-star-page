@@ -21,7 +21,7 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('click_nhan_tin', { vi_tri: 'nut_noi', kenh: chat.ten })}
-          className="group fixed bottom-8 right-6 z-40 hidden h-14 min-w-14 items-center justify-center bg-[var(--nen-toi)] px-4 text-[16px] text-[var(--trang)] transition-colors duration-[180ms] hover:bg-[var(--do)] focus-visible:bg-[var(--do)] md:inline-flex"
+          className="nut-noi group fixed z-40 hidden h-14 min-w-14 items-center justify-center bg-[var(--nen-toi)] px-4 text-[16px] text-[var(--trang)] transition-colors duration-[180ms] hover:bg-[var(--do)] focus-visible:bg-[var(--do)] md:inline-flex"
         >
           <MessageCircle className="h-6 w-6 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span className="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width,margin] duration-[250ms] group-hover:ml-2.5 group-hover:max-w-[180px] group-focus-visible:ml-2.5 group-focus-visible:max-w-[180px]">
@@ -32,7 +32,7 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
       <nav
         aria-label="Thanh thao tác nhanh di động"
         data-testid="mobile-action-bar"
-        className="surface-dark fixed inset-x-0 bottom-0 z-40 border-t border-[var(--xam-dam)] bg-[var(--den)] md:hidden"
+        className="thanh-day surface-dark fixed inset-x-0 bottom-0 z-40 border-t border-[var(--xam-dam)] bg-[var(--den)] md:hidden"
       >
         <div
           className={`grid ${
@@ -42,7 +42,7 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
           <a
             href={`tel:${config.HOTLINE_RAW}`}
             onClick={() => trackEvent('click_goi', { vi_tri: 'thanh_di_dong' })}
-            className="flex min-h-[52px] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold text-[var(--trang)]"
+            className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[13px] font-semibold text-[var(--trang)]"
           >
             <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             <span>Gọi</span>
@@ -56,7 +56,7 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
               onClick={() =>
                 trackEvent('click_nhan_tin', { vi_tri: 'thanh_di_dong', kenh: chat.ten })
               }
-              className="flex min-h-[52px] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold text-[var(--trang)]"
+              className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[13px] font-semibold text-[var(--trang)]"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span>{chat.ten}</span>
@@ -69,7 +69,7 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
               e.preventDefault();
               onNavigate('/san-pham');
             }}
-            className="flex min-h-[52px] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold text-[var(--trang)]"
+            className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[13px] font-semibold text-[var(--trang)]"
           >
             <Grid2x2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             <span>Sản phẩm</span>
@@ -82,7 +82,7 @@ export function FloatingContactBar({ onNavigate }: FloatingContactBarProps) {
             onClick={() =>
               trackEvent('click_kenh_phan_phoi', { vi_tri: 'thanh_di_dong', kenh: 'Shopee' })
             }
-            className="flex min-h-[52px] flex-col items-center justify-center gap-0.5 bg-[var(--do)] text-[12px] font-semibold text-[var(--trang)]"
+            className="flex min-h-[56px] flex-col items-center justify-center gap-0.5 bg-[var(--do)] text-[13px] font-semibold text-[var(--trang)]"
           >
             <ShoppingBag className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             <span>Shopee</span>

@@ -104,7 +104,7 @@ export function SupportWarrantyPage({ breadcrumbs, onNavigate }: SupportWarranty
         </a>
       </PageIntro>
 
-      <div className="sticky top-[64px] z-30 border-y border-[var(--xam-nhat)] bg-[var(--trang)]">
+      <div className="thanh-dinh border-y border-[var(--xam-nhat)] bg-[var(--trang)]">
         <div className="khung">
           <JumpLinks
             label="Các phần trong trang hỗ trợ"

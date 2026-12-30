@@ -75,7 +75,7 @@ export function ProductHotspotExplorer({
             </div>
           </RevealBlock>
 
-          <ul className="divide-y divide-[#cdd4d8] border-y border-[#cdd4d8] lg:col-span-5">
+          <ul className="divide-y divide-[var(--xam-nhat)] border-y border-[var(--xam-nhat)] lg:col-span-5">
             {hotspots.map((spot) => {
               const active = spot.id === activeId;
               return (

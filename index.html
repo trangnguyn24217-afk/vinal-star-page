@@ -2,12 +2,28 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="preload" href="/fonts/be-vietnam-pro-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/be-vietnam-pro-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <!--ssr-head-->
+    <script>
+      /* Điện thoại đời cũ: nhận biết máy thiếu tính năng, và luôn hiện nội dung kể cả khi JavaScript không chạy được. */
+      (function (d) {
+        var html = d.documentElement;
+        var box = d.createElement('div');
+        box.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute';
+        box.appendChild(d.createElement('i'));
+        box.appendChild(d.createElement('i'));
+        html.appendChild(box);
+        if (box.scrollHeight !== 1) html.className += ' thieu-gap';
+        html.removeChild(box);
+        setTimeout(function () {
+          if (!window.__webDaChay) html.className += ' hien-het';
+        }, 8000);
+      })(document);
+    </script>
   </head>
   <body>
     <div id="root"><!--ssr-outlet--></div>

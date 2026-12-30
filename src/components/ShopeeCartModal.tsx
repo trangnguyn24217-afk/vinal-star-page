@@ -109,7 +109,7 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={closeModal}
-              className="fixed inset-0 bg-[#202124]/65 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-black/65 backdrop-blur-[2px]"
             />
 
             {/* Dialog Card */}
@@ -118,12 +118,12 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.22, ease: EASE_CURVE }}
-              className="relative z-10 w-full max-w-[520px] border border-[var(--xam-nhat)] bg-[var(--trang)] shadow-[0_28px_60px_rgba(32,33,36,0.28)]"
+              className="relative z-10 max-h-full w-full max-w-[520px] overflow-y-auto border border-[var(--xam-nhat)] bg-[var(--trang)] shadow-[0_28px_60px_rgba(32,33,36,0.28)]"
             >
               {/* Top Graphite Bar */}
-              <div className="flex items-center justify-between bg-[#202124] px-6 py-4 text-white">
+              <div className="flex items-center justify-between bg-[var(--den)] px-5 py-1.5 text-white sm:px-6">
                 <div className="flex items-center gap-2.5">
-                  <ShoppingBag className="h-4 w-4 text-[#ef5362]" aria-hidden="true" />
+                  <ShoppingBag className="h-4 w-4 text-[var(--do-sang)]" aria-hidden="true" />
                   <span className="text-[15px] font-semibold">
                     Đặt mua chính hãng trên Shopee
                   </span>
@@ -132,13 +132,13 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={closeModal}
                   aria-label="Đóng cửa sổ mua hàng"
-                  className="inline-flex h-8 w-8 items-center justify-center text-[#A8AAAD] transition-colors hover:text-white"
+                  className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-[var(--bac)] transition-colors hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="p-6 sm:p-7">
+              <div className="p-5 sm:p-7">
                 {/* Product Summary */}
                 <div className="flex items-center gap-4 border-b border-[var(--xam-nhat)] pb-5">
                   {activeItem.image && activeItem.image.src && (
@@ -166,10 +166,36 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
                   </div>
                 </div>
 
-                {/* Visible Shopee Purchase Link Box */}
+                {/* Nút chính: mở Shopee */}
+                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                  <a
+                    href={trackedShopeeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      trackEvent('click_kenh_phan_phoi', {
+                        vi_tri: 'hop_thoai_shopee_cta',
+                        kenh: 'Shopee',
+                      });
+                      closeModal();
+                    }}
+                    className="btn-primary flex-1 px-6 text-[15px]"
+                  >
+                    <span>Mở mua trên Shopee</span>
+                    <ExternalLink className="h-4 w-4" strokeWidth={1.85} aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={closeModal}
+                    className="inline-flex min-h-[48px] items-center justify-center border border-[var(--xam-input)] bg-[var(--trang)] px-5 text-[14.5px] font-medium text-[var(--den)] transition-colors hover:border-[var(--den)]"
+                  >
+                    Đóng
+                  </button>
+                </div>
+                {/* Đường dẫn để chép gửi cho người khác */}
                 <div className="mt-5">
                   <p className="text-[15px] font-semibold text-[var(--den)]">
-                    Đường dẫn mua sản phẩm trên sàn Shopee:
+                    Đường dẫn trên Shopee
                   </p>
                   <div className="mt-2 flex items-center justify-between gap-2 border border-[var(--xam-input)] bg-[var(--nen-nga)] px-3.5 py-2.5">
                     <a
@@ -210,32 +236,6 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
                   </p>
                 </div>
 
-                {/* Primary Shopee Jump CTA */}
-                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-                  <a
-                    href={trackedShopeeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      trackEvent('click_kenh_phan_phoi', {
-                        vi_tri: 'hop_thoai_shopee_cta',
-                        kenh: 'Shopee',
-                      });
-                      closeModal();
-                    }}
-                    className="btn-primary flex-1 px-6 text-[15px]"
-                  >
-                    <span>Mở mua trên Shopee</span>
-                    <ExternalLink className="h-4 w-4" strokeWidth={1.85} aria-hidden="true" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={closeModal}
-                    className="inline-flex min-h-[48px] items-center justify-center border border-[var(--xam-input)] bg-[var(--trang)] px-5 text-[14.5px] font-medium text-[var(--den)] transition-colors hover:border-[var(--den)]"
-                  >
-                    Đóng
-                  </button>
-                </div>
               </div>
             </motion.div>
           </div>

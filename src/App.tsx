@@ -176,7 +176,7 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--trang)] pb-[52px] text-[var(--den)] md:pb-0">
+    <div className="flex min-h-screen flex-col bg-[var(--trang)] text-[var(--den)]">
       <Header currentPath={locationState.pathname} onNavigate={navigate} />
 
       <main id="noi-dung-chinh" className="flex-1">
@@ -263,7 +263,9 @@ function AppShell({ initialPath, initialSearch }: AppProps) {
         </AnimatePresence>
       </main>
 
-      <Footer onNavigate={navigate} />
+      <div className="chua-thanh-day bg-[var(--nen-toi)] md:!pb-0">
+        <Footer onNavigate={navigate} />
+      </div>
       <ProductCompareBar onNavigate={navigate} />
       <FloatingContactBar onNavigate={navigate} />
       <BackToTopButton />

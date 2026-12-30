@@ -189,7 +189,7 @@ export function AboutPage({ breadcrumbs, onNavigate }: AboutPageProps) {
                       src={asset.url}
                       alt=""
                       loading="lazy"
-                      className="max-h-full max-w-full object-contain"
+                      className="h-full w-full object-contain p-1"
                     />
                   )}
                 </span>

@@ -45,26 +45,41 @@
 }
 
 /* ============================================================================
- * MÀU SẮC, KIỂU CHỮ & NHỊP CHUYỂN ĐỘNG DÙNG CHUNG TOÀN WEB
+ * THEME VINALSTAR: màu lấy từ logo
+ *
+ * Đỏ cánh chim  : điểm nhấn, nút mua, liên kết, dải liên hệ
+ * Thép chữ V    : nền ảnh sản phẩm, đường kẻ, viền sáng
+ * Đen graphite  : chữ, chân trang, thanh thao tác trên điện thoại
+ *
+ * Muốn đổi màu toàn web thì chỉ sửa ở khối này.
  * ============================================================================ */
 :root {
-  --den: #202124;
-  --nen-toi: #202124;
-  --den-lop: #17181a;
-  --bac: #a8aaad;
-  --xam-dam: #33363b;
-  --xam: #686c73;
-  --xam-chu: #42464d;
-  --xam-nhat: #dcdfe3;
-  --xam-nen: #f4f4f2;
-  --nen-nga: #f4f4f2;
-  --anh-nen: #e8eaed;
-  --xam-input: #c9cdd2;
+  /* Đỏ */
+  --do: #b8161b;
+  --do-dam: #7e0c10;
+  --do-sang: #ef6c66;
+  --do-kim: linear-gradient(104deg, #7e0c10 0%, #a81318 34%, #c4201f 56%, #960f14 82%, #7e0c10 100%);
+
+  /* Thép */
+  --bac: #b4b4b7;
+  --xam-nhat: #dadbdd;
+  --xam-input: #b9babd;
+  --xam-nen: #f3f3f4;
+  --nen-nga: #f3f3f4;
+  --anh-nen: #e7e7e9;
+  --thep: linear-gradient(145deg, #ffffff 0%, #f1f1f2 34%, #d9dadc 74%, #c6c7ca 100%);
+  --thep-kim: linear-gradient(90deg, #4c4c4f 0%, #b4b4b7 22%, #f4f4f5 46%, #8d8d90 72%, #4c4c4f 100%);
+
+  /* Đen graphite */
+  --den: #1c1c1e;
+  --nen-toi: #1c1c1e;
+  --den-lop: #141415;
+  --xam-dam: #37373a;
+  --xam-chu: #4c4c4f;
+  --xam: #6a6a6e;
+
   --trang: #ffffff;
-  --do: #c8202f;
-  --do-dam: #a31724;
-  --do-sang: #ef5362;
-  --thanh-cong: #202124;
+  --thanh-cong: #1c1c1e;
 
   --radius-vuong: 0px;
 
@@ -185,12 +200,96 @@
     width: 100%;
     max-width: 1248px;
     margin-inline: auto;
-    padding-inline: 20px;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+
+  @media (max-width: 359px) {
+    .khung {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
   }
 
   @media (min-width: 768px) {
     .khung {
-      padding-inline: 40px;
+      padding-left: max(40px, env(safe-area-inset-left));
+      padding-right: max(40px, env(safe-area-inset-right));
+    }
+  }
+
+  /* Thanh thao tác dưới đáy điện thoại, chừa vạch vuốt của iPhone đời mới */
+  .thanh-day {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .chua-thanh-day {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* Hộp thông báo và thanh so sánh nằm ngay trên thanh thao tác */
+  .tren-thanh-day {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  .sat-thanh-day {
+    bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .tren-thanh-day {
+      bottom: 24px;
+    }
+
+    .sat-thanh-day {
+      bottom: 0;
+    }
+  }
+
+  .len-dau {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .len-dau {
+      right: calc(6px + max(20px, env(safe-area-inset-right)));
+      bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+  }
+
+  .nut-noi {
+    right: max(20px, env(safe-area-inset-right));
+    bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+
+  /* Vệt thép sáng ngăn dải đỏ với chân trang, lấy từ cạnh chữ V trong logo */
+  .chan-trang::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--thep-kim);
+  }
+
+  /* Bảng menu trên điện thoại cao vừa phần màn hình còn trống */
+  .cao-menu {
+    max-height: calc(100vh - 126px);
+    max-height: calc(100dvh - 126px);
+  }
+
+  /* Thanh mục dính dưới thanh đầu trang; điện thoại nằm ngang thì thả ra cho rộng chỗ đọc */
+  .thanh-dinh {
+    position: sticky;
+    top: 64px;
+    z-index: 30;
+  }
+
+  @media (max-height: 480px) {
+    .thanh-dinh {
+      position: static;
     }
   }
 
@@ -208,6 +307,32 @@
   /* Hàng mục vuốt ngang trên điện thoại, ẩn thanh cuộn */
   .thanh-muc {
     scrollbar-width: none;
+  }
+
+  /* Hàng vuốt ngang chạm mép màn hình điện thoại */
+  .vuot-mep {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  @media (max-width: 359px) {
+    .vuot-mep {
+      margin-left: -16px;
+      margin-right: -16px;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .vuot-mep {
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
   }
 
   .thanh-muc::-webkit-scrollbar {
@@ -287,7 +412,7 @@
 
   /* Trang chủ: ảnh mở đầu tràn sát mép trái màn hình, cột phải thẳng mép khung */
   .san-khau {
-    --le: 20px;
+    --le: max(20px, env(safe-area-inset-left));
     display: grid;
     grid-template-columns: var(--le) minmax(0, 1fr) var(--le);
     row-gap: 24px;
@@ -331,9 +456,15 @@
     }
   }
 
+  @media (max-width: 359px) {
+    .san-khau {
+      --le: 16px;
+    }
+  }
+
   @media (min-width: 768px) {
     .san-khau {
-      --le: 40px;
+      --le: max(40px, env(safe-area-inset-left));
     }
   }
 
@@ -456,6 +587,7 @@
 
   /* Nút chính góc vuông sắc nét */
   .btn-primary {
+    font-weight: 600;
     position: relative;
     display: inline-flex;
     min-height: 48px;
@@ -465,7 +597,6 @@
     border-radius: var(--radius-vuong);
     background-color: var(--do);
     color: var(--trang);
-    font-weight: 400;
     white-space: nowrap;
     transition:
       background-color var(--dur-tuong-tac) var(--ease-chuan),
@@ -607,7 +738,7 @@
 
   /* Nền phòng chụp sáng cho ảnh đã tách nền */
   .nen-studio {
-    background: radial-gradient(110% 95% at 68% 34%, #ffffff 0%, #eceff1 46%, #cdd5d9 100%);
+    background: var(--thep);
   }
 
   .nen-studio-toi {
@@ -696,6 +827,13 @@
     transform: rotate(96deg);
     visibility: hidden;
   }
+}
+
+/* index.html bật lớp này khi JavaScript không chạy được, để nội dung không bị ẩn */
+.hien-het [style*='opacity'] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
 }
 
 @keyframes hienChu {

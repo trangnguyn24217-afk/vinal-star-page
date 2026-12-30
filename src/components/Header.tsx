@@ -306,7 +306,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 border-b border-[#e6e8eb] bg-[var(--trang)] transition-shadow duration-[200ms] ${
+      className={`sticky top-0 z-40 border-b border-[var(--xam-nhat)] bg-[var(--trang)] transition-shadow duration-[200ms] ${
         compact ? 'shadow-[0_4px_18px_rgba(32,33,36,0.05)]' : ''
       }`}
     >
@@ -319,7 +319,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="flex shrink-0 items-center"
+            className="flex min-h-[44px] shrink-0 items-center"
             aria-label="VINALSTAR — Về trang chủ"
           >
             <img
@@ -377,7 +377,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               href={`tel:${config.HOTLINE_RAW}`}
               onClick={() => trackEvent('click_goi', { vi_tri: 'header_hotline' })}
               aria-label={`Gọi Hotline ${config.HOTLINE_DISPLAY}`}
-              className="hidden items-center gap-1.5 text-[16px] text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)] md:inline-flex"
+              className="hidden min-h-[44px] items-center gap-1.5 text-[16px] text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)] md:inline-flex"
             >
               <Phone className="h-4 w-4 text-[var(--do)]" strokeWidth={1.75} aria-hidden="true" />
               <span className="tabular-nums">{config.HOTLINE_DISPLAY}</span>
@@ -431,7 +431,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             <div className="khung hidden py-10 lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16">
               {/* Cột 1: Mục lục chính bên trái */}
               <div className="col-span-4">
-                <ul className="border-t border-[#eceeef]">
+                <ul className="border-t border-[var(--xam-nhat)]">
                   {PRIMARY_DRAWER_ITEMS.map((item) => {
                     const isActiveBranch = item.drawerKey && item.drawerKey === activeRoot;
                     if (item.drawerKey) {
@@ -455,7 +455,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                             className={`flex min-h-[56px] w-full items-center justify-between text-left text-[17px] font-normal transition-colors duration-[180ms] ${
                               isActiveBranch
                                 ? 'border-b-[2px] border-[var(--do)] text-[var(--do)]'
-                                : 'border-b border-[#eceeef] text-[var(--den)] hover:text-[var(--do)]'
+                                : 'border-b border-[var(--xam-nhat)] text-[var(--den)] hover:text-[var(--do)]'
                             }`}
                           >
                             <span>{item.label}</span>
@@ -474,7 +474,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                         <a
                           href={item.href!}
                           onClick={(e) => handleLinkClick(e, item.href!)}
-                          className={`flex min-h-[56px] items-center border-b border-[#eceeef] text-[17px] font-normal transition-colors duration-[180ms] ${
+                          className={`flex min-h-[56px] items-center border-b border-[var(--xam-nhat)] text-[17px] font-normal transition-colors duration-[180ms] ${
                             currentPath === item.href
                               ? 'text-[var(--do)]'
                               : 'text-[var(--den)] hover:text-[var(--do)]'
@@ -490,7 +490,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
               {/* Cột 2: Tổng quan & Nhóm giải pháp của nhánh đang chọn */}
               <div className="col-span-4">
-                <p className="border-b border-[#eceeef] pb-4 text-[13.5px] font-bold text-[var(--den)]">
+                <p className="border-b border-[var(--xam-nhat)] pb-4 text-[13.5px] font-bold text-[var(--den)]">
                   {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
                 </p>
 
@@ -504,7 +504,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                           activeRoot === 'products' ? '/san-pham' : '/gioi-thieu'
                         )
                       }
-                      className="flex min-h-[56px] items-center border-b border-[#eceeef] text-[16.5px] font-normal text-[var(--do)] transition-colors duration-[180ms] hover:text-[var(--do-dam)]"
+                      className="flex min-h-[56px] items-center border-b border-[var(--xam-nhat)] text-[16.5px] font-normal text-[var(--do)] transition-colors duration-[180ms] hover:text-[var(--do-dam)]"
                     >
                       Tổng quan
                     </a>
@@ -525,7 +525,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                             className={`flex min-h-[56px] w-full items-center justify-between text-left text-[16.5px] font-normal transition-colors duration-[180ms] ${
                               isSubActive
                                 ? 'border-b-[2px] border-[var(--do)] text-[var(--do)]'
-                                : 'border-b border-[#eceeef] text-[var(--den)] hover:text-[var(--do)]'
+                                : 'border-b border-[var(--xam-nhat)] text-[var(--den)] hover:text-[var(--do)]'
                             }`}
                           >
                             <span>{sub.label}</span>
@@ -544,7 +544,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                         <a
                           href={sub.href!}
                           onClick={(e) => handleLinkClick(e, sub.href!)}
-                          className="flex min-h-[56px] items-center border-b border-[#eceeef] text-[16.5px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
+                          className="flex min-h-[56px] items-center border-b border-[var(--xam-nhat)] text-[16.5px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
                         >
                           {sub.label}
                         </a>
@@ -558,7 +558,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               <div className="col-span-4">
                 {activeSubGroup && activeSubGroup.children && (
                   <div>
-                    <p className="border-b border-[#eceeef] pb-4 text-[13.5px] font-bold text-[var(--den)]">
+                    <p className="border-b border-[var(--xam-nhat)] pb-4 text-[13.5px] font-bold text-[var(--den)]">
                       {activeSubGroup.label}
                     </p>
                     <ul>
@@ -570,7 +570,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => setDrawerOpen(false)}
-                              className="group flex min-h-[56px] items-center justify-between border-b border-[#eceeef] py-3 text-[16px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
+                              className="group flex min-h-[56px] items-center justify-between border-b border-[var(--xam-nhat)] py-3 text-[16px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
                             >
                               <span>
                                 <span className="block">{leaf.label}</span>
@@ -590,7 +590,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                             <a
                               href={leaf.href}
                               onClick={(e) => handleLinkClick(e, leaf.href)}
-                              className={`block min-h-[56px] border-b border-[#eceeef] py-3.5 text-[16px] font-normal transition-colors duration-[180ms] ${
+                              className={`block min-h-[56px] border-b border-[var(--xam-nhat)] py-3.5 text-[16px] font-normal transition-colors duration-[180ms] ${
                                 idx === 0 && leaf.label.startsWith('Tổng quan')
                                   ? 'text-[var(--do)] hover:text-[var(--do-dam)]'
                                   : 'text-[var(--den)] hover:text-[var(--do)]'
@@ -615,10 +615,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             {/* MOBILE & TABLET DRILL-DOWN (< 1024px) */}
             <nav
               aria-label="Menu di động VINALSTAR"
-              className="max-h-[calc(100dvh-70px)] overflow-y-auto px-5 pb-24 pt-3 lg:hidden"
+              className="cao-menu overflow-y-auto px-5 pb-24 pt-3 lg:hidden"
             >
               {mobileStep === 'root' && (
-                <ul className="divide-y divide-[#eceeef] border-b border-[#eceeef]">
+                <ul className="divide-y divide-[var(--xam-nhat)] border-b border-[var(--xam-nhat)]">
                   {PRIMARY_DRAWER_ITEMS.map((item) => {
                     if (item.drawerKey) {
                       const targetRoot = item.drawerKey;
@@ -669,7 +669,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
                     {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
                   </p>
-                  <ul className="divide-y divide-[#eceeef] border-b border-[#eceeef]">
+                  <ul className="divide-y divide-[var(--xam-nhat)] border-b border-[var(--xam-nhat)]">
                     <li>
                       <a
                         href={activeRoot === 'products' ? '/san-pham' : '/gioi-thieu'}
@@ -733,7 +733,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
                     {activeSubGroup.label}
                   </p>
-                  <ul className="divide-y divide-[#eceeef] border-b border-[#eceeef]">
+                  <ul className="divide-y divide-[var(--xam-nhat)] border-b border-[var(--xam-nhat)]">
                     {activeSubGroup.children.map((leaf) => (
                       <li key={leaf.href + leaf.label}>
                         {leaf.external ? (

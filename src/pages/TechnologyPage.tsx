@@ -58,7 +58,7 @@ export function TechnologyPage({ breadcrumbs, onNavigate }: TechnologyPageProps)
         description="Mỗi vật liệu có phần giải thích, thông số, sản phẩm đang dùng và những lưu ý an toàn khi sử dụng."
       />
 
-      <div className="sticky top-[64px] z-30 border-y border-[var(--xam-nhat)] bg-[var(--trang)]">
+      <div className="thanh-dinh border-y border-[var(--xam-nhat)] bg-[var(--trang)]">
         <div className="khung">
           <JumpLinks
             label="Sáu vật liệu"

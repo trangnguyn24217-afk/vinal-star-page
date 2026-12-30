@@ -40,7 +40,7 @@ export function Footer({ onNavigate }: FooterProps) {
         e.preventDefault();
         onNavigate(href);
       }}
-      className="inline-block py-1.5 text-[#d5d7da] transition-colors duration-[180ms] hover:text-white hover:underline hover:underline-offset-4"
+      className="inline-flex min-h-[44px] items-center py-2 leading-[1.4] text-[#d5d7da] lg:min-h-[38px] lg:py-1.5 transition-colors duration-[180ms] hover:text-white hover:underline hover:underline-offset-4"
     >
       {children}
     </a>
@@ -51,7 +51,7 @@ export function Footer({ onNavigate }: FooterProps) {
     .map((p) => ({ label: p.ten_nhom, href: `/san-pham/${p.slug}` }));
 
   return (
-    <footer className="surface-dark bg-[var(--nen-toi)] text-[#F4F4F2] [--den:#F4F4F2] [--do:#F4F4F2] [--do-dam:#ffffff] [--xam-chu:#c7c9cc]">
+    <footer className="chan-trang relative surface-dark bg-[var(--nen-toi)] text-[var(--nen-nga)] [--den:#f3f3f4] [--do:#f3f3f4] [--do-dam:#ffffff] [--xam-chu:#c7c9cc]">
       <div className="khung pt-12 md:pt-16">
         {/* Khẩu hiệu bên trái, kênh chính thức bên phải */}
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 text-[16px] md:mt-10 lg:grid-cols-12 lg:gap-x-8">
-          <div className="col-span-2 leading-[1.7] text-[#d5d7da] lg:col-span-4">
+          <div className="col-span-2 max-w-[520px] leading-[1.7] text-[#d5d7da] lg:col-span-4">
             <p className="font-bold text-white">{dn.ten_cong_ty}</p>
             <p className="mt-1.5 max-w-[42ch]">{dn.dia_chi}</p>
             <MapsLink position="footer" />

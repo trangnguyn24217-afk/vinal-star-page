@@ -308,7 +308,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
       </section>
 
       {/* Thanh mục dính trên đầu khi cuộn */}
-      <div className="sticky top-[64px] z-30 border-y border-[var(--xam-nhat)] bg-[var(--trang)]">
+      <div className="thanh-dinh border-y border-[var(--xam-nhat)] bg-[var(--trang)]">
         <div className="khung flex items-center justify-between gap-6">
           <JumpLinks label={`Các phần trong trang ${product.ten_nhom}`} items={sections} className="min-w-0 flex-1" />
           <AddToCartShopeeButton
@@ -410,7 +410,7 @@ export function ProductDetailPage({ product, breadcrumbs, onNavigate }: ProductD
                   </div>
                   <h3 className="mt-6 text-[23px]">{v.ten}</h3>
                   <p className="mb-6 mt-1 text-[17px] text-[var(--xam-chu)]">{v.mo_ta}</p>
-                  <SpecRows rows={v.dong.map((r) => ({ label: r.nhan, value: r.gia_tri }))} />
+                  <SpecRows narrow rows={v.dong.map((r) => ({ label: r.nhan, value: r.gia_tri }))} />
                 </div>
               ))}
             </div>

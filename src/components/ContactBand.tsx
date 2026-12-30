@@ -18,11 +18,11 @@ export function ContactBand({ title, description, position, onNavigate }: Contac
   const shopeeUrl = buildUtmUrl(resolveProductShopeeUrl('default'), position);
 
   return (
-    <section className="bg-[var(--nen-nga)] py-14 md:py-20">
+    <section className="surface-red py-14 text-white [background:var(--do-kim)] md:py-20">
       <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
           <h2 className="max-w-[20em]">{title}</h2>
-          <p className="mt-3 max-w-[52ch] text-[17px] leading-[1.7] text-[var(--xam-chu)]">
+          <p className="mt-3 max-w-[52ch] text-[17px] leading-[1.7] text-white/90">
             {description}
           </p>
         </div>
@@ -30,11 +30,11 @@ export function ContactBand({ title, description, position, onNavigate }: Contac
           <a
             href={`tel:${config.HOTLINE_RAW}`}
             onClick={() => trackEvent('click_goi', { vi_tri: position })}
-            className="inline-block font-display text-[36px] font-bold tabular-nums leading-[1.2] text-[var(--do)] transition-colors duration-[180ms] hover:text-[var(--do-dam)] md:text-[46px]"
+            className="inline-block font-display text-[34px] font-bold tabular-nums leading-[1.2] text-white underline-offset-8 hover:underline min-[360px]:text-[38px] md:text-[48px]"
           >
             {config.HOTLINE_DISPLAY}
           </a>
-          <div className="mt-3 flex flex-wrap gap-x-7">
+          <div className="mt-3 flex flex-wrap gap-x-7 [&_.lien-ket]:text-white [&_.lien-ket:hover]:underline [&_.lien-ket:hover]:underline-offset-4">
             {chat && (
               <LienKet
                 href={chat.url}

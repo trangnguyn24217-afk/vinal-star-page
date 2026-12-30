@@ -3,12 +3,14 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {oldPhonesCss} from './vite-plugin-may-cu';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      oldPhonesCss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -28,6 +30,11 @@ export default defineConfig(() => {
         },
       },
     ],
+    // Viết JavaScript cho trình duyệt đời cũ hiểu được (iOS 12, Chrome 79 trở lên)
+    build: {
+      target: ['es2018', 'safari12', 'chrome79'],
+      cssTarget: 'chrome111',
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

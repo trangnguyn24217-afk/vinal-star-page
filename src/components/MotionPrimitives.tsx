@@ -297,7 +297,7 @@ export function BackToTopButton() {
           animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
           transition={{ duration: MOTION_DURATION.hover, ease: EASE_CURVE }}
-          className="fixed bottom-16 right-4 z-40 inline-flex h-11 w-11 items-center justify-center border border-[var(--xam-nhat)] bg-[var(--trang)]/95 text-[var(--den)] backdrop-blur-sm transition-colors duration-[180ms] hover:border-[var(--do)] hover:bg-[var(--do)] hover:text-[var(--trang)] active:scale-[0.98] md:bottom-[100px] md:right-[30px]"
+          className="len-dau fixed z-40 inline-flex h-11 w-11 items-center justify-center border border-[var(--xam-nhat)] bg-[var(--trang)]/95 text-[var(--den)] backdrop-blur-sm transition-colors duration-[180ms] hover:border-[var(--do)] hover:bg-[var(--do)] hover:text-[var(--trang)] active:scale-[0.98]"
         >
           <ArrowUp className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
         </motion.button>

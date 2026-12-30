@@ -31,10 +31,10 @@ export function ConsentBanner() {
       role="dialog"
       aria-label="Tùy chọn đo lường truy cập"
       data-testid="analytics-consent-banner"
-      className="surface-dark fixed bottom-[64px] left-4 right-4 z-50 mx-auto max-w-[680px] border border-[var(--xam-dam)] bg-[var(--den)] p-4 text-[var(--trang)] shadow-xl md:bottom-6 md:left-6 md:right-auto"
+      className="surface-dark tren-thanh-day fixed left-4 right-4 z-50 mx-auto max-w-[680px] border border-[var(--xam-dam)] bg-[var(--den)] p-4 text-[var(--trang)] shadow-xl md:left-6 md:right-auto"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[13px] leading-[1.55] text-[var(--trang)]">
+        <p className="text-[15px] leading-[1.55] text-[var(--trang)]">
           Web dùng công cụ của Google, Meta và TikTok để đếm lượt xem và đo quảng cáo. Bạn có đồng ý
           không? Từ chối vẫn xem web bình thường.
         </p>
@@ -45,7 +45,7 @@ export function ConsentBanner() {
               setAnalyticsConsent('denied');
               setVisible(false);
             }}
-            className="min-h-[44px] border border-[var(--xam-nhat)] px-4 text-[13px] font-semibold text-[var(--trang)] transition-colors duration-[150ms] hover:bg-[var(--den-lop)]"
+            className="min-h-[44px] border border-[var(--xam-nhat)] px-4 text-[15px] font-semibold text-[var(--trang)] transition-colors duration-[150ms] hover:bg-[var(--den-lop)]"
           >
             Từ chối
           </button>
@@ -55,7 +55,7 @@ export function ConsentBanner() {
               setAnalyticsConsent('granted');
               setVisible(false);
             }}
-            className="btn-primary min-h-[44px] px-4 text-[13px]"
+            className="btn-primary min-h-[44px] px-4 text-[15px]"
           >
             Đồng ý
           </button>

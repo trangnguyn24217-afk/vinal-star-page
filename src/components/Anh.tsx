@@ -20,7 +20,7 @@ export function Anh({ image, className = '', sizes, eager = false, decorative = 
       <span
         role={decorative ? undefined : 'img'}
         aria-label={decorative ? undefined : image.alt || 'Hình ảnh sản phẩm VINALSTAR'}
-        className={`flex items-center justify-center bg-gradient-to-br from-[#202124] to-[#2e3136] px-4 text-center text-[13px] font-medium text-white/75 ${className}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-[var(--den)] to-[#2e3136] px-4 text-center text-[13px] font-medium text-white/75 ${className}`}
       >
         <span>{image.placeholderLabel || image.alt || 'VINALSTAR'}</span>
       </span>

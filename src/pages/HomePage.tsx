@@ -255,9 +255,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         e.preventDefault();
                         onNavigate(path);
                       }}
-                      className="the-anh group grid grid-cols-[112px_minmax(0,1fr)] gap-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6"
+                      className="the-anh group grid grid-cols-[96px_minmax(0,1fr)] gap-4 min-[375px]:grid-cols-[112px_minmax(0,1fr)] min-[375px]:gap-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-6"
                     >
-                      <span className="nen-studio block aspect-square overflow-hidden">
+                      <span className="nen-studio block aspect-square self-start overflow-hidden">
                         <Anh
                           image={story.anh}
                           decorative

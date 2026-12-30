@@ -13,9 +13,9 @@ export function Breadcrumb({ items, onNavigate, variant = 'light' }: BreadcrumbP
   const isDark = variant === 'dark';
 
   return (
-    <nav aria-label="Đường dẫn trang" className="mb-4">
+    <nav aria-label="Đường dẫn trang" className="mb-2">
       <ol
-        className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] ${
+        className={`flex flex-wrap items-center gap-x-2 text-[15px] ${
           isDark ? 'text-[var(--xam)]' : 'text-[var(--xam-chu)]'
         }`}
       >
@@ -46,7 +46,7 @@ export function Breadcrumb({ items, onNavigate, variant = 'light' }: BreadcrumbP
                     e.preventDefault();
                     onNavigate(item.path!);
                   }}
-                  className={`transition-colors duration-[180ms] ease-[var(--ease-chuan)] hover:underline ${
+                  className={`inline-flex min-h-[40px] items-center transition-colors duration-[180ms] hover:underline ${
                     isDark ? 'hover:text-[var(--trang)]' : 'hover:text-[var(--do)]'
                   }`}
                 >

@@ -70,17 +70,28 @@ export function keepCodesTogether(text: string): ReactNode {
 
 /** Giữ các cặp như "26 – 650" trên cùng một dòng. */
 function keepPairs(text: string): string {
-  return text.replace(/(\d) – (\d)/g, '$1\u00a0–\u00a0$2');
+  return text.replace(/(\d) – (\d)/g, '$1\u00a0–\u2060\u00a0$2');
 }
 
 /** Bảng thông số: tên bên trái, giá trị bên phải. */
-export function SpecRows({ rows }: { rows: { label: string; value: ReactNode }[] }) {
+export function SpecRows({
+  rows,
+  narrow = false,
+}: {
+  rows: { label: string; value: ReactNode }[];
+  /** Bảng đặt trong cột hẹp: cột tên nhỏ lại */
+  narrow?: boolean;
+}) {
   return (
     <dl className="divide-y divide-[var(--xam-nhat)] [&>div:first-child]:pt-0 [&>div:last-child]:pb-0">
       {rows.map((row) => (
         <div
           key={row.label}
-          className="grid grid-cols-1 gap-0.5 py-3.5 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-6"
+          className={`grid gap-0.5 py-3.5 ${
+            narrow
+              ? 'grid-cols-[84px_minmax(0,1fr)] gap-x-4'
+              : 'grid-cols-1 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-6'
+          }`}
         >
           <dt className="text-[16px] text-[var(--xam-chu)]">{row.label}</dt>
           <dd className="text-[17px] leading-[1.6]">
@@ -147,7 +158,7 @@ interface JumpLinksProps {
 /** Hàng liên kết nhảy nhanh. Trên điện thoại thì vuốt ngang. */
 export function JumpLinks({ label, items, className = '' }: JumpLinksProps) {
   return (
-    <nav aria-label={label} className={`thanh-muc -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0 ${className}`}>
+    <nav aria-label={label} className={`thanh-muc vuot-mep overflow-x-auto ${className}`}>
       <ul className="flex gap-7 whitespace-nowrap">
         {items.map((item) => (
           <li key={item.id}>
@@ -178,7 +189,7 @@ interface TextTabsProps {
 /** Hàng lựa chọn dạng chữ, mục đang chọn có gạch chân đỏ. */
 export function TextTabs({ label, items, value, onChange }: TextTabsProps) {
   return (
-    <div className="thanh-muc -mx-5 overflow-x-auto border-b border-[var(--xam-nhat)] px-5 md:mx-0 md:px-0">
+    <div className="thanh-muc vuot-mep overflow-x-auto border-b border-[var(--xam-nhat)]">
       <div role="tablist" aria-label={label} className="flex gap-x-7 whitespace-nowrap md:flex-wrap">
         {items.map((item) => (
           <button

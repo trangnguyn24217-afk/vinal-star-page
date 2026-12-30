@@ -150,14 +150,14 @@ export function VehicleCompatibilityPage({
   return (
     <div className="bg-[var(--trang)]">
       {/* Dark Automotive Finder Hero */}
-      <section className="surface-dark bg-[#202124] pb-14 pt-8 text-[#F4F4F2] md:pb-20 md:pt-10">
+      <section className="surface-dark bg-[var(--den)] pb-14 pt-8 text-[var(--nen-nga)] md:pb-20 md:pt-10">
         <div className="khung">
-          <div className="[&_a]:text-[#A8AAAD] [&_a:hover]:text-white [&_span]:text-white">
+          <div className="[&_a]:text-[var(--bac)] [&_a:hover]:text-white [&_span]:text-white">
             <Breadcrumb items={breadcrumbs} onNavigate={onNavigate} />
           </div>
 
           <RevealBlock className="mt-8 max-w-[880px] md:mt-12">
-            <p className="text-[15px] font-bold text-[#ef5362]">
+            <p className="text-[15px] font-bold text-[var(--do-sang)]">
               VINALSTAR VEHICLE COMPATIBILITY FINDER
             </p>
             <h1 className="mt-3 text-white">
@@ -175,7 +175,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-make"
-                  className="block text-[15px] font-bold text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[var(--bac)]"
                 >
                   1. Hãng xe (Make)
                 </label>
@@ -183,7 +183,7 @@ export function VehicleCompatibilityPage({
                   id="vcf-make"
                   value={make}
                   onChange={(e) => handleMakeChange(e.target.value)}
-                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[#1C1E22] px-3.5 text-[15px] text-white outline-none focus:border-[#ef5362]"
+                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[var(--nen-toi)] px-3.5 text-[15px] text-white outline-none focus:border-[var(--do-sang)]"
                 >
                   <option value="">Tất cả hãng xe ({makes.length})</option>
                   {makes.map((item) => (
@@ -197,7 +197,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-model"
-                  className="block text-[15px] font-bold text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[var(--bac)]"
                 >
                   2. Dòng xe (Model)
                 </label>
@@ -206,7 +206,7 @@ export function VehicleCompatibilityPage({
                   value={model}
                   disabled={!make}
                   onChange={(e) => handleModelChange(e.target.value)}
-                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[#1C1E22] px-3.5 text-[15px] text-white outline-none focus:border-[#ef5362] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[var(--nen-toi)] px-3.5 text-[15px] text-white outline-none focus:border-[var(--do-sang)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="">{make ? 'Chọn dòng xe' : 'Chọn hãng xe trước'}</option>
                   {models.map((item) => (
@@ -220,7 +220,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-year"
-                  className="block text-[15px] font-bold text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[var(--bac)]"
                 >
                   3. Đời xe (Year)
                 </label>
@@ -229,7 +229,7 @@ export function VehicleCompatibilityPage({
                   value={yearRange}
                   disabled={!model}
                   onChange={(e) => handleYearChange(e.target.value)}
-                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[#1C1E22] px-3.5 text-[15px] text-white outline-none focus:border-[#ef5362] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[var(--nen-toi)] px-3.5 text-[15px] text-white outline-none focus:border-[var(--do-sang)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="">{model ? 'Chọn đời xe' : 'Chọn dòng xe trước'}</option>
                   {years.map((item) => (
@@ -243,7 +243,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-version"
-                  className="block text-[15px] font-bold text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[var(--bac)]"
                 >
                   4. Phiên bản (Version)
                 </label>
@@ -255,7 +255,7 @@ export function VehicleCompatibilityPage({
                     setVersion(e.target.value);
                     setSelectedId('');
                   }}
-                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[#1C1E22] px-3.5 text-[15px] text-white outline-none focus:border-[#ef5362] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-2 min-h-[46px] w-full border border-white/20 bg-[var(--nen-toi)] px-3.5 text-[15px] text-white outline-none focus:border-[var(--do-sang)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <option value="">{yearRange ? 'Chọn phiên bản' : 'Chọn đời xe trước'}</option>
                   {versions.map((item) => (
@@ -271,7 +271,7 @@ export function VehicleCompatibilityPage({
             <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="relative flex-1 sm:max-w-[440px]">
                 <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A8AAAD]"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--bac)]"
                   aria-hidden="true"
                 />
                 <input
@@ -283,19 +283,19 @@ export function VehicleCompatibilityPage({
                   }}
                   placeholder="Hoặc gõ nhanh tên xe / cỡ lọc (Vios, CX-5, Xpander, 215×190...)"
                   aria-label="Tìm nhanh dòng xe"
-                  className="min-h-[42px] w-full border border-white/20 bg-[#1C1E22] pl-10 pr-4 text-[14.5px] text-white placeholder:text-[#8E9298] outline-none focus:border-[#ef5362]"
+                  className="min-h-[42px] w-full border border-white/20 bg-[var(--nen-toi)] pl-10 pr-4 text-[14.5px] text-white placeholder:text-[#8E9298] outline-none focus:border-[var(--do-sang)]"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[15px] text-[#A8AAAD]">
+                <span className="text-[15px] text-[var(--bac)]">
                   Khớp <strong className="text-white">{matchedRecords.length}</strong> cấu hình xe đã xác minh
                 </span>
                 {(make || keyword) && (
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/25 px-3.5 text-[15px] font-medium text-white transition-colors hover:border-[#ef5362] hover:text-[#ef5362]"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/25 px-3.5 text-[15px] font-medium text-white transition-colors hover:border-[var(--do-sang)] hover:text-[var(--do-sang)]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Đặt lại</span>
@@ -306,7 +306,7 @@ export function VehicleCompatibilityPage({
 
             {/* Popular vehicle quick picks */}
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-              <span className="text-[15px] font-semibold text-[#A8AAAD]">
+              <span className="text-[15px] font-semibold text-[var(--bac)]">
                 TRA NHANH XE PHỔ BIẾN:
               </span>
               {vehicleFitments.slice(0, 6).map((rec) => {
@@ -318,7 +318,7 @@ export function VehicleCompatibilityPage({
                     onClick={() => handleSelectQuickVehicle(rec)}
                     className={`min-h-[32px] border px-3 text-[15px] font-medium transition-colors ${
                       isSelected
-                        ? 'border-[#C8202F] bg-[#C8202F] text-white'
+                        ? 'border-[var(--do)] bg-[var(--do)] text-white'
                         : 'border-white/20 bg-white/[0.04] text-[#E4E6E8] hover:border-white/50'
                     }`}
                   >
@@ -527,7 +527,7 @@ function FitmentDetailView({
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--xam-nhat)] pb-6 md:flex-row md:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 bg-[#202124] px-2.5 py-1 text-[15px] font-bold text-white">
+              <span className="inline-flex items-center gap-1.5 bg-[var(--den)] px-2.5 py-1 text-[15px] font-bold text-white">
                 <Car className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{record.make}</span>
               </span>

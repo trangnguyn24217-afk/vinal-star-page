@@ -43,6 +43,8 @@ async function createApp() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '256kb' }));
 
+  const clientDist = path.resolve(__dirname, 'dist/client');
+
   // Chuyển hướng 301 trước mọi middleware SSR / tĩnh
   app.use((req: Request, res: Response, next) => {
     if (req.method === 'GET' || req.method === 'HEAD') {
@@ -55,13 +57,33 @@ async function createApp() {
     next();
   });
 
+  // iPhone chạy iOS 13 trở xuống không đọc được ảnh .webp: gửi bản .png/.jpg trong thư mục images-cu
+  const publicDir = path.resolve(__dirname, 'public');
+  app.use('/images', (req: Request, res: Response, next) => {
+    if (req.method !== 'GET' || !req.path.endsWith('.webp')) return next();
+    res.vary('Accept');
+    const accept = req.headers.accept || '';
+    if (accept.includes('image/webp') || !accept.includes('image/png')) return next();
+    const name = req.path.replace(/(-(480|960)w)?\.webp$/, '');
+    const oldDirs = [path.join(clientDist, 'images-cu'), path.join(publicDir, 'images-cu')];
+    for (const dir of oldDirs) {
+      for (const ext of ['.png', '.jpg']) {
+        const file = path.join(dir, name + ext);
+        if (file.startsWith(dir + path.sep) && fs.existsSync(file)) {
+          res.sendFile(file, { maxAge: '7d' });
+          return;
+        }
+      }
+    }
+    next();
+  });
+
   // Health check endpoint for Cloud Run readiness
   app.get('/healthz', (_req: Request, res: Response) => {
     res.status(200).json({ status: 'ok' });
   });
 
   let viteServer: { close: () => Promise<void> } | null = null;
-  const clientDist = path.resolve(__dirname, 'dist/client');
   const serverEntryPath = path.resolve(__dirname, 'dist/server/entry-server.js');
   const useProductionBuild =
     isProduction &&
