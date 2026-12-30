@@ -90,14 +90,14 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
               />
             </span>
             <h2 className="mt-4 text-[20px] leading-[1.4] md:text-[22px]">
-              Sáu nền tảng vật liệu cho tầm nhìn và không khí khoang lái
+              Sáu vật liệu cho tầm nhìn và không khí khoang lái
             </h2>
           </a>
 
           <ul className="mt-4 md:mt-5">
             {[
-              { href: '/san-pham', label: 'Khám phá sản phẩm' },
-              { href: '/dai-ly', label: 'Đại lý & Hợp tác B2B' },
+              { href: '/san-pham', label: 'Tất cả sản phẩm' },
+              { href: '/dai-ly', label: 'Điểm bán và đại lý' },
               { href: '/lien-he', label: 'Liên hệ' },
             ].map((item) => (
               <li key={item.href}>

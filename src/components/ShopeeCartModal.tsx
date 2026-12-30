@@ -124,7 +124,7 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
               <div className="flex items-center justify-between bg-[#202124] px-6 py-4 text-white">
                 <div className="flex items-center gap-2.5">
                   <ShoppingBag className="h-4 w-4 text-[#ef5362]" aria-hidden="true" />
-                  <span className="text-[13px] font-semibold uppercase tracking-[0.08em]">
+                  <span className="text-[15px] font-semibold">
                     Đặt mua chính hãng trên Shopee
                   </span>
                 </div>
@@ -168,7 +168,7 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
 
                 {/* Visible Shopee Purchase Link Box */}
                 <div className="mt-5">
-                  <p className="text-[13.5px] font-semibold text-[var(--den)]">
+                  <p className="text-[15px] font-semibold text-[var(--den)]">
                     Đường dẫn mua sản phẩm trên sàn Shopee:
                   </p>
                   <div className="mt-2 flex items-center justify-between gap-2 border border-[var(--xam-input)] bg-[var(--nen-nga)] px-3.5 py-2.5">
@@ -182,14 +182,14 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
                           kenh: 'Shopee',
                         })
                       }
-                      className="truncate font-mono text-[13.5px] font-semibold text-[var(--do)] underline underline-offset-4 hover:text-[var(--do-dam)]"
+                      className="truncate text-[15px] font-semibold text-[var(--do)] underline underline-offset-4 hover:text-[var(--do-dam)]"
                     >
                       {rawShopeeUrl}
                     </a>
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex shrink-0 items-center gap-1.5 border border-[var(--xam-input)] bg-[var(--trang)] px-2.5 py-1.5 text-[12.5px] font-semibold text-[var(--den)] transition-colors hover:border-[var(--den)]"
+                      className="inline-flex shrink-0 items-center gap-1.5 border border-[var(--xam-input)] bg-[var(--trang)] px-2.5 py-1.5 text-[15px] font-semibold text-[var(--den)] transition-colors hover:border-[var(--den)]"
                     >
                       {copied ? (
                         <>
@@ -204,7 +204,7 @@ export function ShopeeCartProvider({ children }: { children: ReactNode }) {
                       )}
                     </button>
                   </div>
-                  <p className="mt-2 text-[13px] leading-[1.55] text-[var(--xam-chu)]">
+                  <p className="mt-2 text-[15px] leading-[1.55] text-[var(--xam-chu)]">
                     Gian hàng chính hãng <strong>VINALSTAR</strong> trên Shopee — áp dụng đầy đủ
                     chính sách kiểm tra và bảo hành từ Công ty TNHH VINAL.
                   </p>
@@ -256,12 +256,12 @@ interface AddToCartShopeeButtonProps {
 }
 
 /**
- * Nút đỏ chuẩn Bosch-style: "Thêm vào giỏ hàng [↗]"
+ * Nút đỏ chuẩn Bosch-style: "Mua trên Shopee [↗]"
  * Khi bấm mở hộp thoại hiển thị đường dẫn mua sản phẩm trên sàn Shopee.
  */
 export function AddToCartShopeeButton({
   item,
-  label = 'Thêm vào giỏ hàng',
+  label = 'Mua trên Shopee',
   className = '',
 }: AddToCartShopeeButtonProps) {
   const { openShopeeModal } = useShopeeCart();

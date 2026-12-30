@@ -263,7 +263,7 @@ export const ARTICLES: Article[] = [
       { loai: 'h2', chu: 'Cấu trúc 3 khúc Hybrid (THREE-GLIDE — VN-GM)' },
       { loai: 'ds', muc: ['Sử dụng khung thép nhớ cao carbon SK5 chia lực ép qua 8 điểm tỳ cơ khí.', 'Vỏ che 3 đoạn khí động học bảo vệ khớp nối và giữ thân gạt đầm chắc.', 'Đầu nối lắp nhanh tối ưu cho các dòng xe phổ thông dùng cần móc chữ U.'] },
       { loai: 'h2', chu: 'Nguyên tắc lựa chọn đúng' },
-      { loai: 'p', chu: 'Ưu tiên kiểm tra chính xác kiểu đầu nối (nút bấm hay móc chữ U) và chiều dài riêng hai bên lái – phụ. Sử dụng công cụ Tra cứu theo xe (/tra-cuu-xe) để đối chiếu quy cách đã xác minh.' },
+      { loai: 'p', chu: 'Ưu tiên kiểm tra chính xác kiểu đầu nối (nút bấm hay móc chữ U) và chiều dài riêng hai bên lái – phụ. Chưa chắc thì gọi hotline 0964 277 628, đọc tên xe và đời xe để được đối chiếu đúng cỡ.' },
     ],
   },
 ];

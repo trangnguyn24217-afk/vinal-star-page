@@ -3437,7 +3437,7 @@
         },
         {
           "loai": "p",
-          "chu": "Ưu tiên kiểm tra chính xác kiểu đầu nối (nút bấm hay móc chữ U) và chiều dài riêng hai bên lái – phụ. Sử dụng công cụ Tra cứu theo xe (/tra-cuu-xe) để đối chiếu quy cách đã xác minh."
+          "chu": "Ưu tiên kiểm tra chính xác kiểu đầu nối (nút bấm hay móc chữ U) và chiều dài riêng hai bên lái – phụ. Chưa chắc thì gọi hotline 0964 277 628, đọc tên xe và đời xe để được đối chiếu đúng cỡ."
         }
       ]
     }
@@ -3683,8 +3683,8 @@
         "mang-dau-va-can-canxi-tren-kinh-o-to",
         "cach-chon-kich-thuoc-gat-mua"
       ],
-      "ctaLabel": "Tra cứu cỡ gạt mưa theo xe của bạn",
-      "ctaHref": "/tra-cuu-xe",
+      "ctaLabel": "Nhận tư vấn cỡ gạt mưa theo xe",
+      "ctaHref": "/lien-he",
       "active": true
     },
     {
@@ -3713,7 +3713,7 @@
         {
           "step": "02",
           "title": "Chọn đúng quy cách D×R×C theo dòng xe",
-          "detail": "Tra cứu mã lọc gió hai lớp F6 + than hoạt tính Iodine 800 mg/g (VN-LGDH hơn 30 cỡ hoặc VN-LGDH-V bản cao cấp mặt trắng)."
+          "detail": "Hỏi mã lọc gió hai lớp F6 + than hoạt tính Iodine 800 mg/g (VN-LGDH hơn 30 cỡ hoặc VN-LGDH-V bản cao cấp mặt trắng)."
         },
         {
           "step": "03",
@@ -3729,8 +3729,8 @@
         "bao-lau-thay-loc-gio-dieu-hoa",
         "cach-thay-loc-gio-dieu-hoa-tai-nha"
       ],
-      "ctaLabel": "Tra cứu mã lọc gió theo xe",
-      "ctaHref": "/tra-cuu-xe",
+      "ctaLabel": "Nhận tư vấn mã lọc gió theo xe",
+      "ctaHref": "/lien-he",
       "active": true
     }
   ],
@@ -3769,6 +3769,35 @@
       "createdAt": "2026-12-30T08:38:20.305Z"
     }
   ],
-  "analyticsEvents": [],
+  "analyticsEvents": [
+    {
+      "id": "7e83efab-764a-44d4-9e16-25b6af80610b",
+      "eventName": "click_dat_hang",
+      "path": "/san-pham",
+      "label": "card_gat-mua-aeroglide · gat-mua-aeroglide",
+      "timestamp": "2026-12-30T09:35:50.250Z"
+    },
+    {
+      "id": "7deec72a-a281-446d-8a45-03846de63bfa",
+      "eventName": "product_compare",
+      "path": "/san-pham",
+      "label": "2 · gat-mua-aeroglide,gat-mua-three-glide",
+      "timestamp": "2026-12-30T09:35:47.060Z"
+    },
+    {
+      "id": "eb5da9ae-4649-4b8a-aa61-d31dccb0d1d4",
+      "eventName": "click_dat_hang",
+      "path": "/san-pham",
+      "label": "card_gat-mua-aeroglide · gat-mua-aeroglide",
+      "timestamp": "2026-12-30T09:34:47.219Z"
+    },
+    {
+      "id": "5ea6fbb2-0c53-49da-ac88-b293f6485b91",
+      "eventName": "product_compare",
+      "path": "/san-pham",
+      "label": "2 · gat-mua-aeroglide,gat-mua-three-glide",
+      "timestamp": "2026-12-30T09:34:44.077Z"
+    }
+  ],
   "setupClaimed": false
 }

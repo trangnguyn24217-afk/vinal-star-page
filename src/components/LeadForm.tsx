@@ -355,8 +355,8 @@ export function LeadForm({
       {/* Thông tin doanh nghiệp / gara khi đăng ký hợp tác đại lý */}
       {formType === 'dealer' && (
         <div className="space-y-6 border-y border-[var(--xam-nhat)] py-6">
-          <p className="font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[var(--do)]">
-            THÔNG TIN ĐƠN VỊ KINH DOANH (B2B)
+          <p className="text-[15px] font-bold text-[var(--do)]">
+            Thông tin đơn vị kinh doanh
           </p>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div className="relative">

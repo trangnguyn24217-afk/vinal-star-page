@@ -157,7 +157,7 @@ export function VehicleCompatibilityPage({
           </div>
 
           <RevealBlock className="mt-8 max-w-[880px] md:mt-12">
-            <p className="font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-[#ef5362]">
+            <p className="text-[15px] font-bold text-[#ef5362]">
               VINALSTAR VEHICLE COMPATIBILITY FINDER
             </p>
             <h1 className="mt-3 text-white">
@@ -175,7 +175,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-make"
-                  className="block font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[#A8AAAD]"
                 >
                   1. Hãng xe (Make)
                 </label>
@@ -197,7 +197,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-model"
-                  className="block font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[#A8AAAD]"
                 >
                   2. Dòng xe (Model)
                 </label>
@@ -220,7 +220,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-year"
-                  className="block font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[#A8AAAD]"
                 >
                   3. Đời xe (Year)
                 </label>
@@ -243,7 +243,7 @@ export function VehicleCompatibilityPage({
               <div>
                 <label
                   htmlFor="vcf-version"
-                  className="block font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#A8AAAD]"
+                  className="block text-[15px] font-bold text-[#A8AAAD]"
                 >
                   4. Phiên bản (Version)
                 </label>
@@ -288,14 +288,14 @@ export function VehicleCompatibilityPage({
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-[12.5px] text-[#A8AAAD]">
+                <span className="text-[15px] text-[#A8AAAD]">
                   Khớp <strong className="text-white">{matchedRecords.length}</strong> cấu hình xe đã xác minh
                 </span>
                 {(make || keyword) && (
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/25 px-3.5 text-[13.5px] font-medium text-white transition-colors hover:border-[#ef5362] hover:text-[#ef5362]"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 border border-white/25 px-3.5 text-[15px] font-medium text-white transition-colors hover:border-[#ef5362] hover:text-[#ef5362]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Đặt lại</span>
@@ -306,7 +306,7 @@ export function VehicleCompatibilityPage({
 
             {/* Popular vehicle quick picks */}
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A8AAAD]">
+              <span className="text-[15px] font-semibold text-[#A8AAAD]">
                 TRA NHANH XE PHỔ BIẾN:
               </span>
               {vehicleFitments.slice(0, 6).map((rec) => {
@@ -316,7 +316,7 @@ export function VehicleCompatibilityPage({
                     key={rec.id}
                     type="button"
                     onClick={() => handleSelectQuickVehicle(rec)}
-                    className={`min-h-[32px] border px-3 text-[13px] font-medium transition-colors ${
+                    className={`min-h-[32px] border px-3 text-[15px] font-medium transition-colors ${
                       isSelected
                         ? 'border-[#C8202F] bg-[#C8202F] text-white'
                         : 'border-white/20 bg-white/[0.04] text-[#E4E6E8] hover:border-white/50'
@@ -349,7 +349,7 @@ export function VehicleCompatibilityPage({
             <div>
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
-                  <p className="font-mono text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--do)]">
+                  <p className="text-[15px] font-bold text-[var(--do)]">
                     VERIFIED VEHICLE CATALOG
                   </p>
                   <SectionHeading
@@ -375,10 +375,10 @@ export function VehicleCompatibilityPage({
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[var(--do)]">
+                          <span className="text-[15px] font-bold text-[var(--do)]">
                             {rec.make}
                           </span>
-                          <span className="font-mono text-[11.5px] font-semibold text-[var(--xam-chu)]">
+                          <span className="text-[15px] font-semibold text-[var(--xam-chu)]">
                             {rec.yearRange}
                           </span>
                         </div>
@@ -390,13 +390,13 @@ export function VehicleCompatibilityPage({
                         <dl className="mt-4 divide-y divide-[var(--xam-nhat)] border-y border-[var(--xam-nhat)] text-[14px]">
                           <div className="flex justify-between gap-2 py-2.5">
                             <dt className="text-[var(--xam-chu)]">Gạt mưa (Lái / Phụ)</dt>
-                            <dd className="font-mono font-bold text-[var(--den)]">
+                            <dd className="font-bold text-[var(--den)]">
                               {rec.wiperDriverInch}" / {rec.wiperPassengerInch}"
                             </dd>
                           </div>
                           <div className="flex justify-between gap-2 py-2.5">
                             <dt className="text-[var(--xam-chu)]">Lọc gió điều hòa</dt>
-                            <dd className="font-mono font-semibold text-[var(--den)]">
+                            <dd className="font-semibold text-[var(--den)]">
                               {rec.cabinFilterCode}
                             </dd>
                           </div>
@@ -450,7 +450,7 @@ export function VehicleCompatibilityPage({
           <div className="mt-14 border border-[var(--xam-nhat)] border-t-2 border-t-[var(--den)] bg-[var(--nen-nga)] p-6 md:p-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-[700px]">
-                <p className="font-mono text-[11.5px] font-bold uppercase tracking-[0.12em] text-[var(--do)]">
+                <p className="text-[15px] font-bold text-[var(--do)]">
                   XÁC MINH DÒNG XE CHƯA CÓ TRONG DANH SÁCH
                 </p>
                 <h3 className="mt-1.5 text-[21px]">
@@ -527,17 +527,17 @@ function FitmentDetailView({
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--xam-nhat)] pb-6 md:flex-row md:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 bg-[#202124] px-2.5 py-1 font-mono text-[11.5px] font-bold uppercase text-white">
+              <span className="inline-flex items-center gap-1.5 bg-[#202124] px-2.5 py-1 text-[15px] font-bold text-white">
                 <Car className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{record.make}</span>
               </span>
               {record.verificationStatus === 'verified' ? (
-                <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-bold text-[#146c43]">
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#146c43]">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   <span>ĐÃ XÁC MINH QUY CÁCH</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-bold text-[var(--do)]">
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[var(--do)]">
                   <AlertCircle className="h-4 w-4" aria-hidden="true" />
                   <span>CẦN XÁC NHẬN NGÀM / KÍCH THƯỚC</span>
                 </span>
@@ -563,32 +563,32 @@ function FitmentDetailView({
         {/* 3 Core Fitment Parameters */}
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="border border-[var(--xam-nhat)] bg-[var(--nen-nga)] p-5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--xam)]">
+            <p className="text-[15px] font-bold text-[var(--xam)]">
               GẠT MƯA BÊN LÁI / BÊN PHỤ
             </p>
-            <p className="mt-2 font-mono text-[22px] font-bold text-[var(--den)]">
+            <p className="mt-2 text-[22px] font-bold text-[var(--den)]">
               {record.wiperDriverInch}" ({record.wiperDriverMm} mm) & {record.wiperPassengerInch}" ({record.wiperPassengerMm} mm)
             </p>
-            <p className="mt-1.5 text-[13.5px] text-[var(--xam-chu)]">
+            <p className="mt-1.5 text-[15px] text-[var(--xam-chu)]">
               Kiểu ngàm: <strong className="text-[var(--den)]">{record.wiperConnector}</strong>
             </p>
           </div>
 
           <div className="border border-[var(--xam-nhat)] bg-[var(--nen-nga)] p-5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--xam)]">
+            <p className="text-[15px] font-bold text-[var(--xam)]">
               LỌC GIÓ ĐIỀU HÒA CABIN
             </p>
-            <p className="mt-2 font-mono text-[22px] font-bold text-[var(--den)]">
+            <p className="mt-2 text-[22px] font-bold text-[var(--den)]">
               {record.cabinFilterCode}
             </p>
-            <p className="mt-1.5 text-[13.5px] text-[var(--xam-chu)]">
+            <p className="mt-1.5 text-[15px] text-[var(--xam-chu)]">
               Quy cách hộc lọc:{' '}
               <strong className="text-[var(--den)]">{record.cabinFilterDimensionMm}</strong>
             </p>
           </div>
 
           <div className="border border-[var(--xam-nhat)] bg-[var(--nen-nga)] p-5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--xam)]">
+            <p className="text-[15px] font-bold text-[var(--xam)]">
               GHI CHÚ XÁC MINH KỸ THUẬT
             </p>
             <p className="mt-2 text-[14px] leading-[1.6] text-[var(--den)]">
@@ -600,7 +600,7 @@ function FitmentDetailView({
 
       {/* 1. Compatible Wipers */}
       <div>
-        <div className="flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--do)]">
+        <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--do)]">
           <Wind className="h-4 w-4" aria-hidden="true" />
           <span>1. HỆ THỐNG GẠT MƯA TƯƠNG THÍCH ({record.wiperDriverInch}" & {record.wiperPassengerInch}")</span>
         </div>
@@ -619,7 +619,7 @@ function FitmentDetailView({
       {/* 2. Compatible Cabin Filter */}
       {recommendedFilter && (
         <div>
-          <div className="flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--do)]">
+          <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--do)]">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>2. LỌC GIÓ ĐIỀU HÒA TƯƠNG THÍCH ({record.cabinFilterCode})</span>
           </div>
@@ -636,7 +636,7 @@ function FitmentDetailView({
       {/* 3. Universal Glass Care */}
       {universalGlassProducts.length > 0 && (
         <div>
-          <div className="flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-[0.12em] text-[var(--do)]">
+          <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--do)]">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>3. CHĂM SÓC & PHỤC HỒI KÍNH LÁI ĐỒNG BỘ (PHÙ HỢP MỌI XE Ô TÔ)</span>
           </div>
@@ -680,7 +680,7 @@ function FitmentProductRow({
       </a>
       <div className="flex flex-1 flex-col justify-between">
         <div>
-          <span className="font-mono text-[11.5px] font-bold uppercase text-[var(--do)]">
+          <span className="text-[15px] font-bold text-[var(--do)]">
             SKU: {product.ma}
           </span>
           <h3 className="mt-1 text-[18px] font-bold">
@@ -695,7 +695,7 @@ function FitmentProductRow({
               {product.ten_dong}
             </a>
           </h3>
-          <p className="mt-2 border-l-2 border-[var(--den)] pl-3 text-[13.5px] font-medium text-[var(--den)]">
+          <p className="mt-2 border-l-2 border-[var(--den)] pl-3 text-[15px] font-medium text-[var(--den)]">
             {fitmentTag}
           </p>
         </div>
@@ -710,7 +710,7 @@ function FitmentProductRow({
               image: product.anh_tach_nen,
               position: `vcf_${product.slug}`,
             }}
-            className="text-[13.5px]"
+            className="text-[15px]"
           />
           <a
             href={path}

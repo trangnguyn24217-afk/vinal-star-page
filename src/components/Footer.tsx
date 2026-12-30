@@ -13,17 +13,15 @@ interface FooterProps {
 
 const BRAND_LINKS = [
   { label: 'Về VINALSTAR', href: '/gioi-thieu' },
-  { label: 'Công nghệ 6 vật liệu', href: '/cong-nghe' },
-  { label: 'Tra cứu theo xe', href: '/tra-cuu-xe' },
-  { label: 'Đại lý & Hợp tác B2B', href: '/dai-ly' },
-  { label: 'Trung tâm Kiến thức', href: '/kien-thuc' },
-  { label: 'Tin tức & Câu chuyện', href: '/tin-tuc' },
-  { label: 'Chiến dịch Mùa mưa', href: '/chien-dich/an-toan-tam-nhin-mua-mua' },
+  { label: 'Công nghệ vật liệu', href: '/cong-nghe' },
+  { label: 'Điểm bán và đại lý', href: '/dai-ly' },
+  { label: 'Kiến thức chăm xe', href: '/kien-thuc' },
+  { label: 'Tin tức', href: '/tin-tuc' },
 ];
 
 const SUPPORT_LINKS = [
-  { label: 'Trung tâm Hỗ trợ', href: '/ho-tro' },
-  { label: 'Liên hệ kỹ thuật', href: '/lien-he' },
+  { label: 'Hỗ trợ và bảo hành', href: '/ho-tro' },
+  { label: 'Liên hệ', href: '/lien-he' },
   { label: 'Chính sách bảo hành', href: '/chinh-sach/bao-hanh' },
   { label: 'Chính sách đổi trả', href: '/chinh-sach/doi-tra' },
   { label: 'Chính sách vận chuyển', href: '/chinh-sach/van-chuyen' },

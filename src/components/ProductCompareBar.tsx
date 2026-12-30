@@ -4,7 +4,7 @@ import { useBrandHub } from '../context/BrandHubContext';
 import { buildComparisonMatrix } from '../utils/productCompareLogic';
 import { getProductPath } from '../utils/catalogueLogic';
 import { trackEvent } from '../utils/tracking';
-import { Anh } from './Anh';
+import { ProductCutout } from './ToiGian';
 import { AddToCartShopeeButton } from './ShopeeCartModal';
 
 interface ProductCompareBarProps {
@@ -43,16 +43,16 @@ export function ProductCompareBar({ onNavigate }: ProductCompareBarProps) {
       >
         <div className="khung flex flex-col gap-3 py-3.5 md:flex-row md:items-center md:justify-between md:pr-20">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[#ef5362]">
+            <span className="inline-flex items-center gap-2 text-[15px] font-bold text-[#ef5362]">
               <GitCompareArrows className="h-4 w-4" aria-hidden="true" />
-              <span>SO SÁNH ({selectedProducts.length}/4)</span>
+              <span>So sánh ({selectedProducts.length}/4)</span>
             </span>
 
             <div className="flex flex-wrap items-center gap-2">
               {selectedProducts.map((p) => (
                 <span
                   key={p.slug}
-                  className="inline-flex items-center gap-2 border border-white/20 bg-white/10 px-2.5 py-1 text-[13px] font-medium text-white"
+                  className="inline-flex items-center gap-2 border border-white/20 bg-white/10 px-2.5 py-1 text-[15px] font-medium text-white"
                 >
                   <span className="max-w-[160px] truncate">{p.ten_nhom}</span>
                   <button
@@ -72,7 +72,7 @@ export function ProductCompareBar({ onNavigate }: ProductCompareBarProps) {
             <button
               type="button"
               onClick={clearCompare}
-              className="inline-flex min-h-[40px] items-center gap-1.5 border border-white/25 px-3.5 text-[13.5px] font-medium text-white/85 transition-colors hover:border-white hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 border border-white/25 px-3.5 text-[15px] font-medium text-white/85 transition-colors hover:border-white hover:text-white"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               <span>Xóa tất cả</span>
@@ -105,9 +105,6 @@ export function ProductCompareBar({ onNavigate }: ProductCompareBarProps) {
           <div className="flex max-h-[90vh] w-full max-w-[1200px] flex-col border border-[var(--xam-nhat)] bg-[var(--trang)] text-[var(--den)] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[var(--xam-nhat)] px-6 py-4">
               <div>
-                <p className="font-mono text-[11.5px] font-bold uppercase tracking-[0.12em] text-[var(--do)]">
-                  ĐỐI CHIẾU KỸ THUẬT VINALSTAR
-                </p>
                 <h2 id="compare-modal-title" className="mt-0.5 text-[22px] font-bold">
                   So sánh thông số sản phẩm ({selectedProducts.length})
                 </h2>
@@ -127,13 +124,13 @@ export function ProductCompareBar({ onNavigate }: ProductCompareBarProps) {
                 <table className="w-full min-w-[680px] border-collapse text-left">
                   <thead>
                     <tr className="border-b-2 border-[var(--den)] align-top">
-                      <th className="w-[210px] py-4 pr-4 font-mono text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--xam-chu)]">
-                        TIÊU CHÍ KỸ THUẬT
+                      <th className="w-[210px] py-4 pr-4 text-[15px] font-bold text-[var(--xam-chu)]">
+                        Tiêu chí
                       </th>
                       {selectedProducts.map((p) => (
                         <th key={p.slug} className="min-w-[220px] border-l border-[var(--xam-nhat)] px-4 pb-5 pt-2">
                           <div className="flex items-start justify-between gap-2">
-                            <span className="font-mono text-[11px] font-bold uppercase text-[var(--do)]">
+                            <span className="text-[15px] font-bold text-[var(--do)]">
                               {p.ma}
                             </span>
                             <button
@@ -145,12 +142,8 @@ export function ProductCompareBar({ onNavigate }: ProductCompareBarProps) {
                               <X className="h-4 w-4" />
                             </button>
                           </div>
-                          <div className="nen-studio mt-2 flex aspect-[16/10] items-center justify-center overflow-hidden p-3">
-                            <Anh
-                              image={p.anh_tach_nen}
-                              sizes="240px"
-                              className="h-full w-auto object-contain"
-                            />
+                          <div className="mt-2 w-[120px]">
+                            <ProductCutout product={p} sizes="120px" />
                           </div>
                           <a
                             href={getProductPath(p)}
@@ -173,7 +166,7 @@ export function ProductCompareBar({ onNavigate }: ProductCompareBarProps) {
                                 image: p.anh_tach_nen,
                                 position: `compare_${p.slug}`,
                               }}
-                              className="w-full justify-center text-[13px]"
+                              className="w-full justify-center text-[15px]"
                             />
                           </div>
                         </th>
@@ -205,20 +198,20 @@ export function ProductCompareBar({ onNavigate }: ProductCompareBarProps) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--xam-nhat)] bg-[var(--nen-nga)] px-6 py-3.5">
-              <p className="text-[13.5px] text-[var(--xam-chu)]">
-                Cần đối chiếu đúng cỡ theo dòng xe? Sử dụng công cụ tra cứu tương thích theo xe.
+              <p className="text-[15px] text-[var(--xam-chu)]">
+                Cần chọn đúng cỡ theo xe? Gửi tên xe và đời xe để được tư vấn.
               </p>
               <div className="flex items-center gap-3">
                 <a
-                  href="/tra-cuu-xe"
+                  href="/lien-he"
                   onClick={(e) => {
                     e.preventDefault();
                     setModalOpen(false);
-                    onNavigate('/tra-cuu-xe');
+                    onNavigate('/lien-he');
                   }}
                   className="btn-outline px-4 text-[14px]"
                 >
-                  Tra cứu theo xe
+                  Hỏi đúng cỡ
                 </a>
                 <button
                   type="button"

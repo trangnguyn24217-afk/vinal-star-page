@@ -32,12 +32,11 @@ interface PrimaryDrawerItem {
 }
 
 const PRIMARY_DRAWER_ITEMS: PrimaryDrawerItem[] = [
-  { id: 'products', label: 'Sản phẩm và dịch vụ', drawerKey: 'products' },
-  { id: 'compatibility', label: 'Tra cứu tương thích xe', href: '/tra-cuu-xe' },
-  { id: 'tech', label: 'Trung tâm Công nghệ & Vật liệu', href: '/cong-nghe' },
-  { id: 'dealers', label: 'Đại lý & Hợp tác B2B', href: '/dai-ly' },
-  { id: 'stories', label: 'Trung tâm Kiến thức', href: '/kien-thuc' },
-  { id: 'support', label: 'Hỗ trợ & Bảo hành', href: '/ho-tro' },
+  { id: 'products', label: 'Sản phẩm', drawerKey: 'products' },
+  { id: 'tech', label: 'Công nghệ vật liệu', href: '/cong-nghe' },
+  { id: 'dealers', label: 'Điểm bán và đại lý', href: '/dai-ly' },
+  { id: 'stories', label: 'Kiến thức chăm xe', href: '/kien-thuc' },
+  { id: 'support', label: 'Hỗ trợ và bảo hành', href: '/ho-tro' },
   { id: 'company', label: 'Về công ty', drawerKey: 'company' },
   { id: 'contact', label: 'Liên hệ', href: '/lien-he' },
 ];
@@ -47,10 +46,10 @@ function buildProductsSubGroups(): SubGroupItem[] {
   return [
     {
       id: 'gat-mua',
-      label: 'Hệ thống gạt mưa ô tô',
+      label: 'Gạt mưa',
       children: [
         {
-          label: 'Tổng quan nhóm gạt mưa',
+          label: 'Tất cả gạt mưa',
           href: '/san-pham?danh-muc=he-thong-gat-mua',
         },
         {
@@ -63,32 +62,28 @@ function buildProductsSubGroups(): SubGroupItem[] {
           description: 'Khung thép nhớ SK5 tám điểm tỳ khí động học',
           href: '/san-pham/gat-mua-three-glide',
         },
-        {
-          label: 'Tra cứu cỡ gạt mưa theo xe',
-          href: '/tra-cuu-xe',
-        },
       ],
     },
     {
       id: 'loc-khi',
-      label: 'Lọc khí & Không gian khoang lái',
+      label: 'Lọc gió điều hòa',
       children: [
         {
-          label: 'Tổng quan nhóm lọc khí cabin',
+          label: 'Tất cả lọc gió',
           href: '/san-pham?danh-muc=loc-khi-noi-that',
         },
         {
-          label: 'Lọc gió điều hòa Bản Tiêu chuẩn',
+          label: 'Lọc gió bản tiêu chuẩn',
           description: 'Sợi lọc cấp F6 & than hoạt tính Iodine 800, hơn 30 cỡ xe',
           href: '/san-pham/loc-gio-dieu-hoa',
         },
         {
-          label: 'Lọc gió điều hòa Bản Cao cấp',
+          label: 'Lọc gió bản cao cấp',
           description: 'Hoàn thiện viền trắng chuyên biệt (VN-LGDH-V)',
           href: '/san-pham/loc-gio-dieu-hoa-cao-cap',
         },
         {
-          label: 'Tài liệu hướng dẫn thay lọc gió (PDF)',
+          label: 'Hướng dẫn thay lọc gió (PDF)',
           href: '/tai-lieu/huong-dan-thay-loc-gio-vinalstar.pdf',
           external: true,
         },
@@ -96,49 +91,44 @@ function buildProductsSubGroups(): SubGroupItem[] {
     },
     {
       id: 'cham-soc-kinh',
-      label: 'Chăm sóc & Phục hồi kính lái',
+      label: 'Chăm sóc kính lái',
       children: [
         {
-          label: 'Tổng quan giải pháp chăm sóc kính',
+          label: 'Tất cả sản phẩm chăm sóc kính',
           href: '/san-pham?danh-muc=cham-soc-kinh-lai',
         },
         {
-          label: 'Kem tẩy ố & màng dầu kính VN-TOK',
+          label: 'Kem tẩy ố kính VN-TOK',
           description: 'Hoạt chất Cerium Dioxide 100g liền tay cầm & đế chà',
           href: '/san-pham/tay-o-kinh',
         },
         {
-          label: 'Viên sủi nước rửa kính cô đặc',
+          label: 'Viên sủi rửa kính',
           description: 'Định lượng 1 viên pha 4 lít nước sạch (lọ 15 viên)',
           href: '/san-pham/vien-sui-rua-kinh',
         },
         {
-          label: 'Chiến dịch Tầm nhìn Mùa mưa',
+          label: 'Kiểm tra kính và gạt mưa trước mùa mưa',
           href: '/chien-dich/an-toan-tam-nhin-mua-mua',
         },
       ],
     },
     {
       id: 'dich-vu-ho-tro',
-      label: 'Công cụ khách hàng & Hỗ trợ',
+      label: 'Mua hàng và hỗ trợ',
       children: [
         {
-          label: 'Tra cứu tương thích theo dòng xe',
-          description: 'Chọn Hãng xe, Dòng xe, Đời xe & Phiên bản đã xác minh',
-          href: '/tra-cuu-xe',
-        },
-        {
-          label: 'Hệ thống đại lý & Hợp tác B2B',
+          label: 'Điểm bán và đại lý',
           description: 'Trụ sở Hà Nội, kênh chính hãng & đăng ký đối tác',
           href: '/dai-ly',
         },
         {
-          label: 'Trung tâm Hỗ trợ & Bảo hành',
+          label: 'Hỗ trợ và bảo hành',
           description: 'Chẩn đoán lỗi, điều kiện đổi trả & hỗ trợ kỹ thuật',
           href: '/ho-tro',
         },
         {
-          label: 'Gian hàng trực tuyến Shopee chính hãng',
+          label: 'Gian hàng Shopee chính hãng',
           href: shopeeUrl,
           external: true,
         },
@@ -150,27 +140,27 @@ function buildProductsSubGroups(): SubGroupItem[] {
 const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   {
     id: 'cau-chuyen',
-    label: 'Câu chuyện, Sứ mệnh & Hồ sơ công ty',
+    label: 'Giới thiệu công ty',
     href: '/gioi-thieu',
   },
   {
     id: 'media-center',
-    label: 'Trung tâm Tư liệu (Brand Media Center)',
+    label: 'Logo và ảnh cho đối tác',
     href: '/gioi-thieu#media-center',
   },
   {
     id: 'cong-nghe',
-    label: 'Trung tâm Công nghệ 6 vật liệu',
+    label: 'Công nghệ vật liệu',
     href: '/cong-nghe',
   },
   {
     id: 'tin-tuc',
-    label: 'Tin tức & Câu chuyện thương hiệu',
+    label: 'Tin tức',
     href: '/tin-tuc',
   },
   {
     id: 'chien-dich',
-    label: 'Chiến dịch An toàn & Bảo dưỡng',
+    label: 'Mốc bảo dưỡng xe',
     children: [
       {
         label: 'An toàn Tầm nhìn Mùa mưa',
@@ -186,9 +176,9 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
   {
     id: 'chinh-sach',
-    label: 'Chính sách & Cam kết dịch vụ',
+    label: 'Chính sách',
     children: [
-      { label: 'Trung tâm Hỗ trợ & Bảo hành', href: '/ho-tro' },
+      { label: 'Hỗ trợ và bảo hành', href: '/ho-tro' },
       { label: 'Chính sách bảo hành', href: '/chinh-sach/bao-hanh' },
       { label: 'Chính sách đổi trả', href: '/chinh-sach/doi-tra' },
       { label: 'Chính sách vận chuyển', href: '/chinh-sach/van-chuyen' },
@@ -211,8 +201,7 @@ function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
   if (tab === 'products') {
     return (
       currentPath === '/san-pham' ||
-      currentPath.startsWith('/san-pham/') ||
-      currentPath === '/tra-cuu-xe'
+      currentPath.startsWith('/san-pham/')
     );
   }
   if (tab === 'technology') {
@@ -502,7 +491,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               {/* Cột 2: Tổng quan & Nhóm giải pháp của nhánh đang chọn */}
               <div className="col-span-4">
                 <p className="border-b border-[#eceeef] pb-4 text-[13.5px] font-bold text-[var(--den)]">
-                  {activeRoot === 'products' ? 'Sản phẩm và dịch vụ' : 'Về công ty'}
+                  {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
                 </p>
 
                 <ul>
@@ -678,7 +667,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     <span>Quay lại menu chính</span>
                   </button>
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">
-                    {activeRoot === 'products' ? 'Sản phẩm và dịch vụ' : 'Về công ty'}
+                    {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
                   </p>
                   <ul className="divide-y divide-[#eceeef] border-b border-[#eceeef]">
                     <li>
@@ -738,7 +727,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>
-                      {activeRoot === 'products' ? 'Sản phẩm và dịch vụ' : 'Về công ty'}
+                      {activeRoot === 'products' ? 'Sản phẩm' : 'Về công ty'}
                     </span>
                   </button>
                   <p className="mt-2 border-b-2 border-[var(--do)] pb-3 text-[19px] font-bold text-[var(--den)]">

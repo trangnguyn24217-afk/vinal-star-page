@@ -768,8 +768,8 @@ export const INITIAL_CAMPAIGNS: CampaignLandingPage[] = [
       'mang-dau-va-can-canxi-tren-kinh-o-to',
       'cach-chon-kich-thuoc-gat-mua',
     ],
-    ctaLabel: 'Tra cứu cỡ gạt mưa theo xe của bạn',
-    ctaHref: '/tra-cuu-xe',
+    ctaLabel: 'Nhận tư vấn cỡ gạt mưa theo xe',
+    ctaHref: '/lien-he',
     active: true,
   },
   {
@@ -793,7 +793,7 @@ export const INITIAL_CAMPAIGNS: CampaignLandingPage[] = [
         step: '02',
         title: 'Chọn đúng quy cách D×R×C theo dòng xe',
         detail:
-          'Tra cứu mã lọc gió hai lớp F6 + than hoạt tính Iodine 800 mg/g (VN-LGDH hơn 30 cỡ hoặc VN-LGDH-V bản cao cấp mặt trắng).',
+          'Hỏi mã lọc gió hai lớp F6 + than hoạt tính Iodine 800 mg/g (VN-LGDH hơn 30 cỡ hoặc VN-LGDH-V bản cao cấp mặt trắng).',
       },
       {
         step: '03',
@@ -807,8 +807,8 @@ export const INITIAL_CAMPAIGNS: CampaignLandingPage[] = [
       'bao-lau-thay-loc-gio-dieu-hoa',
       'cach-thay-loc-gio-dieu-hoa-tai-nha',
     ],
-    ctaLabel: 'Tra cứu mã lọc gió theo xe',
-    ctaHref: '/tra-cuu-xe',
+    ctaLabel: 'Nhận tư vấn mã lọc gió theo xe',
+    ctaHref: '/lien-he',
     active: true,
   },
 ];

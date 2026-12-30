@@ -91,11 +91,11 @@ export function buildComparisonMatrix(selectedProducts: Product[]): ComparisonRo
 
   const baseRows: ComparisonRow[] = [
     {
-      label: 'Mã sản phẩm (SKU)',
+      label: 'Mã sản phẩm',
       values: selectedProducts.map((p) => (isPlaceholderValue(p.ma) ? 'Đang cập nhật' : p.ma)),
     },
     {
-      label: 'Nhóm giải pháp',
+      label: 'Nhóm sản phẩm',
       values: selectedProducts.map((p) => p.danh_muc_ten || 'Sản phẩm VINALSTAR'),
     },
     {

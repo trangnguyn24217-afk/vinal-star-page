@@ -26,15 +26,17 @@ export function ArticleCard({
       }}
       className="the-anh group block"
     >
-      <span className="block overflow-hidden bg-[var(--nen-nga)]">
+      <span className="block overflow-hidden nen-studio">
         <Anh
           image={article.anh}
           decorative
           sizes="(max-width: 768px) 100vw, 420px"
-          className="media-zoom-hover aspect-[16/10] w-full object-cover"
+          className={`media-zoom-hover aspect-[16/10] w-full ${
+            article.anh.fit === 'contain' ? 'object-contain p-5' : 'object-cover'
+          }`}
         />
       </span>
-      <Heading className="mt-3 text-[17px] leading-[1.4] md:text-[18px]">
+      <Heading className="mt-4 text-[18px] leading-[1.45] md:text-[20px]">
         {article.tieu_de}
         <ChevronRight
           className="mui-ten ml-1 inline-block h-[1.05em] w-[1.05em] align-[-0.18em]"
@@ -43,7 +45,7 @@ export function ArticleCard({
         />
       </Heading>
       {!compact && (
-        <span className="mt-1.5 block text-[15px] leading-[1.55] text-[var(--xam-chu)]">
+        <span className="mt-2 block text-[16px] leading-[1.65] text-[var(--xam-chu)]">
           {article.tom_tat}
         </span>
       )}

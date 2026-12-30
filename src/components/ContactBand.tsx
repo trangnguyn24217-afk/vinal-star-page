@@ -1,10 +1,8 @@
-import { Phone } from 'lucide-react';
 import { config } from '../config';
 import { getMainChat } from '../utils/contactLinks';
 import { buildUtmUrl } from '../utils/siteLogic';
 import { trackEvent } from '../utils/tracking';
 import { LienKet } from './LienKet';
-import { RevealItem, RevealStagger } from './MotionPrimitives';
 import { resolveProductShopeeUrl } from './ShopeeCartModal';
 
 interface ContactBandProps {
@@ -14,54 +12,51 @@ interface ContactBandProps {
   onNavigate: (path: string) => void;
 }
 
-/** Hai khối màu đặc cuối trang: khối đỏ gọi hotline, khối tối dẫn tới Shopee chính hãng, nhắn tin & liên hệ. */
+/** Dải liên hệ cuối trang: số hotline lớn và ba cách liên hệ khác. */
 export function ContactBand({ title, description, position, onNavigate }: ContactBandProps) {
   const chat = getMainChat();
   const shopeeUrl = buildUtmUrl(resolveProductShopeeUrl('default'), position);
 
   return (
-    <section className="nhip">
-      <RevealStagger className="khung grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8">
-        <RevealItem>
-          <div className="surface-red flex h-full flex-col bg-[var(--do)] p-6 text-[var(--trang)] md:min-h-[320px] md:p-8">
-            <h2 className="text-[26px] leading-[1.25] md:text-[32px]">{title}</h2>
-            <p className="mt-3 max-w-[46ch] text-[16px] leading-[1.6]">{description}</p>
-            <a
-              href={`tel:${config.HOTLINE_RAW}`}
-              onClick={() => trackEvent('click_goi', { vi_tri: position })}
-              className="mt-8 inline-flex min-h-[48px] items-center gap-3 self-start text-[26px] font-semibold tabular-nums underline-offset-8 hover:underline md:mt-auto md:text-[32px]"
-            >
-              <Phone className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
-              <span>{config.HOTLINE_DISPLAY}</span>
-            </a>
-          </div>
-        </RevealItem>
-        <RevealItem>
-          <div className="surface-dark flex h-full flex-col justify-start divide-y divide-white/25 bg-[var(--nen-toi)] px-6 py-2 text-[var(--trang)] md:min-h-[320px] md:px-8 md:py-4">
+    <section className="bg-[var(--nen-nga)] py-14 md:py-20">
+      <div className="khung grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <h2 className="max-w-[20em]">{title}</h2>
+          <p className="mt-3 max-w-[52ch] text-[17px] leading-[1.7] text-[var(--xam-chu)]">
+            {description}
+          </p>
+        </div>
+        <div className="lg:col-span-6 lg:pl-8">
+          <a
+            href={`tel:${config.HOTLINE_RAW}`}
+            onClick={() => trackEvent('click_goi', { vi_tri: position })}
+            className="inline-block font-display text-[36px] font-bold tabular-nums leading-[1.2] text-[var(--do)] transition-colors duration-[180ms] hover:text-[var(--do-dam)] md:text-[46px]"
+          >
+            {config.HOTLINE_DISPLAY}
+          </a>
+          <div className="mt-3 flex flex-wrap gap-x-7">
+            {chat && (
+              <LienKet
+                href={chat.url}
+                onClick={() => trackEvent('click_nhan_tin', { vi_tri: position, kenh: chat.ten })}
+              >
+                Nhắn {chat.ten}
+              </LienKet>
+            )}
             <LienKet
               href={shopeeUrl}
               onClick={() =>
                 trackEvent('click_kenh_phan_phoi', { vi_tri: position, kenh: 'Shopee' })
               }
-              className="lien-ket-lon"
             >
-              Gian hàng Shopee chính hãng
+              Gian hàng Shopee
             </LienKet>
-            {chat && (
-              <LienKet
-                href={chat.url}
-                onClick={() => trackEvent('click_nhan_tin', { vi_tri: position, kenh: chat.ten })}
-                className="lien-ket-lon"
-              >
-                Nhắn {chat.ten}
-              </LienKet>
-            )}
-            <LienKet href="/lien-he" onNavigate={onNavigate} className="lien-ket-lon">
-              Gửi yêu cầu tư vấn
+            <LienKet href="/lien-he" onNavigate={onNavigate}>
+              Gửi câu hỏi
             </LienKet>
           </div>
-        </RevealItem>
-      </RevealStagger>
+        </div>
+      </div>
     </section>
   );
 }

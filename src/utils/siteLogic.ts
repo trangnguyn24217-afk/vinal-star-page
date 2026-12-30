@@ -474,7 +474,7 @@ export function getRouteSeo(
     case 'technology': {
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Công nghệ & Vật liệu', path: '/cong-nghe' },
+        { label: 'Công nghệ vật liệu', path: '/cong-nghe' },
       ];
       return applyOverride({
         title: 'Trung Tâm Kỹ Thuật & Công Nghệ Vật Liệu | VINALSTAR',
@@ -510,7 +510,7 @@ export function getRouteSeo(
     case 'dealers': {
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Hệ thống đại lý & Hợp tác B2B', path: '/dai-ly' },
+        { label: 'Điểm bán và đại lý', path: '/dai-ly' },
       ];
       return applyOverride({
         title: 'Tìm Đại Lý, Kênh Phân Phối Chính Hãng & Đăng Ký Hợp Tác | VINALSTAR',
@@ -528,7 +528,7 @@ export function getRouteSeo(
     case 'support': {
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Trung tâm Hỗ trợ & Bảo hành', path: '/ho-tro' },
+        { label: 'Hỗ trợ và bảo hành', path: '/ho-tro' },
       ];
       return applyOverride({
         title: 'Trung Tâm Hỗ Trợ Sản Phẩm & Thông Tin Bảo Hành | VINALSTAR',
@@ -558,7 +558,7 @@ export function getRouteSeo(
                 name: 'Làm sao chọn đúng kích thước gạt mưa hoặc lọc gió điều hòa theo xe?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Quý khách có thể sử dụng công cụ Tra cứu theo xe tại mục /tra-cuu-xe hoặc gọi Hotline 0964 277 628 cung cấp tên xe và đời xe để kỹ thuật viên đối chiếu đúng chuẩn lắp đặt.',
+                  text: 'Quý khách gọi Hotline 0964 277 628, cung cấp tên xe và đời xe để kỹ thuật viên đối chiếu đúng chuẩn lắp đặt.',
                 },
               },
               {
@@ -580,7 +580,7 @@ export function getRouteSeo(
       const campaignPath = `/chien-dich/${campaign.slug}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Chiến dịch', path: '/san-pham' },
+        { label: 'Kiến thức chăm xe', path: '/kien-thuc' },
         { label: campaign.title, path: campaignPath },
       ];
       return applyOverride({
@@ -615,7 +615,7 @@ export function getRouteSeo(
     case 'news': {
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Tin tức & Câu chuyện', path: '/tin-tuc' },
+        { label: 'Tin tức', path: '/tin-tuc' },
       ];
       return applyOverride({
         title: 'Tin Tức & Câu Chuyện Thương Hiệu | VINALSTAR',
@@ -635,7 +635,7 @@ export function getRouteSeo(
       const storyUrl = `${origin}/tin-tuc/${article.slug}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Tin tức & Câu chuyện', path: '/tin-tuc' },
+        { label: 'Tin tức', path: '/tin-tuc' },
         { label: article.tieu_de, path: `/tin-tuc/${article.slug}` },
       ];
       return applyOverride({
@@ -666,7 +666,7 @@ export function getRouteSeo(
     case 'products': {
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Sản phẩm và dịch vụ', path: '/san-pham' },
+        { label: 'Sản phẩm', path: '/san-pham' },
       ];
       return applyOverride({
         title: 'Sản phẩm và dịch vụ VINALSTAR – Gạt mưa, Lọc gió điều hòa & Chăm sóc kính',
@@ -686,7 +686,7 @@ export function getRouteSeo(
       const productPath = `/san-pham/${product.slug}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Sản phẩm và dịch vụ', path: '/san-pham' },
+        { label: 'Sản phẩm', path: '/san-pham' },
         { label: product.ten_nhom, path: productPath },
       ];
       const productOgImage = resolveOgJpgUrl(origin, product.slug);
@@ -746,7 +746,7 @@ export function getRouteSeo(
     case 'articles': {
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Trung tâm Kiến thức', path: '/kien-thuc' },
+        { label: 'Kiến thức chăm xe', path: '/kien-thuc' },
       ];
       return applyOverride({
         title: 'Trung Tâm Kiến Thức Chăm Sóc Xe Ô Tô | VINALSTAR',
@@ -766,7 +766,7 @@ export function getRouteSeo(
       const articleUrl = `${origin}/kien-thuc/${article.slug}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: 'Trang chủ', path: '/' },
-        { label: 'Trung tâm Kiến thức', path: '/kien-thuc' },
+        { label: 'Kiến thức chăm xe', path: '/kien-thuc' },
         { label: article.tieu_de, path: `/kien-thuc/${article.slug}` },
       ];
       const articleOgImage = resolveOgJpgUrl(origin, article.san_pham);

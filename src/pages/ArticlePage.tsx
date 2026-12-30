@@ -1,9 +1,9 @@
-import { ArrowRight, TriangleAlert } from 'lucide-react';
-import { ActionLinks } from '../components/ActionLinks';
+import { TriangleAlert } from 'lucide-react';
 import { AddToCartShopeeButton } from '../components/ShopeeCartModal';
 import { Anh } from '../components/Anh';
 import { ArticleCard } from '../components/ArticleCard';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { LienKet } from '../components/LienKet';
 import { SectionHeading } from '../components/MotionPrimitives';
 import { useBrandHub } from '../context/BrandHubContext';
 import type { Article, ArticleBlock } from '../data/articles';
@@ -132,22 +132,9 @@ export function ArticlePage({ article, breadcrumbs, onNavigate }: ArticlePagePro
                     }}
                     className="min-h-[52px] w-full"
                   />
-                  <a
-                    href={getProductPath(product)}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(getProductPath(product));
-                    }}
-                    className="btn-outline min-h-[48px] px-6 text-[15px]"
-                  >
-                    <span>Xem thông số kỹ thuật</span>
-                    <ArrowRight className="btn-arrow h-4 w-4" aria-hidden="true" />
-                  </a>
-                  <ActionLinks
-                    position={`bai_viet_${article.slug}`}
-                    withLookup={product.tra_theo_xe}
-                    product={product}
-                  />
+                  <LienKet href={getProductPath(product)} onNavigate={onNavigate}>
+                    Xem thông số và cách dùng
+                  </LienKet>
                 </div>
               </div>
             </aside>
