@@ -90,8 +90,8 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
       <span aria-hidden="true" className="kinh-mo" />
       <div className="khung relative z-[3] flex flex-col justify-end pb-7 pt-[60vw] md:pb-11 md:pt-24">
         <h1 id="tieu-de-trang-chu" className="mo-dau-chu">
-          Kính trong. <br className="md:hidden" />
-          Xe thoáng.
+          Sống cùng với <br className="md:hidden" />
+          <span className="whitespace-nowrap">Vinal Star</span>
         </h1>
         <div className="mt-4 flex flex-col gap-x-12 gap-y-5 md:mt-7 md:flex-row md:items-end lg:gap-x-16">
           <p className="max-w-[31em] text-[17px] leading-[1.5] md:text-[20px]">

@@ -584,7 +584,7 @@
   }
 
   .mo-dau-chu {
-    font-size: clamp(50px, 15.4vw, 104px);
+    font-size: clamp(42px, 13.6vw, 104px);
     line-height: 1.04;
     letter-spacing: -0.045em;
   }
