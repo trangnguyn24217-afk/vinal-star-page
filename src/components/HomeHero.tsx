@@ -106,7 +106,7 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
               }}
               className="btn-primary px-7 text-[17px]"
             >
-              Xem sản phẩm
+              Khám phá thú vị
             </a>
             <a
               href="#kham-xe"
