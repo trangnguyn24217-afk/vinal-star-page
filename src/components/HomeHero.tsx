@@ -93,7 +93,7 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
           <span className="mo-dau-dan">Sống cùng với </span>
           <span className="mo-dau-ten">Vinal Star</span>
         </h1>
-        <div className="mt-4 flex flex-col gap-x-12 gap-y-5 md:mt-7 md:flex-row md:items-end lg:gap-x-16">
+        <div className="mt-4 flex flex-col gap-x-12 gap-y-5 md:mt-7 md:flex-row md:items-center lg:gap-x-16">
           <p className="max-w-[31em] text-balance text-[19px] font-medium leading-[1.45] md:text-[22px]">
             Hãy thay đổi cách nhìn để đắm chìm vào cuộc sống đầy thú vị
           </p>
