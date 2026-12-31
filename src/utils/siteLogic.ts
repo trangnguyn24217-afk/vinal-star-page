@@ -985,8 +985,8 @@ export function buildHeadHtml(seo: RouteSeoData): string {
   if (isHomeCanonical) {
     // Tải trước đúng tấm ảnh mà HomeHero dùng: bản dọc cho điện thoại, bản ngang cho máy tính
     const taiTruoc = [
-      { image: IMAGES.mau.gatTachDoc, media: '(max-width: 767px)' },
-      { image: IMAGES.mau.gatTach, media: '(min-width: 768px)' },
+      { image: IMAGES.moDau.doc, media: '(max-width: 767px)' },
+      { image: IMAGES.moDau.ngang, media: '(min-width: 768px)' },
     ];
     for (const { image, media } of taiTruoc) {
       if (!hasRealImage(image)) continue;

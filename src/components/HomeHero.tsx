@@ -6,16 +6,12 @@ interface HomeHeroProps {
   onNavigate: (path: string) => void;
 }
 
-/** Góc của lưỡi gạt trong ảnh so với phương thẳng đứng, và góc quét xa nhất về bên trái. */
-const GOC_NGHI = 34;
-const GOC_XA = -66;
-
 const em = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /**
- * Màn mở đầu Trang chủ: dòng chữ nằm sau một lớp kính mờ, chiếc AeroGlide thật quét qua một lượt
- * thì chữ rõ lại. Chạy đúng một lần khi mở trang; khách bấm vào mảng đỏ để gạt thêm.
- * Không có JavaScript, trình duyệt cũ hoặc khách tắt chuyển động: chữ rõ sẵn, cần gạt đứng yên.
+ * Màn mở đầu Trang chủ: ba thế hệ bên chiếc xe nhà, nhìn qua một lớp kính mờ. Một đường gạt quét
+ * từ phải sang trái thì thấy rõ mặt người. Chạy đúng một lần khi mở trang, bấm vào ảnh để xem lại.
+ * Không có JavaScript, trình duyệt cũ hoặc khách tắt chuyển động: ảnh rõ sẵn.
  */
 export function HomeHero({ onNavigate }: HomeHeroProps) {
   const khungRef = useRef<HTMLElement>(null);
@@ -28,25 +24,20 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
     if (typeof CSS === 'undefined' || !CSS.supports('mask-image', 'conic-gradient(red, blue)')) return;
 
     cancelAnimationFrame(maRef.current);
-    const dat = (goc: number, xa: number, mo: number) => {
-      khung.style.setProperty('--quay', `${goc - GOC_NGHI}deg`);
-      khung.style.setProperty('--ria', `${xa + 90}deg`);
+    const dat = (ria: number, mo: number) => {
+      khung.style.setProperty('--ria', `${ria}deg`);
       khung.style.setProperty('--mo', String(mo));
     };
     const batDau = performance.now();
     const buoc = (now: number) => {
       const t = now - batDau;
-      // Kính mờ dần 500 ms, chờ 350 ms, gạt sang trái 850 ms, về chỗ 900 ms
-      if (t < 850) {
-        dat(GOC_NGHI, GOC_NGHI, Math.min(1, t / 500));
-      } else if (t < 1700) {
-        const goc = GOC_NGHI + (GOC_XA - GOC_NGHI) * em((t - 850) / 850);
-        dat(goc, goc, 1);
-      } else if (t < 2600) {
-        const p = (t - 1700) / 900;
-        dat(GOC_XA + (GOC_NGHI - GOC_XA) * em(p), GOC_XA, Math.max(0, 1 - p * 2.5));
+      // Kính mờ dần 500 ms, dừng 450 ms, gạt một lượt 1250 ms
+      if (t < 950) {
+        dat(180, Math.min(1, t / 500));
+      } else if (t < 2200) {
+        dat(180 * (1 - em((t - 950) / 1250)), 1);
       } else {
-        dat(GOC_NGHI, GOC_XA, 0);
+        dat(0, 0);
         return;
       }
       maRef.current = requestAnimationFrame(buoc);
@@ -55,14 +46,22 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
   }, []);
 
   useEffect(() => {
-    const cho = window.setTimeout(gat, 500);
+    // Đợi ảnh tải xong rồi mới gạt, để khách không thấy kính mờ trên nền trống
+    const anh = khungRef.current?.querySelector('img');
+    let cho = 0;
+    const chay = () => {
+      cho = window.setTimeout(gat, 450);
+    };
+    if (!anh || anh.complete) chay();
+    else anh.addEventListener('load', chay, { once: true });
     return () => {
+      anh?.removeEventListener('load', chay);
       window.clearTimeout(cho);
       cancelAnimationFrame(maRef.current);
     };
   }, [gat]);
 
-  const anh = IMAGES.mau.gatTach;
+  const { ngang, doc } = IMAGES.moDau;
 
   return (
     <section
@@ -72,26 +71,41 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
         if ((e.target as HTMLElement).closest('a, button')) return;
         gat();
       }}
-      className="mo-dau surface-red relative flex overflow-hidden bg-[#b8161b] text-white"
+      className="mo-dau surface-dark relative flex overflow-hidden bg-[#161617] text-white"
     >
-      <div className="khung relative flex flex-col pb-8 md:justify-between pt-9 md:pb-12 md:pt-12">
+      <picture>
+        <source media="(max-width: 767px)" srcSet={doc.srcSet} sizes="100vw" />
+        <img
+          src={ngang.src}
+          srcSet={ngang.srcSet}
+          sizes="100vw"
+          alt={ngang.alt}
+          width={ngang.width}
+          height={ngang.height}
+          fetchPriority="high"
+          className="mo-dau-anh"
+        />
+      </picture>
+      <span aria-hidden="true" className="mo-dau-bong" />
+      <span aria-hidden="true" className="kinh-mo" />
+      <div className="khung relative z-[3] flex flex-col justify-end pb-7 pt-[60vw] md:pb-11 md:pt-24">
         <h1 id="tieu-de-trang-chu" className="mo-dau-chu">
-          Kính trong.
-          <br />
+          Kính trong. <br className="md:hidden" />
           Xe thoáng.
         </h1>
-        <div className="relative z-[3] mt-6 max-w-[400px] md:mt-auto">
-          <p className="text-[18px] leading-[1.5] md:text-[20px]">
-            Gạt mưa, lọc gió điều hòa, kem tẩy ố và viên sủi rửa kính cho xe của bạn.
+        <div className="mt-4 flex flex-col gap-x-12 gap-y-5 md:mt-7 md:flex-row md:items-end lg:gap-x-16">
+          <p className="max-w-[31em] text-[17px] leading-[1.5] md:text-[20px]">
+            <strong className="font-semibold">Chăm xe là chăm người ngồi trong xe.</strong> Gạt mưa,
+            lọc gió điều hòa, kem tẩy ố và viên sủi rửa kính.
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-2">
             <a
               href="/san-pham"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/san-pham');
               }}
-              className="btn-primary px-7 text-[17px] [--nut:#ffffff] [--nut-dam:#e6e7e8] [--nut-chu:#161617]"
+              className="btn-primary px-7 text-[17px]"
             >
               Xem sản phẩm
             </a>
@@ -108,18 +122,6 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
           </div>
         </div>
       </div>
-      <span aria-hidden="true" className="kinh-mo" />
-      <picture>
-        <source media="(max-width: 767px)" srcSet={IMAGES.mau.gatTachDoc.src} />
-        <img
-          src={anh.src}
-          alt=""
-          width={anh.width}
-          height={anh.height}
-          fetchPriority="high"
-          className="can-gat"
-        />
-      </picture>
     </section>
   );
 }

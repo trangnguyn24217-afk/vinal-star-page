@@ -132,6 +132,11 @@ export const IMAGES = {
     khoangLai: viralKhoangLai,
   },
 
+  /** Màn mở đầu trang chủ. Ảnh: Kampus Production, Pexels (giấy phép Pexels, dùng thương mại được) */
+  moDau: {
+    ngang: anh('mo-dau-ngang', 'nguoi/ba-the-he-ben-xe', 2560, 1708, 'Người ông đập tay ăn mừng với cháu trai bên chiếc xe đang mở nắp ca-pô, cháu gái đứng cạnh', { widths: [960, 1600], sizes: '100vw' }),
+    doc: anh('mo-dau-doc', 'nguoi/ba-the-he-ben-xe-doc', 1000, 1611, 'Người ông đập tay ăn mừng với cháu trai bên chiếc xe đang mở nắp ca-pô, cháu gái đứng cạnh', { widths: [640], sizes: '100vw' }),
+  },
   /** Ảnh đại diện sản phẩm trên nền màu phẳng */
   mau: {
     gat: mauGat,
@@ -140,9 +145,6 @@ export const IMAGES = {
     vienSui: mauVienSui,
     caNha: mauCaNha,
     xuong: xuongSauMon,
-    /** Cần gạt tách nền cho màn mở đầu trang chủ */
-    gatTach: anh('mau-gat-tach', 'mau/gat-mua-tach', 1091, 1500, '', { widths: [], fit: 'contain' }),
-    gatTachDoc: anh('mau-gat-tach-doc', 'mau/gat-mua-tach-doc', 545, 750, '', { widths: [], fit: 'contain' }),
   },
 
   /** Ảnh sản phẩm lớn ở đầu trang chủ (được tải trước để hiện nhanh) */

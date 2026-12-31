@@ -38,6 +38,8 @@ Website thương hiệu chính thức của **VINALSTAR (`VINALSTAR.COM`)**, v�
 
 Ảnh đại diện trong `public/images/mau/` đặt ảnh thật đã tách nền lên nền phẳng, màu lấy từ `src/data/mau-san-pham.ts`. Không dùng ảnh AI vẽ sản phẩm, vì hình dáng khác hàng giao cho khách.
 
+Ảnh màn mở đầu `public/images/nguoi/ba-the-he-ben-xe*.webp`: Kampus Production, Pexels (ảnh 7854091), giấy phép Pexels cho dùng thương mại miễn phí, không bắt buộc ghi nguồn. Không ghi hay ám chỉ người trong ảnh là khách hàng của VINALSTAR.
+
 Ảnh chung `public/images/xuong/sau-san-pham-vinalstar.webp` là cảnh dựng 3D: sản phẩm dựng khối từ ảnh có sẵn, mặt bàn và xưởng ô tô lấy từ ảnh Poly Haven (giấy phép CC0, dùng thương mại được). Riêng gạt mưa THREE-GLIDE lấy từ ảnh minh họa, nên thay khi có ảnh chụp thật.
 
 ---

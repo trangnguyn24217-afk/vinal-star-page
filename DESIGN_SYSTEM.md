@@ -5,11 +5,12 @@
 Phần này thay cho mọi chỗ khác nhau ở các mục bên dưới.
 
 - **Tinh thần:** lưới Thụy Sĩ, mảng màu phẳng, sản phẩm thật là hình ảnh chính. Không dùng chuyển màu, bóng đổ trang trí hay góc bo.
-- **Màu thương hiệu:** đỏ `#B8161B` (màn mở đầu, nút mua, dải gọi điện), đen `#161617`, thép `#E6E7E8`, trắng.
+- **Màn mở đầu:** ảnh chụp người thật, tràn bề ngang, không có sản phẩm. Chữ nằm ở nửa dưới, không che khuôn mặt.
+- **Màu thương hiệu:** đỏ `#B8161B` (nút mua, dải gọi điện), đen `#161617`, thép `#E6E7E8`, trắng.
 - **Màu theo sản phẩm** (`src/data/mau-san-pham.ts`): gạt mưa bạc `#D3D5D7`, lọc gió xanh nhạt `#BFDDEA`, tẩy ố cam `#EF7D2D`, viên sủi xanh ngọc `#5DBBAD`. Chữ trên các nền này luôn là đen `#161617`.
 - **Chữ:** Archivo cho toàn trang. H1 38–84 px, H2 31–56 px, độ đậm 600, khoảng cách chữ âm nhẹ. Nội dung 16–20 px.
 - **Khung:** rộng tối đa 1400 px, lưới 12 cột, chữ căn trái.
-- **Chuyển động:** một lần duy nhất khi mở trang chủ (gạt mưa lau rõ dòng chữ). Còn lại chỉ đáp lại thao tác của khách.
+- **Chuyển động:** một lần duy nhất khi mở trang chủ (một đường gạt làm rõ ảnh ba thế hệ bên chiếc xe). Còn lại chỉ đáp lại thao tác của khách.
 - **Khả năng tiếp cận:** đích là WCAG 2.2 mức AA.
 
 ---

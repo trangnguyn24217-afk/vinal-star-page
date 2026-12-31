@@ -505,47 +505,48 @@
     }
   }
 
-  /* Cần gạt: gốc ảnh là trục quay, đặt thấp hơn mép dưới của mảng đỏ */
   .mo-dau {
-    --quay: 0deg;
-    --ria: 24deg;
+    --ria: 0deg;
     --mo: 0;
-    --truc-x: 7%;
-    --cao-gat: 66%;
   }
 
-  .can-gat {
+  .mo-dau-anh {
     position: absolute;
-    left: var(--truc-x);
-    bottom: calc(var(--cao-gat) * -0.12);
-    z-index: 2;
-    width: auto;
-    max-width: none;
-    height: var(--cao-gat);
-    transform: translateX(-6%) rotate(var(--quay));
-    transform-origin: 6% 100%;
-    pointer-events: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 0;
   }
 
-  /* Lớp kính mờ, chỉ còn ở phía lưỡi gạt chưa quét tới */
+  /* Chỉ tối ở nửa dưới, nơi đặt chữ; khuôn mặt giữ nguyên ánh sáng thật */
+  .mo-dau-bong {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(14, 15, 17, 0) 36%, rgba(14, 15, 17, 0.62) 62%, rgba(14, 15, 17, 0.9) 100%);
+  }
+
+  /* Lớp kính mờ, chỉ còn ở phía đường gạt chưa quét tới */
   .kinh-mo {
     position: absolute;
     inset: 0;
     z-index: 1;
     opacity: var(--mo);
-    visibility: visible;
-    background: rgba(255, 255, 255, 0.16);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    -webkit-mask-image: conic-gradient(from -90deg at var(--truc-x) calc(100% + var(--cao-gat) * 0.12), #000 var(--ria), transparent var(--ria));
-    mask-image: conic-gradient(from -90deg at var(--truc-x) calc(100% + var(--cao-gat) * 0.12), #000 var(--ria), transparent var(--ria));
+    background: rgba(226, 232, 236, 0.3);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    -webkit-mask-image: conic-gradient(from -90deg at 50% 112%, #000 var(--ria), transparent calc(var(--ria) + 0.6deg));
+    mask-image: conic-gradient(from -90deg at 50% 112%, #000 var(--ria), transparent calc(var(--ria) + 0.6deg));
     pointer-events: none;
   }
 
   @media (min-width: 768px) {
-    .mo-dau {
-      --truc-x: 60%;
-      --cao-gat: 112%;
+    .mo-dau-anh {
+      object-position: 50% 23%;
+    }
+
+    .mo-dau-bong {
+      background: linear-gradient(to bottom, rgba(14, 15, 17, 0) 38%, rgba(14, 15, 17, 0.5) 66%, rgba(14, 15, 17, 0.86) 100%);
     }
   }
 
@@ -583,9 +584,15 @@
   }
 
   .mo-dau-chu {
-    font-size: clamp(58px, 11.4vw, 176px);
-    line-height: 1.02;
+    font-size: clamp(50px, 15.4vw, 104px);
+    line-height: 1.04;
     letter-spacing: -0.045em;
+  }
+
+  @media (min-width: 768px) {
+    .mo-dau-chu {
+      font-size: clamp(62px, 8.9vw, 132px);
+    }
   }
 
   /* Vuốt dọc vẫn cuộn trang, kéo ngang thì lau kính */
