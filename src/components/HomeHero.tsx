@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { IMAGES } from '../data/images';
-import { scrollToId } from './ToiGian';
 
 interface HomeHeroProps {
   onNavigate: (path: string) => void;
@@ -107,16 +106,6 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
               className="btn-primary px-7 text-[17px]"
             >
               Khám phá thú vị
-            </a>
-            <a
-              href="#kham-xe"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId('kham-xe');
-              }}
-              className="inline-flex min-h-[48px] items-center text-[17px] underline underline-offset-[6px] hover:decoration-2"
-            >
-              Khám xe
             </a>
           </div>
         </div>
