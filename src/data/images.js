@@ -96,8 +96,8 @@ const mauGat = nenMau('mau-gat-mua', 'gat-mua', 'Gạt mưa thân mềm VINALSTA
 const mauLoc = nenMau('mau-loc-gio', 'loc-gio', 'Lọc gió điều hòa VINALSTAR: mặt than hoạt tính và mặt giấy lọc xanh');
 const mauTayO = nenMau('mau-tay-o', 'tay-o-kinh', 'Kem tẩy ố kính VINALSTAR VN-TOK liền tay cầm và đế chà');
 const mauVienSui = nenMau('mau-vien-sui', 'vien-sui', 'Hộp, lọ và viên sủi rửa kính VINALSTAR');
-/* Ảnh dựng 3D: sản phẩm lấy từ ảnh thật đã tách nền, bàn thợ và gara phía sau là cảnh dựng */
-const xuongSauMon = anh('xuong-sau-mon', 'xuong/sau-san-pham-vinalstar', 1920, 1080, 'Sáu sản phẩm VINALSTAR trên bàn thợ trong gara: hai lọc gió điều hòa, kem tẩy ố kính VN-TOK, viên sủi rửa kính và hai loại gạt mưa', { sizes: '(max-width: 1024px) 100vw, 760px' });
+/* Ảnh dựng 3D: sản phẩm lấy từ ảnh thật đã tách nền, bàn gỗ và xưởng ô tô phía sau từ ảnh Poly Haven (CC0) */
+const xuongSauMon = anh('xuong-sau-mon', 'xuong/sau-san-pham-vinalstar', 1920, 1080, 'Sáu sản phẩm VINALSTAR trên bàn gỗ trong xưởng ô tô: hai lọc gió điều hòa, kem tẩy ố kính VN-TOK, viên sủi rửa kính và hai loại gạt mưa', { sizes: '(max-width: 1024px) 100vw, 760px' });
 const mauCaNha = anh('mau-ca-nha', 'mau/ca-nha', 1920, 1080, 'Lọc gió, kem tẩy ố, viên sủi rửa kính và gạt mưa VINALSTAR', { sizes: '(max-width: 1024px) 100vw, 780px' });
 
 export const IMAGES = {
