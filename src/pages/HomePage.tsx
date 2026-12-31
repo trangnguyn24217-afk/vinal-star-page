@@ -70,9 +70,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
             Bốn món nhỏ, ít ai nhắc bạn thay
           </h2>
           <p className="max-w-[46ch] text-[18px] leading-[1.6] text-[var(--xam-chu)]">
-            VINALSTAR là thương hiệu của {config.DOANH_NGHIEP.ten_cong_ty} tại Hà Nội, chuyên về những
-            món nhỏ này.
+            VINALSTAR là thương hiệu của {config.DOANH_NGHIEP.ten_cong_ty} tại Hà&nbsp;Nội, chuyên về
+            những món nhỏ này.
           </p>
+        </div>
+        <div className="khung">
+          <h2 className="border-t border-[var(--xam-nhat)] pb-8 pt-7 !text-[clamp(23px,2.7vw,38px)] !leading-[1.35] !tracking-normal md:pb-10 md:pt-9">
+            KHÁM PHÁ CÁC GIẢI&nbsp;PHÁP CỦA CHÚNG TÔI
+          </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2">
           {homeProducts.map((product) => (
