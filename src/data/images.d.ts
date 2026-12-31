@@ -24,7 +24,7 @@ export interface ImagesManifest {
   >;
   hero: ImageEntry;
   mau: Record<
-    'gat' | 'loc' | 'tayO' | 'vienSui' | 'caNha' | 'gatTach' | 'gatTachDoc',
+    'gat' | 'loc' | 'tayO' | 'vienSui' | 'caNha' | 'xuong' | 'gatTach' | 'gatTachDoc',
     ImageEntry
   >;
   kinhMua: ImageEntry;

@@ -5,6 +5,7 @@ import { TRANG_CAU_CHUYEN } from '../data/trang-cau-chuyen';
 import { Anh } from '../components/Anh';
 import { BanVeCo } from '../components/BanVeCo';
 import { CustomerReviews } from '../components/CustomerReviews';
+import { GiaiPhapChung } from '../components/GiaiPhapChung';
 import { HangChuyen } from '../components/HangChuyen';
 import { HomeHero } from '../components/HomeHero';
 import { KhamXe } from '../components/KhamXe';
@@ -79,6 +80,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             KHÁM PHÁ CÁC GIẢI&nbsp;PHÁP CỦA CHÚNG TÔI
           </h2>
         </div>
+        <GiaiPhapChung onNavigate={onNavigate} />
         <div className="grid grid-cols-1 md:grid-cols-2">
           {homeProducts.map((product) => (
             <OSanPham key={product.slug} product={product} onNavigate={onNavigate} />
