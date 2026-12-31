@@ -32,7 +32,7 @@ interface PrimaryDrawerItem {
 }
 
 const PRIMARY_DRAWER_ITEMS: PrimaryDrawerItem[] = [
-  { id: 'checkup', label: 'Khám xe trong một phút', href: '/kham-xe' },
+  { id: 'explore', label: 'Khám phá sản phẩm', href: '/san-pham' },
   { id: 'products', label: 'Sản phẩm & Dịch vụ', drawerKey: 'products' },
   { id: 'real-stories', label: 'Câu chuyện', href: '/cau-chuyen' },
   { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
@@ -185,11 +185,11 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
 ];
 
-type TopTabId = 'checkup' | 'products' | 'stories' | 'guides' | 'company';
+type TopTabId = 'explore' | 'products' | 'stories' | 'guides' | 'company';
 
 /** 5 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
 const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
-  { id: 'checkup', label: 'Khám xe', href: '/kham-xe' },
+  { id: 'explore', label: 'Khám phá sản phẩm', href: '/san-pham' },
   { id: 'products', label: 'Sản phẩm & Dịch vụ', href: '/san-pham', drawerKey: 'products' },
   { id: 'stories', label: 'Câu chuyện', href: '/cau-chuyen' },
   { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
@@ -197,10 +197,9 @@ const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerR
 ];
 
 function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
-  if (tab === 'checkup') return currentPath === '/kham-xe';
+  if (tab === 'explore') return currentPath === '/san-pham';
   if (tab === 'products') {
     return (
-      currentPath === '/san-pham' ||
       currentPath.startsWith('/san-pham/') ||
       currentPath === '/cong-nghe' ||
       currentPath.startsWith('/chien-dich/')
