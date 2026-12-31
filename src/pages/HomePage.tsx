@@ -81,6 +81,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </h2>
         </div>
         <GiaiPhapChung onNavigate={onNavigate} />
+        <div className="khung">
+          <h2 className="border-t border-[var(--xam-nhat)] pb-8 pt-7 !text-[clamp(23px,2.7vw,38px)] !leading-[1.35] !tracking-normal md:pb-10 md:pt-9">
+            VẤN ĐỀ ĐÃ ĐƯỢC CHÚNG&nbsp;TÔI GIẢI&nbsp;QUYẾT
+          </h2>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2">
           {homeProducts.map((product) => (
             <OSanPham key={product.slug} product={product} onNavigate={onNavigate} />
