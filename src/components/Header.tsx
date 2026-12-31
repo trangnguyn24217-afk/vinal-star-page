@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ExternalLink, Menu, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Menu, Search, X } from 'lucide-react';
 import { config } from '../config';
 import { IMAGES } from '../data/images';
 import { EASE_CURVE, MOTION_DURATION, isHeaderCompact } from '../utils/motionLogic';
@@ -32,7 +32,6 @@ interface PrimaryDrawerItem {
 }
 
 const PRIMARY_DRAWER_ITEMS: PrimaryDrawerItem[] = [
-  { id: 'explore', label: 'Khám phá sản phẩm', href: '/san-pham' },
   { id: 'products', label: 'Sản phẩm & Dịch vụ', drawerKey: 'products' },
   { id: 'real-stories', label: 'Câu chuyện', href: '/cau-chuyen' },
   { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
@@ -185,39 +184,16 @@ const COMPANY_SUB_GROUPS: SubGroupItem[] = [
   },
 ];
 
-type TopTabId = 'explore' | 'products' | 'stories' | 'guides' | 'company';
-
-/** 5 mục trên thanh đầu trang. Có drawerKey thì mở bảng menu, không có thì chuyển trang. */
-const TOP_TABS: { id: TopTabId; label: string; href: string; drawerKey?: DrawerRootKey }[] = [
-  { id: 'explore', label: 'Khám phá sản phẩm', href: '/san-pham' },
-  { id: 'products', label: 'Sản phẩm & Dịch vụ', href: '/san-pham', drawerKey: 'products' },
-  { id: 'stories', label: 'Câu chuyện', href: '/cau-chuyen' },
-  { id: 'guides', label: 'Tự chăm xe', href: '/kien-thuc' },
-  { id: 'company', label: 'Về VINALSTAR', href: '/gioi-thieu', drawerKey: 'company' },
-];
-
-function isTopTabActive(currentPath: string, tab: TopTabId): boolean {
-  if (tab === 'explore') return currentPath === '/san-pham';
-  if (tab === 'products') {
-    return (
-      currentPath.startsWith('/san-pham/') ||
-      currentPath === '/cong-nghe' ||
-      currentPath.startsWith('/chien-dich/')
-    );
-  }
-  if (tab === 'stories') {
-    return currentPath.startsWith('/cau-chuyen');
-  }
-  if (tab === 'guides') {
-    return currentPath.startsWith('/kien-thuc');
-  }
+/**
+ * Thanh đầu trang chỉ có một mục "Sản phẩm & Dịch vụ". Bấm vào mở bảng menu, trong đó có đủ
+ * Câu chuyện, Tự chăm xe, Về VINALSTAR và các mục còn lại của PRIMARY_DRAWER_ITEMS.
+ */
+function isProductPath(currentPath: string): boolean {
   return (
-    currentPath === '/gioi-thieu' ||
-    currentPath === '/dai-ly' ||
-    currentPath.startsWith('/tin-tuc') ||
-    currentPath === '/ho-tro' ||
-    currentPath.startsWith('/chinh-sach/') ||
-    currentPath === '/lien-he'
+    currentPath === '/san-pham' ||
+    currentPath.startsWith('/san-pham/') ||
+    currentPath === '/cong-nghe' ||
+    currentPath.startsWith('/chien-dich/')
   );
 }
 
@@ -277,17 +253,6 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     };
   }, []);
 
-  const openDrawerAt = (root: DrawerRootKey) => {
-    if (drawerOpen && activeRoot === root) {
-      setDrawerOpen(false);
-      return;
-    }
-    setActiveRoot(root);
-    setActiveSubGroupId(root === 'products' ? 'gat-mua' : 'chinh-sach');
-    setMobileStep('sub');
-    setDrawerOpen(true);
-  };
-
   const toggleFullMenu = () => {
     if (drawerOpen) {
       setDrawerOpen(false);
@@ -336,43 +301,32 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             />
           </a>
 
-          {/* Cụm phải: 5 mục chính, tìm kiếm và nút Menu. Các mục còn lại nằm trong Menu. */}
+          {/* Cụm phải: một mục chính, tìm kiếm và nút Menu. Mọi mục khác nằm trong bảng menu. */}
           <div className="flex h-full items-center gap-2 sm:gap-4">
             <nav
               aria-label="Điều hướng chính VINALSTAR"
-              className={`mr-3 hidden h-full items-center gap-9 lg:flex ${drawerOpen ? 'lg:hidden' : ''}`}
+              className="mr-3 hidden h-full items-center lg:flex"
             >
-              {TOP_TABS.map((tab) => {
-                const { drawerKey } = tab;
-                const isOpenHere = drawerOpen && drawerKey === activeRoot;
-                const isActive = isOpenHere || (!drawerOpen && isTopTabActive(currentPath, tab.id));
-                const className = `nav-link-underline inline-flex h-full items-center whitespace-nowrap text-[16px] transition-colors duration-[180ms] ${
-                  isActive ? 'text-[var(--do)]' : 'text-[var(--den)] hover:text-[var(--do)]'
-                }`;
-
-                return drawerKey ? (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    aria-expanded={isOpenHere}
-                    data-active={isActive}
-                    onClick={() => openDrawerAt(drawerKey)}
-                    className={className}
-                  >
-                    {tab.label}
-                  </button>
-                ) : (
-                  <a
-                    key={tab.id}
-                    href={tab.href}
-                    data-active={isActive}
-                    onClick={(e) => handleLinkClick(e, tab.href)}
-                    className={className}
-                  >
-                    {tab.label}
-                  </a>
-                );
-              })}
+              <button
+                type="button"
+                aria-expanded={drawerOpen}
+                data-active={drawerOpen || isProductPath(currentPath)}
+                onClick={toggleFullMenu}
+                className={`nav-link-underline inline-flex h-full items-center gap-2 whitespace-nowrap text-[17px] font-semibold transition-colors duration-[180ms] ${
+                  drawerOpen || isProductPath(currentPath)
+                    ? 'text-[var(--do)]'
+                    : 'text-[var(--den)] hover:text-[var(--do)]'
+                }`}
+              >
+                Sản phẩm & Dịch vụ
+                <ChevronDown
+                  className={`h-[18px] w-[18px] transition-transform duration-[180ms] ${
+                    drawerOpen ? 'rotate-180' : ''
+                  }`}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </button>
             </nav>
 
             <a
@@ -489,7 +443,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                       }
                       className="flex min-h-[64px] items-center border-b border-[var(--xam-nhat)] text-[17px] font-normal text-[var(--den)] transition-colors duration-[180ms] hover:text-[var(--do)]"
                     >
-                      Tổng quan
+                      {activeRoot === 'products' ? 'Khám phá sản phẩm' : 'Tổng quan'}
                     </a>
                   </li>
 
@@ -664,7 +618,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                         }
                         className="flex min-h-[56px] items-center text-[17px] font-normal text-[var(--do)]"
                       >
-                        Tổng quan
+                        {activeRoot === 'products' ? 'Khám phá sản phẩm' : 'Tổng quan'}
                       </a>
                     </li>
                     {currentSubGroups.map((sub) => {
