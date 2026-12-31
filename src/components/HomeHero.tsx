@@ -94,9 +94,8 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
           <span className="mo-dau-ten">Vinal Star</span>
         </h1>
         <div className="mt-4 flex flex-col gap-x-12 gap-y-5 md:mt-7 md:flex-row md:items-end lg:gap-x-16">
-          <p className="max-w-[31em] text-[18px] leading-[1.5] md:text-[21px]">
-            <strong className="font-semibold">Chăm xe là chăm người ngồi trong xe.</strong> Gạt mưa,
-            lọc gió điều hòa, kem tẩy ố và viên sủi rửa kính.
+          <p className="max-w-[31em] text-balance text-[19px] font-medium leading-[1.45] md:text-[22px]">
+            Hãy thay đổi cách nhìn để đắm chìm vào cuộc sống đầy thú vị
           </p>
           <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-2">
             <a
